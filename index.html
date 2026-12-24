@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#161221" />
+<meta name="description" content="정태네 미니 게임방 — 설치 없이 바로 플레이하는 가족 추리 게임과 물리 파괴 퍼즐." />
+<title>정태네 미니 게임방 🎮</title>
+<style>
+  :root {
+    --bg0: #100d18;
+    --bg1: #1d1630;
+    --panel: rgba(34, 27, 52, 0.92);
+    --panel-hi: rgba(52, 40, 82, 0.95);
+    --line: rgba(255, 255, 255, 0.10);
+    --cream: #fff6e5;
+    --muted: #b9b2c9;
+    --amber: #fbbf24;
+    --caramel: #d97706;
+    --orange: #f97316;
+    --pink: #f472b6;
+    --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: var(--bg0);
+    color: var(--cream);
+    font-family: 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', system-ui, -apple-system, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background:
+      radial-gradient(1100px 620px at 50% -8%, rgba(251, 191, 36, 0.20), transparent 62%),
+      radial-gradient(800px 520px at 100% 100%, rgba(168, 85, 247, 0.16), transparent 60%),
+      radial-gradient(700px 520px at 0% 90%, rgba(249, 115, 22, 0.12), transparent 60%),
+      linear-gradient(180deg, var(--bg1) 0%, var(--bg0) 70%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: calc(28px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));
+    display: flex; flex-direction: column; gap: 22px;
+  }
+
+  header { text-align: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.08em;
+    color: var(--amber);
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(26px, 7vw, 40px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+    background: linear-gradient(180deg, #fffaf0 0%, var(--amber) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+  }
+  .lede {
+    margin: 10px auto 0;
+    max-width: 520px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .cards { display: grid; gap: 16px; }
+  @media (min-width: 700px) {
+    .cards { grid-template-columns: 1fr 1fr; }
+  }
+  .card {
+    position: relative;
+    display: flex; flex-direction: column;
+    gap: 10px;
+    padding: 22px 20px 20px;
+    min-height: 178px;
+    border-radius: 22px;
+    text-decoration: none;
+    color: inherit;
+    background: linear-gradient(160deg, var(--panel-hi) 0%, var(--panel) 100%);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform .16s ease, border-color .2s ease, box-shadow .2s ease;
+    -webkit-user-select: none; user-select: none;
+    touch-action: manipulation;
+  }
+  .card::before {
+    content: "";
+    position: absolute; inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, var(--glow-a, rgba(251,191,36,.85)), transparent 42%, transparent 62%, var(--glow-b, rgba(249,115,22,.7)));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+  .card::after {
+    content: "";
+    position: absolute;
+    right: -40px; top: -60px;
+    width: 190px; height: 190px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--glow-a, rgba(251,191,36,.28)) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .card:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, 0.22); }
+  .card:active { transform: scale(0.985); }
+  .card:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+  .card.pudding { --glow-a: rgba(251, 191, 36, 0.9); --glow-b: rgba(244, 114, 182, 0.7); }
+  .card.demolition { --glow-a: rgba(249, 115, 22, 0.95); --glow-b: rgba(56, 189, 248, 0.6); }
+
+  .icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 58px; height: 58px;
+    font-size: 32px; line-height: 1;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    flex: 0 0 auto;
+  }
+  .card-top { display: flex; align-items: center; gap: 14px; }
+  .card-title { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.25; }
+  .card-sub { margin: 3px 0 0; font-size: 13px; color: var(--muted); font-weight: 600; line-height: 1.4; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .tag {
+    font-size: 11px; font-weight: 800;
+    color: var(--cream);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .play {
+    margin-top: auto;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-size: 15px; font-weight: 900;
+    color: #1a1324;
+    background: linear-gradient(180deg, #fde68a 0%, var(--amber) 55%, #f59e0b 100%);
+    box-shadow: 0 6px 18px rgba(251, 191, 36, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  .card.demolition .play {
+    background: linear-gradient(180deg, #fdba74 0%, var(--orange) 55%, #ea580c 100%);
+    box-shadow: 0 6px 18px rgba(249, 115, 22, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  .note {
+    margin-top: 4px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+  }
+  .note strong { color: var(--cream); font-weight: 800; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(185, 178, 201, 0.7);
+    padding-top: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="badge">🎮 MINI GAME ROOM</div>
+      <h1>정태네 미니 게임방</h1>
+      <p class="lede">설치 없이 바로 플레이 · 오프라인 단일 파일 · 모바일 터치 지원</p>
+    </header>
+
+    <section class="cards" aria-label="게임 목록">
+      <a class="card pudding" href="./pudding.html" aria-label="누가 내 푸딩 먹었어? v2 플레이">
+        <div class="card-top">
+          <span class="icon" aria-hidden="true">🍮</span>
+          <div>
+            <h2 class="card-title">누가 내 푸딩 먹었어? v2</h2>
+            <p class="card-sub">가족·어린이 추리 게임 · 시네마틱 에디션</p>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">추리</span>
+          <span class="tag">온 가족</span>
+          <span class="tag">어린이</span>
+        </div>
+        <span class="play">▶ 플레이 하기</span>
+      </a>
+
+      <a class="card demolition" href="./demolition.html" aria-label="원샷 철거반 v4 플레이">
+        <div class="card-top">
+          <span class="icon" aria-hidden="true">💣</span>
+          <div>
+            <h2 class="card-title">원샷 철거반 v4</h2>
+            <p class="card-sub">10스테이지 물리 파괴 퍼즐</p>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">퍼즐</span>
+          <span class="tag">물리</span>
+          <span class="tag">10 스테이지</span>
+        </div>
+        <span class="play">▶ 플레이 하기</span>
+      </a>
+    </section>
+
+    <div class="note">
+      <strong>설치 없이 바로 플레이</strong> · 오프라인 단일 파일 · 모바일 터치 지원<br />
+      게임 화면에서 브라우저 <strong>뒤로 가기</strong>를 누르면 이 메뉴로 돌아옵니다.
+    </div>
+
+    <footer>© 2026 정태네 미니 게임방</footer>
+  </main>
+</body>
+</html>

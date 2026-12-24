@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>원샷 철거반 (Demolition Crew) v4 — 10스테이지 메가 스케일</title>
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#161b26; --border:#2d3648;
+    --orange:#f97316; --amber:#fbbf24; --red:#ef4444; --green:#22c55e; --text:#f8fafc; --muted:#94a3b8;
+  }
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;}
+  html,body{
+    position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;
+    background:var(--bg);color:var(--text);
+    font-family:'Pretendard','Malgun Gothic',system-ui,sans-serif;overflow:hidden;
+    overscroll-behavior:none;-webkit-text-size-adjust:100%;
+  }
+  #app{
+    max-width:1440px;width:100%;height:100%;height:100dvh;margin:0 auto;
+    display:flex;flex-direction:column;gap:8px;
+    padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
+  }
+  .top{
+    display:flex;justify-content:space-between;align-items:center;
+    background:var(--panel);border:1px solid var(--border);border-radius:12px;
+    padding:8px 14px;flex-wrap:wrap;gap:8px;font-size:14px;font-weight:800;
+  }
+  .top-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .top-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .stage-bar{
+    display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;flex-shrink:0;
+    scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
+  }
+  .stage-bar::-webkit-scrollbar{display:none;}
+  .st-chip{
+    background:#1e2636;border:1px solid var(--border);color:#cbd5e1;
+    border-radius:8px;padding:5px 10px;font-size:12px;font-weight:800;
+    cursor:pointer;white-space:nowrap;transition:all .15s;touch-action:manipulation;
+  }
+  .st-chip:hover{border-color:var(--amber);color:#fff;}
+  .st-chip.active{background:var(--orange);border-color:var(--amber);color:#111827;}
+  .st-chip.cleared{border-color:#22c55e;}
+  .wrap{
+    flex:1;position:relative;border:2px solid var(--border);border-radius:14px;
+    overflow:hidden;background:linear-gradient(180deg,#0f172a 0%,#1e293b 65%,#1e293b 100%);
+    min-height:180px;
+  }
+  canvas{width:100%;height:100%;display:block;cursor:crosshair;touch-action:none;}
+  .hint-pill{
+    position:absolute;top:10px;left:12px;right:12px;
+    background:rgba(15,23,42,0.78);border:1px solid rgba(148,163,184,0.28);
+    border-radius:999px;padding:5px 12px;font-size:12px;color:#cbd5e1;
+    pointer-events:none;line-height:1.35;width:fit-content;max-width:calc(100% - 24px);
+  }
+  .hint-mob{display:none;}
+  .toast{
+    position:absolute;left:50%;bottom:12px;transform:translateX(-50%) translateY(6px);
+    background:rgba(15,23,42,0.92);border:1px solid rgba(251,191,36,0.55);color:#fde68a;
+    border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;
+    pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;z-index:5;
+    max-width:calc(100% - 20px);text-align:center;line-height:1.35;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .controls{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:8px 14px;
+    flex-shrink:0;
+  }
+  .btn{
+    border:none;border-radius:10px;padding:10px 15px;font-weight:900;font-size:13px;
+    cursor:pointer;color:#fff;background:#334155;transition:transform .08s,filter .12s;
+    font-family:inherit;touch-action:manipulation;
+  }
+  .btn:hover{filter:brightness(1.12);}
+  .btn:active{transform:scale(0.97);}
+  .btn.on{background:#f59e0b;color:#111827;}
+  .btn.det{
+    background:linear-gradient(135deg,#ef4444,#b91c1c);
+    padding:11px 26px;font-size:16px;box-shadow:0 4px 16px rgba(239,68,68,0.4);
+  }
+  .ov{
+    position:absolute;inset:0;background:rgba(8,11,18,.86);
+    display:none;align-items:center;justify-content:center;padding:16px;z-index:10;
+  }
+  .ov.show{display:flex;}
+  .card{
+    background:var(--panel);border:2px solid var(--orange);border-radius:18px;
+    padding:22px 24px;max-width:450px;width:100%;text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,0.6);
+  }
+  @media (max-width: 600px){
+    #app{gap:6px;padding:calc(6px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));}
+    .top{padding:6px 10px;font-size:12.5px;gap:4px 10px;border-radius:10px;}
+    .top-left{gap:8px;}
+    #app .top-left > span:first-child{font-size:14px !important;}
+    .top-right{gap:8px;font-size:12px;}
+    .top-right b{font-size:14px !important;}
+    .top-right small{font-size:10px;}
+    .stage-bar{gap:4px;}
+    .st-chip{padding:4px 8px;font-size:11px;}
+    .wrap{border-radius:12px;border-width:1.5px;}
+    .hint-desk{display:none;}
+    .hint-mob{display:inline;}
+    .hint-pill{top:6px;left:6px;right:6px;max-width:calc(100% - 12px);padding:4px 10px;font-size:11px;border-radius:12px;text-align:center;}
+    .controls{padding:6px 8px;gap:6px;border-radius:10px;}
+    .fuse-group{width:100%;justify-content:space-between;gap:4px !important;}
+    .fuse-label{display:none;}
+    .fuse-group .btn{flex:1 1 0;padding:8px 4px;font-size:12px;}
+    .action-group{width:100%;gap:6px !important;}
+    .action-group .btn{flex:1 1 0;padding:10px 6px;}
+    .action-group .btn.det{flex:2 1 0;padding:11px 8px;font-size:15px;}
+    .card{padding:18px 14px;border-radius:14px;}
+    #rTitle{font-size:19px !important;}
+    .card > div:last-child{gap:6px !important;}
+    .card .btn{flex:1 1 0;padding:12px 8px;}
+  }
+  @media (max-height: 480px){
+    .hint-pill{display:none;}
+    .wrap{min-height:110px;}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <div class="top-left">
+      <span style="color:var(--orange);font-size:16px;">🧨 원샷 철거반 v4</span>
+      <span id="hStage" style="color:#e2e8f0;">Stage 1</span>
+    </div>
+    <div class="top-right">
+      <span>남은 폭탄: <b id="hBombs" style="color:#fbbf24;font-size:16px;">2</b></span>
+      <span>붕괴율: <b id="hPct" style="font-size:16px;">0%</b> <small style="color:var(--muted);">(목표 75%)</small></span>
+      <span id="hProt" style="color:#4ade80;">🛡️ 보호 건물: 안전</span>
+    </div>
+  </div>
+
+  <div class="stage-bar" id="stageBar"></div>
+
+  <div class="wrap">
+    <canvas id="cv"></canvas>
+    <div class="hint-pill">
+      <span class="hint-desk">클릭/드래그: 폭탄 설치·위치 이동 (설치된 폭탄 드래그 이동 · 클릭 취소) · 지연 신관으로 안쪽 내파를 설계하세요!</span>
+      <span class="hint-mob">👆 탭: 폭탄 설치 · 드래그: 위치 이동 · 설치된 폭탄을 탭하면 취소</span>
+    </div>
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <div class="ov" id="resOv">
+      <div class="card">
+        <h2 id="rTitle" style="margin:0 0 6px;font-size:22px;">철거 완료!</h2>
+        <div id="rStars" style="font-size:34px;margin:8px 0;">⭐⭐⭐</div>
+        <p id="rDesc" style="font-size:14px;color:#cbd5e1;margin:0 0 16px;line-height:1.55;"></p>
+        <div style="display:flex;gap:8px;justify-content:center;">
+          <button class="btn" id="btnRetry">다시 도전</button>
+          <button class="btn on" id="btnNext">다음 스테이지 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="fuse-group" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+      <span class="fuse-label" style="font-size:13px;color:var(--muted);font-weight:800;">지연 신관:</span>
+      <button class="btn on" data-d="0">0.0초</button>
+      <button class="btn" data-d="0.5">0.5초</button>
+      <button class="btn" data-d="1.0">1.0초</button>
+      <button class="btn" data-d="1.5">1.5초</button>
+    </div>
+    <div class="action-group" style="display:flex;gap:8px;">
+      <button class="btn" id="btnClear">초기화 (R)</button>
+      <button class="btn det" id="btnDet">💥 기폭 스위치! (Space)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const STAGES = [
+    {
+      name: 'Stage 1: 노후 대형 창고',
+      bombs: 2,
+      blocks: [
+        {x:0.40, bottom:0, w:36, h:132, t:true},
+        {x:0.60, bottom:0, w:36, h:132, t:true},
+        {x:0.50, bottom:132, w:268, h:32, t:true},
+        {x:0.43, bottom:164, w:32, h:114, t:true},
+        {x:0.57, bottom:164, w:32, h:114, t:true},
+        {x:0.50, bottom:278, w:228, h:30, t:true},
+        {x:0.84, bottom:0, w:110, h:156, t:false, label:'🏥 병원'}
+      ]
+    },
+    {
+      name: 'Stage 2: 쌍둥이 구형 아파트',
+      bombs: 3,
+      blocks: [
+        {x:0.32, bottom:0, w:32, h:128, t:true},
+        {x:0.44, bottom:0, w:32, h:128, t:true},
+        {x:0.38, bottom:128, w:174, h:30, t:true},
+        {x:0.33, bottom:158, w:30, h:108, t:true},
+        {x:0.43, bottom:158, w:30, h:108, t:true},
+        {x:0.38, bottom:266, w:162, h:28, t:true},
+
+        {x:0.60, bottom:0, w:32, h:128, t:true},
+        {x:0.72, bottom:0, w:32, h:128, t:true},
+        {x:0.66, bottom:128, w:174, h:30, t:true},
+        {x:0.61, bottom:158, w:30, h:108, t:true},
+        {x:0.71, bottom:158, w:30, h:108, t:true},
+        {x:0.66, bottom:266, w:162, h:28, t:true},
+
+        {x:0.11, bottom:0, w:104, h:152, t:false, label:'🏛️ 문화재'}
+      ]
+    },
+    {
+      name: 'Stage 3: 고층 철골 타워 내파',
+      bombs: 3,
+      blocks: [
+        {x:0.43, bottom:0, w:34, h:116, t:true},
+        {x:0.57, bottom:0, w:34, h:116, t:true},
+        {x:0.50, bottom:116, w:212, h:28, t:true},
+        {x:0.44, bottom:144, w:30, h:104, t:true},
+        {x:0.56, bottom:144, w:30, h:104, t:true},
+        {x:0.50, bottom:248, w:192, h:26, t:true},
+        {x:0.45, bottom:274, w:28, h:90, t:true},
+        {x:0.55, bottom:274, w:28, h:90, t:true},
+        {x:0.50, bottom:364, w:168, h:26, t:true},
+
+        {x:0.15, bottom:0, w:102, h:150, t:false, label:'🏥 병원'},
+        {x:0.85, bottom:0, w:102, h:150, t:false, label:'🏫 학교'}
+      ]
+    },
+    {
+      name: 'Stage 4: 다리 교각 & 복합 빌딩',
+      bombs: 4,
+      blocks: [
+        {x:0.30, bottom:0, w:34, h:128, t:true},
+        {x:0.50, bottom:0, w:36, h:128, t:true},
+        {x:0.70, bottom:0, w:34, h:128, t:true},
+        {x:0.40, bottom:128, w:256, h:30, t:true},
+        {x:0.60, bottom:128, w:256, h:30, t:true},
+        {x:0.42, bottom:158, w:32, h:114, t:true},
+        {x:0.58, bottom:158, w:32, h:114, t:true},
+        {x:0.50, bottom:272, w:236, h:30, t:true},
+
+        {x:0.10, bottom:0, w:98, h:148, t:false, label:'🏥 병원'},
+        {x:0.90, bottom:0, w:98, h:148, t:false, label:'🏛️ 보호'}
+      ]
+    },
+    {
+      name: 'Stage 5: 계단식 구형 백화점',
+      bombs: 3,
+      blocks: [
+        {x:0.24, bottom:0, w:34, h:120, t:true},
+        {x:0.42, bottom:0, w:34, h:120, t:true},
+        {x:0.60, bottom:0, w:34, h:120, t:true},
+        {x:0.33, bottom:120, w:230, h:28, t:true},
+        {x:0.51, bottom:120, w:230, h:28, t:true},
+        {x:0.28, bottom:148, w:30, h:110, t:true},
+        {x:0.46, bottom:148, w:30, h:110, t:true},
+        {x:0.37, bottom:258, w:224, h:28, t:true},
+        {x:0.30, bottom:286, w:28, h:92, t:true},
+        {x:0.40, bottom:286, w:28, h:92, t:true},
+        {x:0.35, bottom:378, w:152, h:24, t:true},
+
+        {x:0.84, bottom:0, w:112, h:164, t:false, label:'🖼️ 미술관'}
+      ]
+    },
+    {
+      name: 'Stage 6: 양측 공장 굴뚝 단지',
+      bombs: 4,
+      blocks: [
+        {x:0.18, bottom:0, w:30, h:126, t:true},
+        {x:0.28, bottom:0, w:30, h:126, t:true},
+        {x:0.23, bottom:126, w:148, h:26, t:true},
+        {x:0.19, bottom:152, w:26, h:116, t:true},
+        {x:0.27, bottom:152, w:26, h:116, t:true},
+        {x:0.23, bottom:268, w:132, h:26, t:true},
+        {x:0.23, bottom:294, w:54, h:96, t:true},
+
+        {x:0.50, bottom:0, w:116, h:148, t:false, label:'⚡ 변전소'},
+
+        {x:0.72, bottom:0, w:30, h:126, t:true},
+        {x:0.82, bottom:0, w:30, h:126, t:true},
+        {x:0.77, bottom:126, w:148, h:26, t:true},
+        {x:0.73, bottom:152, w:26, h:116, t:true},
+        {x:0.81, bottom:152, w:26, h:116, t:true},
+        {x:0.77, bottom:268, w:132, h:26, t:true},
+        {x:0.77, bottom:294, w:54, h:96, t:true}
+      ]
+    },
+    {
+      name: 'Stage 7: 거대 고가 철교 해체',
+      bombs: 4,
+      blocks: [
+        {x:0.20, bottom:0, w:36, h:160, t:true},
+        {x:0.42, bottom:0, w:36, h:160, t:true},
+        {x:0.58, bottom:0, w:36, h:160, t:true},
+        {x:0.80, bottom:0, w:36, h:160, t:true},
+        {x:0.31, bottom:160, w:286, h:32, t:true},
+        {x:0.69, bottom:160, w:286, h:32, t:true},
+        {x:0.50, bottom:192, w:340, h:30, t:true},
+        {x:0.38, bottom:222, w:30, h:96, t:true},
+        {x:0.62, bottom:222, w:30, h:96, t:true},
+        {x:0.50, bottom:318, w:280, h:28, t:true},
+
+        {x:0.50, bottom:0, w:96, h:118, t:false, label:'🚢 부두'}
+      ]
+    },
+    {
+      name: 'Stage 8: 초고층 오피스 마천루',
+      bombs: 4,
+      blocks: [
+        {x:0.43, bottom:0, w:32, h:88, t:true},
+        {x:0.57, bottom:0, w:32, h:88, t:true},
+        {x:0.50, bottom:88, w:206, h:24, t:true},
+
+        {x:0.44, bottom:112, w:30, h:82, t:true},
+        {x:0.56, bottom:112, w:30, h:82, t:true},
+        {x:0.50, bottom:194, w:192, h:22, t:true},
+
+        {x:0.45, bottom:216, w:28, h:78, t:true},
+        {x:0.55, bottom:216, w:28, h:78, t:true},
+        {x:0.50, bottom:294, w:176, h:22, t:true},
+
+        {x:0.46, bottom:316, w:26, h:72, t:true},
+        {x:0.54, bottom:316, w:26, h:72, t:true},
+        {x:0.50, bottom:388, w:156, h:22, t:true},
+
+        {x:0.18, bottom:0, w:104, h:154, t:false, label:'🏥 병원'},
+        {x:0.82, bottom:0, w:104, h:154, t:false, label:'🏛️ 문화재'}
+      ]
+    },
+    {
+      name: 'Stage 9: 도심 3개 동 동시 내파',
+      bombs: 5,
+      blocks: [
+        {x:0.25, bottom:0, w:28, h:116, t:true},
+        {x:0.34, bottom:0, w:28, h:116, t:true},
+        {x:0.295, bottom:116, w:140, h:26, t:true},
+        {x:0.26, bottom:142, w:26, h:100, t:true},
+        {x:0.33, bottom:142, w:26, h:100, t:true},
+        {x:0.295, bottom:242, w:132, h:24, t:true},
+
+        {x:0.45, bottom:0, w:30, h:124, t:true},
+        {x:0.55, bottom:0, w:30, h:124, t:true},
+        {x:0.50, bottom:124, w:162, h:26, t:true},
+        {x:0.46, bottom:150, w:28, h:106, t:true},
+        {x:0.54, bottom:150, w:28, h:106, t:true},
+        {x:0.50, bottom:256, w:150, h:24, t:true},
+        {x:0.50, bottom:280, w:88, h:82, t:true},
+
+        {x:0.66, bottom:0, w:28, h:116, t:true},
+        {x:0.75, bottom:0, w:28, h:116, t:true},
+        {x:0.705, bottom:116, w:140, h:26, t:true},
+        {x:0.67, bottom:142, w:26, h:100, t:true},
+        {x:0.74, bottom:142, w:26, h:100, t:true},
+        {x:0.705, bottom:242, w:132, h:24, t:true},
+
+        {x:0.09, bottom:0, w:92, h:148, t:false, label:'🏥 병원'},
+        {x:0.91, bottom:0, w:92, h:148, t:false, label:'🏫 학교'}
+      ]
+    },
+    {
+      name: 'Stage 10: 메가 랜드마크 복합 타워',
+      bombs: 5,
+      blocks: [
+        {x:0.28, bottom:0, w:34, h:106, t:true},
+        {x:0.43, bottom:0, w:34, h:106, t:true},
+        {x:0.57, bottom:0, w:34, h:106, t:true},
+        {x:0.72, bottom:0, w:34, h:106, t:true},
+        {x:0.36, bottom:106, w:236, h:26, t:true},
+        {x:0.64, bottom:106, w:236, h:26, t:true},
+
+        {x:0.35, bottom:132, w:30, h:96, t:true},
+        {x:0.50, bottom:132, w:32, h:96, t:true},
+        {x:0.65, bottom:132, w:30, h:96, t:true},
+        {x:0.50, bottom:228, w:392, h:26, t:true},
+
+        {x:0.42, bottom:254, w:28, h:88, t:true},
+        {x:0.58, bottom:254, w:28, h:88, t:true},
+        {x:0.50, bottom:342, w:220, h:24, t:true},
+        {x:0.50, bottom:366, w:92, h:64, t:true},
+
+        {x:0.09, bottom:0, w:96, h:154, t:false, label:'🏥 병원'},
+        {x:0.91, bottom:0, w:96, h:154, t:false, label:'🏛️ 국보'}
+      ]
+    }
+  ];
+
+  // 로컬 파일(file://) 보안 정책으로 localStorage가 차단되어도 절대 멈추지 않도록 안전 래퍼 적용
+  const SAVE_KEY = 'demolition_v3_stars'; // v3와 같은 키를 써서 기존 별 기록을 이어받습니다
+  function loadStarSave(){
+    try{
+      const raw = window.localStorage.getItem(SAVE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      const out = {};
+      if(parsed && typeof parsed === 'object'){
+        Object.keys(parsed).forEach(k => {
+          const v = Number(parsed[k]);
+          if(Number.isInteger(v) && v >= 1 && v <= 3) out[k] = v;
+        });
+      }
+      return out;
+    }catch(e){
+      return {};
+    }
+  }
+  function saveStarData(data){
+    try{
+      window.localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+    }catch(e){}
+  }
+
+  let starSave = loadStarSave();
+  let stIdx = 0, blocks = [], bombs = [], particles = [], shockwaves = [], fuseDelay = 0;
+  let detonated = false, simTime = 0, shake = 0, settled = false;
+  let curScaleX = 1, curScaleY = 1, curBlastRadius = 285;
+  let drag = null, hudCache = null, toastTimer = null;
+
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, groundY = 0, dpr = 1;
+  let hoverPos = null;
+
+  function layoutMetrics(){
+    curScaleY = Math.min(1.12, Math.max(0.5, (groundY - 32) / 445));
+    curScaleX = Math.min(1.12, Math.max(0.22, W / 1200));
+    curBlastRadius = 285 * Math.min(curScaleX, curScaleY);
+  }
+
+  // CSS 픽셀 좌표(W×H)로 게임을 계산하고, 실제 캔버스 비트맵만 DPR만큼 키워 선명하게 그립니다.
+  // 창 크기/모바일 주소창 변화 시에는 스테이지를 초기화하지 않고 현재 배치를 비율에 맞춰 다시 배치합니다.
+  function resize(){
+    const r = cv.getBoundingClientRect();
+    const newW = Math.max(200, Math.round(r.width) || 960);
+    const newH = Math.max(160, Math.round(r.height) || 520);
+    if(newW === W && newH === H) return;
+    const oldW = W, oldH = H;
+    dpr = Math.min(3, window.devicePixelRatio || 1);
+    W = newW; H = newH;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    groundY = H - 44;
+    layoutMetrics();
+    if(oldW > 0 && oldH > 0 && blocks.length){
+      const rx = W / oldW, ry = H / oldH, rs = Math.min(rx, ry);
+      blocks.forEach(b => { b.x *= rx; b.y *= ry; b.y0 *= ry; b.w *= rx; b.h *= ry; });
+      bombs.forEach(bm => { bm.x *= rx; bm.y *= ry; });
+      shockwaves.forEach(sw => { sw.x *= rx; sw.y *= ry; sw.r *= rs; sw.maxR *= rs; });
+      particles.forEach(p => { p.x *= rx; p.y *= ry; });
+    }
+  }
+
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    if(!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  let ac = null;
+  // 첫 사용자 입력(탭/클릭/키) 때 AudioContext를 미리 만들고 풀어 둡니다.
+  function unlockAudio(){
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      if(!ac) ac = new AC();
+      if(ac.state === 'suspended'){
+        const pr = ac.resume();
+        if(pr && pr.catch) pr.catch(() => {});
+      }
+    }catch(e){ ac = null; }
+  }
+  function boomSfx(){
+    try{
+      if(!ac) unlockAudio();
+      if(!ac) return;
+      if(ac.state === 'suspended'){
+        const pr = ac.resume();
+        if(pr && pr.catch) pr.catch(() => {});
+      }
+      const now = ac.currentTime;
+      const osc = ac.createOscillator(), og = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(110, now);
+      osc.frequency.exponentialRampToValueAtTime(28, now + 0.35);
+      og.gain.setValueAtTime(0.45, now);
+      og.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.connect(og); og.connect(ac.destination); osc.start(now); osc.stop(now + 0.4);
+      const buf = ac.createBuffer(1, ac.sampleRate * 0.55, ac.sampleRate), d = buf.getChannelData(0);
+      for(let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (d.length * 0.28));
+      const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+      s.buffer = buf; f.type = 'lowpass'; f.frequency.value = 340; g.gain.value = 0.5;
+      s.connect(f); f.connect(g); g.connect(ac.destination); s.start(now);
+    }catch(e){}
+  }
+
+  function renderStageBar(){
+    const bar = document.getElementById('stageBar');
+    bar.innerHTML = '';
+    STAGES.forEach((s, idx) => {
+      const btn = document.createElement('button');
+      const st = starSave[idx] || 0;
+      btn.className = 'st-chip' + (idx === stIdx ? ' active' : '') + (st > 0 ? ' cleared' : '');
+      btn.textContent = `${idx + 1}판` + (st > 0 ? ' ' + '⭐'.repeat(st) : '');
+      btn.onclick = () => loadStage(idx);
+      bar.appendChild(btn);
+    });
+  }
+
+  function loadStage(i){
+    stIdx = ((i % STAGES.length) + STAGES.length) % STAGES.length;
+    const s = STAGES[stIdx];
+    layoutMetrics();
+    drag = null; hudCache = null;
+
+    blocks = s.blocks.map(b => {
+      const h = b.h * curScaleY;
+      const w = b.w * curScaleX;
+      const y = groundY - (b.bottom * curScaleY) - h / 2;
+      return {
+        x: b.x * W, y, y0: y, w, h,
+        vx: 0, vy: 0, ang: 0, va: 0,
+        t: b.t, label: b.label || '', hp: 100,
+        hitProt: false
+      };
+    });
+    bombs = []; particles = []; shockwaves = [];
+    detonated = false; simTime = 0; shake = 0; settled = false;
+    document.getElementById('hStage').textContent = s.name;
+    document.getElementById('resOv').classList.remove('show');
+    renderStageBar();
+    updateHud();
+  }
+
+  function updateHud(){
+    const s = STAGES[stIdx];
+    const remaining = Math.max(0, s.bombs - bombs.length);
+    const targets = blocks.filter(b => b.t);
+    // 처음 위치보다 아래로 8% 이상 떨어졌거나, 기울어졌거나, 파괴된 블록을 '붕괴'로 셉니다.
+    // (높은 건물의 꼭대기 블록은 시작부터 화면 위쪽에 있으므로 절대 높이가 아니라 낙하량으로 판정)
+    const fallen = targets.filter(b => (b.y - b.y0) > H * 0.08 || Math.abs(b.ang) > 0.55 || b.hp <= 0).length;
+    const pct = targets.length ? Math.round((fallen / targets.length) * 100) : 0;
+    const protDamaged = blocks.some(b => !b.t && b.hitProt);
+    if(!hudCache) hudCache = {};
+    if(hudCache.remaining !== remaining){ hudCache.remaining = remaining; document.getElementById('hBombs').textContent = remaining; }
+    if(hudCache.pct !== pct){ hudCache.pct = pct; document.getElementById('hPct').textContent = pct + '%'; }
+    if(hudCache.prot !== protDamaged){
+      hudCache.prot = protDamaged;
+      const hProt = document.getElementById('hProt');
+      hProt.textContent = protDamaged ? '⚠️ 보호 건물: 피해 발생!' : '🛡️ 보호 건물: 안전';
+      hProt.style.color = protDamaged ? '#f87171' : '#4ade80';
+    }
+    return pct;
+  }
+
+  function getPos(e){
+    const r = cv.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (W / (r.width || 1)),
+      y: (e.clientY - r.top) * (H / (r.height || 1))
+    };
+  }
+  function clampBombPos(x, y){
+    return {
+      x: Math.max(14, Math.min(W - 14, x)),
+      y: Math.max(14, Math.min(groundY - 10, y))
+    };
+  }
+  function findBombAt(p){
+    return bombs.findIndex(bm => Math.hypot(bm.x - p.x, bm.y - p.y) <= 26);
+  }
+  function releaseDrag(e){
+    if(!drag) return;
+    const d = drag;
+    drag = null;
+    if(e && e.pointerId !== undefined){
+      try{ cv.releasePointerCapture(e.pointerId); }catch(_){}
+    }
+    // 설치된 폭탄을 움직이지 않고 탭한 경우에만 취소합니다.
+    if(!d.isNew && !d.moved){
+      const idx = bombs.indexOf(d.bomb);
+      if(idx !== -1){
+        bombs.splice(idx, 1);
+        showToast('💣 폭탄 취소');
+        updateHud();
+      }
+    }
+  }
+
+  cv.addEventListener('pointermove', e => {
+    const p = getPos(e);
+    hoverPos = p;
+    if(drag && drag.pointerId === e.pointerId){
+      if(Math.hypot(p.x - drag.startX, p.y - drag.startY) > 8) drag.moved = true;
+      const q = clampBombPos(p.x, p.y);
+      drag.bomb.x = q.x; drag.bomb.y = q.y;
+    }
+  });
+  cv.addEventListener('pointerleave', () => { if(!drag) hoverPos = null; });
+
+  // 탭/클릭: 폭탄 설치, 누른 채 드래그: 위치 미세 조정(신규·기존 폭탄 모두), 기존 폭탄을 그냥 탭: 취소
+  cv.addEventListener('pointerdown', e => {
+    if(detonated) return;
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    unlockAudio();
+    const p = getPos(e);
+    hoverPos = p;
+
+    const existIdx = findBombAt(p);
+    if(existIdx !== -1){
+      drag = { bomb: bombs[existIdx], pointerId: e.pointerId, startX: p.x, startY: p.y, moved: false, isNew: false };
+      try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+      return;
+    }
+
+    const s = STAGES[stIdx];
+    if(bombs.length >= s.bombs){
+      showToast('💣 폭탄을 모두 사용했습니다 · 설치된 폭탄을 드래그해 옮기거나 탭해 취소하세요');
+      return;
+    }
+    const q = clampBombPos(p.x, p.y);
+    const nb = { x: q.x, y: q.y, delay: fuseDelay, blown: false };
+    bombs.push(nb);
+    drag = { bomb: nb, pointerId: e.pointerId, startX: p.x, startY: p.y, moved: false, isNew: true };
+    try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+    updateHud();
+  });
+  cv.addEventListener('pointerup', e => { if(drag && drag.pointerId === e.pointerId) releaseDrag(e); });
+  cv.addEventListener('pointercancel', e => { if(drag && drag.pointerId === e.pointerId) releaseDrag(e); });
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+
+  document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
+    unlockAudio();
+    document.querySelectorAll('[data-d]').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); fuseDelay = parseFloat(b.dataset.d);
+    b.blur();
+  });
+  document.getElementById('btnClear').onclick = (e) => { unlockAudio(); loadStage(stIdx); if(e && e.currentTarget) e.currentTarget.blur(); };
+  document.getElementById('btnRetry').onclick = (e) => { unlockAudio(); loadStage(stIdx); if(e && e.currentTarget) e.currentTarget.blur(); };
+  document.getElementById('btnNext').onclick = (e) => { unlockAudio(); loadStage(stIdx + 1); if(e && e.currentTarget) e.currentTarget.blur(); };
+
+  function detonate(){
+    unlockAudio();
+    if(detonated) return;
+    if(bombs.length === 0){
+      showToast('먼저 캔버스를 탭해 폭탄을 설치하세요!');
+      return;
+    }
+    drag = null;
+    detonated = true; simTime = 0;
+  }
+  document.getElementById('btnDet').onclick = (e) => { detonate(); if(e && e.currentTarget) e.currentTarget.blur(); };
+  window.addEventListener('keydown', e => {
+    if(e.repeat) return;
+    if(e.code === 'Space'){ e.preventDefault(); detonate(); }
+    else if(e.code === 'KeyR'){ loadStage(stIdx); }
+  });
+  window.addEventListener('pointerdown', unlockAudio, {passive: true, capture: true});
+  window.addEventListener('keydown', unlockAudio, true);
+
+  function obbIntersectsProt(target, prot){
+    const cos = Math.cos(target.ang), sin = Math.sin(target.ang);
+    const hw = target.w / 2, hh = target.h / 2;
+    const pxMin = prot.x - prot.w / 2, pxMax = prot.x + prot.w / 2;
+    const pyMin = prot.y - prot.h / 2, pyMax = prot.y + prot.h / 2;
+
+    const extX = Math.abs(cos) * hw + Math.abs(sin) * hh;
+    const extY = Math.abs(sin) * hw + Math.abs(cos) * hh;
+    if(target.x + extX < pxMin || target.x - extX > pxMax ||
+       target.y + extY < pyMin || target.y - extY > pyMax){
+      return false;
+    }
+
+    const protCorners = [
+      {x: pxMin - target.x, y: pyMin - target.y},
+      {x: pxMax - target.x, y: pyMin - target.y},
+      {x: pxMax - target.x, y: pyMax - target.y},
+      {x: pxMin - target.x, y: pyMax - target.y}
+    ];
+    let minLX = Infinity, maxLX = -Infinity, minLY = Infinity, maxLY = -Infinity;
+    for(const c of protCorners){
+      const lx = c.x * cos + c.y * sin;
+      const ly = -c.x * sin + c.y * cos;
+      if(lx < minLX) minLX = lx;
+      if(lx > maxLX) maxLX = lx;
+      if(ly < minLY) minLY = ly;
+      if(ly > maxLY) maxLY = ly;
+    }
+    return !(maxLX < -hw || minLX > hw || maxLY < -hh || minLY > hh);
+  }
+
+  function spawnImpactSparks(x, y){
+    for(let i = 0; i < 22; i++){
+      const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 6;
+      particles.push({x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 2, r: 4+Math.random()*5, life: 1, c: '#f87171'});
+    }
+  }
+
+  function explode(bx, by){
+    boomSfx(); shake = 20;
+    shockwaves.push({x: bx, y: by, r: 12, maxR: curBlastRadius, life: 1});
+    for(let i = 0; i < 54; i++){
+      const a = Math.random() * Math.PI * 2, sp = 2.5 + Math.random() * 11;
+      const col = i % 3 === 0 ? '#fb923c' : (i % 3 === 1 ? '#fef08a' : '#94a3b8');
+      particles.push({x: bx, y: by, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 2.5, r: 5+Math.random()*11, life: 1, c: col});
+    }
+    const destroyRadius = curBlastRadius * 0.43;
+    blocks.forEach(b => {
+      if(!b.t){
+        const nearX = Math.max(b.x - b.w/2, Math.min(bx, b.x + b.w/2));
+        const nearY = Math.max(b.y - b.h/2, Math.min(by, b.y + b.h/2));
+        if(Math.hypot(bx - nearX, by - nearY) <= 18){
+          b.hitProt = true;
+          spawnImpactSparks(nearX, nearY);
+        }
+        return;
+      }
+      const dx = b.x - bx, dy = b.y - by, dist = Math.max(20, Math.hypot(dx, dy));
+      if(dist < curBlastRadius){
+        const force = (1 - dist / curBlastRadius) * 18.5;
+        b.vx += (dx / dist) * force;
+        b.vy += (dy / dist) * force - 3.8;
+        b.va += ((Math.random() - 0.5) * 0.24) * force * 0.14;
+        if(dist < destroyRadius) b.hp -= 100;
+      }
+    });
+  }
+
+  function stepPhysics(){
+    if(!detonated) return;
+    simTime += 1 / 60;
+    bombs.forEach(bm => {
+      if(!bm.blown && simTime >= bm.delay){
+        bm.blown = true;
+        explode(bm.x, bm.y);
+      }
+    });
+
+    blocks.forEach(b => {
+      if(!b.t || b.hp <= 0) return;
+      b.vy += 0.42;
+      b.x += b.vx; b.y += b.vy; b.ang += b.va;
+      b.vx *= 0.985; b.va *= 0.96;
+
+      const halfH = Math.abs(Math.cos(b.ang)) * b.h / 2 + Math.abs(Math.sin(b.ang)) * b.w / 2;
+      if(b.y + halfH > groundY){
+        b.y = groundY - halfH;
+        b.vy *= -0.20; b.vx *= 0.78; b.va *= 0.80;
+      }
+      const halfW = Math.abs(Math.cos(b.ang)) * b.w / 2 + Math.abs(Math.sin(b.ang)) * b.h / 2;
+      if(b.x - halfW < 0){ b.x = halfW; b.vx = Math.abs(b.vx) * 0.45; }
+      if(b.x + halfW > W){ b.x = W - halfW; b.vx = -Math.abs(b.vx) * 0.45; }
+    });
+
+    for(let i = 0; i < blocks.length; i++){
+      const a = blocks[i]; if(a.hp <= 0) continue;
+      for(let j = i + 1; j < blocks.length; j++){
+        const b = blocks[j]; if(b.hp <= 0) continue;
+
+        if(a.t !== b.t){
+          const target = a.t ? a : b;
+          const prot = a.t ? b : a;
+          if(obbIntersectsProt(target, prot)){
+            if(!prot.hitProt){
+              prot.hitProt = true;
+              spawnImpactSparks(target.x, target.y);
+            }
+            const dx = target.x - prot.x, dy = target.y - prot.y;
+            if(Math.abs(dx) > Math.abs(dy)){
+              const s = dx >= 0 ? 1 : -1;
+              target.x += s * 5;
+              target.vx = s * Math.max(1.8, Math.abs(target.vx) * 0.5);
+            } else {
+              const s = dy >= 0 ? 1 : -1;
+              target.y += s * 5;
+              target.vy = s * Math.max(1.8, Math.abs(target.vy) * 0.5);
+            }
+          }
+          continue;
+        }
+
+        if(!a.t && !b.t) continue;
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const minX = (a.w + b.w) * 0.46, minY = (a.h + b.h) * 0.46;
+        if(Math.abs(dx) < minX && Math.abs(dy) < minY){
+          const px = minX - Math.abs(dx), py = minY - Math.abs(dy);
+          if(px < py){
+            const s = dx > 0 ? 1 : -1;
+            a.x -= s * px * 0.5; b.x += s * px * 0.5;
+            const avg = (a.vx + b.vx) * 0.5;
+            a.vx = avg - s * 0.5; b.vx = avg + s * 0.5;
+          } else {
+            const s = dy > 0 ? 1 : -1;
+            a.y -= s * py * 0.5; b.y += s * py * 0.5;
+            if(s > 0){ a.vy = Math.min(a.vy, 0); b.vy = Math.max(b.vy, 0); }
+            else { b.vy = Math.min(b.vy, 0); a.vy = Math.max(a.vy, 0); }
+          }
+        }
+      }
+    }
+
+    const pct = updateHud();
+    const maxDelay = bombs.reduce((m, bm) => Math.max(m, bm.delay), 0);
+    if(!settled && simTime > maxDelay + 3.4){
+      settled = true;
+      const protDamaged = blocks.some(b => !b.t && b.hitProt);
+      const win = pct >= 75 && !protDamaged;
+      const stars = win ? (pct >= 95 ? 3 : pct >= 85 ? 2 : 1) : 0;
+      if(stars > (starSave[stIdx] || 0)){
+        starSave[stIdx] = stars;
+        saveStarData(starSave);
+        renderStageBar();
+      }
+      document.getElementById('rTitle').textContent = win ? '🎉 철거 작전 성공!' : (protDamaged ? '⚠️ 보호 건물 파편 충돌!' : '💥 붕괴율 부족!');
+      document.getElementById('rStars').textContent = win ? '⭐'.repeat(stars) : '❌';
+      document.getElementById('rDesc').textContent = win
+        ? `목표 붕괴율 ${pct}% 달성! 주변 보호 건물에 파편이 전혀 닿지 않고 깔끔하게 내파했습니다.`
+        : (protDamaged
+            ? '무너진 파편이 보호 건물에 직접 닿았거나 폭탄이 너무 가까이 붙었습니다. 안쪽으로 무너지게 지연 신관과 위치를 조정해 보세요!'
+            : `붕괴율 ${pct}% (목표 75% 이상 필요)`);
+      document.getElementById('btnNext').textContent = stIdx === STAGES.length - 1 ? '1판부터 다시 →' : '다음 스테이지 →';
+      document.getElementById('resOv').classList.add('show');
+    }
+  }
+
+  function drawBlockDetails(b){
+    if(b.t){
+      ctx.fillStyle = '#94a3b8';
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 2.5;
+      ctx.fillRect(-b.w/2, -b.h/2, b.w, b.h);
+      ctx.strokeRect(-b.w/2, -b.h/2, b.w, b.h);
+
+      ctx.fillStyle = 'rgba(15,23,42,0.28)';
+      if(b.h > b.w * 1.4){
+        const rows = Math.max(2, Math.floor(b.h / 26));
+        for(let r = 0; r < rows; r++){
+          const wy = -b.h/2 + 8 + r * ((b.h - 16) / rows);
+          ctx.fillRect(-b.w*0.28, wy, b.w*0.56, 10);
+        }
+      } else {
+        const cols = Math.max(3, Math.floor(b.w / 32));
+        for(let c = 0; c < cols; c++){
+          const wx = -b.w/2 + 10 + c * ((b.w - 20) / cols);
+          ctx.fillRect(wx, -b.h*0.24, 14, b.h*0.48);
+        }
+      }
+    } else {
+      ctx.fillStyle = b.hitProt ? '#ef4444' : '#16a34a';
+      ctx.strokeStyle = b.hitProt ? '#fecaca' : '#86efac';
+      ctx.lineWidth = 3;
+      ctx.fillRect(-b.w/2, -b.h/2, b.w, b.h);
+      ctx.strokeRect(-b.w/2, -b.h/2, b.w, b.h);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      if(b.w >= 46){
+        for(let r = 0; r < 3; r++){
+          for(let c = 0; c < 3; c++){
+            const wx = -b.w/2 + 12 + c * ((b.w - 24) / 3);
+            const wy = -b.h/2 + 14 + r * ((b.h - 46) / 3);
+            ctx.fillRect(wx, wy, Math.max(8, (b.w - 36) / 3), 14);
+          }
+        }
+      } else {
+        // 모바일처럼 건물이 좁게 그려질 때는 창문 줄무늬로 단순화합니다.
+        for(let r = 0; r < 4; r++){
+          ctx.fillRect(-b.w * 0.28, -b.h/2 + 14 + r * ((b.h - 40) / 4), b.w * 0.56, 7);
+        }
+      }
+      if(b.label){
+        ctx.fillStyle = '#fff';
+        const fs = Math.max(7, Math.min(14, b.w / 4.2));
+        ctx.font = '900 ' + fs.toFixed(1) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(b.label, 0, b.h/2 - Math.max(6, Math.min(12, b.h * 0.08)));
+      }
+    }
+  }
+
+  function loop(){
+    try{
+      stepPhysics();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const sx = (Math.random() - 0.5) * shake, sy = (Math.random() - 0.5) * shake;
+      shake *= 0.85;
+      ctx.save(); ctx.translate(sx, sy);
+
+      ctx.fillStyle = 'rgba(15,23,42,0.45)';
+      for(let i = 0; i < 12; i++){
+        const bx = i * (W / 11);
+        const bh = 60 + ((i * 53) % 110);
+        ctx.fillRect(bx, groundY - bh, W / 12, bh);
+      }
+
+      const lineY = groundY - (H * 0.23);
+      ctx.strokeStyle = 'rgba(251,191,36,0.5)';
+      ctx.setLineDash([10, 7]); ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(0, lineY); ctx.lineTo(W, lineY); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(0, groundY, W, H - groundY);
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(0, groundY, W, 5);
+
+      blocks.forEach(b => {
+        if(b.hp <= 0) return;
+        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.ang);
+        drawBlockDetails(b);
+        ctx.restore();
+      });
+
+      // 목표 문구는 건물 위에 그려야 보호 건물 뒤에 가려지지 않습니다.
+      const goalTxt = '🎯 목표 붕괴율 75%';
+      ctx.font = '800 12px sans-serif';
+      const goalW = ctx.measureText(goalTxt).width + 16;
+      ctx.fillStyle = 'rgba(15,23,42,0.82)';
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(W - goalW - 8, lineY - 24, goalW, 20, 10);
+      else ctx.rect(W - goalW - 8, lineY - 24, goalW, 20);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(251,191,36,0.95)';
+      ctx.textAlign = 'center';
+      ctx.fillText(goalTxt, W - goalW/2 - 8, lineY - 9);
+
+      const s = STAGES[stIdx];
+      if(!detonated && hoverPos && (bombs.length < s.bombs || drag)){
+        ctx.strokeStyle = 'rgba(249,115,22,0.38)';
+        ctx.setLineDash([6, 5]); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(hoverPos.x, hoverPos.y, curBlastRadius * 0.55, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      bombs.forEach(bm => {
+        if(bm.blown) return;
+        ctx.fillStyle = 'rgba(239,68,68,0.14)';
+        ctx.beginPath(); ctx.arc(bm.x, bm.y, curBlastRadius * 0.43, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.arc(bm.x, bm.y, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = '900 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(bm.delay + 's', bm.x, bm.y + 4);
+      });
+
+      for(let i = shockwaves.length - 1; i >= 0; i--){
+        const sw = shockwaves[i];
+        sw.r += (sw.maxR - sw.r) * 0.22;
+        sw.life -= 0.055;
+        if(sw.life <= 0){ shockwaves.splice(i, 1); continue; }
+        ctx.strokeStyle = `rgba(253,224,71,${sw.life * 0.8})`;
+        ctx.lineWidth = 5 * sw.life;
+        ctx.beginPath(); ctx.arc(sw.x, sw.y, Math.max(1, sw.r), 0, Math.PI * 2); ctx.stroke();
+      }
+
+      for(let i = particles.length - 1; i >= 0; i--){
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.18; p.life -= 0.022;
+        if(p.life <= 0){ particles.splice(i, 1); continue; }
+        ctx.globalAlpha = p.life; ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0.5, p.r), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.restore();
+    }catch(err){}
+    requestAnimationFrame(loop);
+  }
+
+  let resizeQueued = false;
+  window.addEventListener('resize', () => {
+    if(resizeQueued) return;
+    resizeQueued = true;
+    requestAnimationFrame(() => { resizeQueued = false; resize(); });
+  });
+  window.addEventListener('orientationchange', () => setTimeout(resize, 250));
+  window.addEventListener('load', () => resize());
+  resize();
+  loadStage(0);
+  loop();
+})();
+</script>
+</body>
+</html>

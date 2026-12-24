@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>누가 내 푸딩 먹었어? — 시네마틱 에디션</title>
+<style>
+  :root {
+    --bg: #12101a;
+    --panel: #1c1829;
+    --panel-light: #27213a;
+    --cream: #fff6e5;
+    --caramel: #d97706;
+    --gold: #fbbf24;
+    --danger: #ef4444;
+    --safe: #10b981;
+    --blue: #38bdf8;
+    --purple: #a855f7;
+    --text: #f8fafc;
+    --muted: #a1a1aa;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; min-height: 100%;
+    background: radial-gradient(circle at top, #231c36 0%, #0e0c15 70%);
+    color: var(--text);
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Pretendard', system-ui, sans-serif;
+    overflow-x: hidden; -webkit-text-size-adjust: 100%;
+  }
+  button { font-family: inherit; touch-action: manipulation; }
+  #app {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Top Utility Bar */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 8px;
+    background: rgba(28, 24, 41, 0.9);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 8px 14px;
+    backdrop-filter: blur(8px);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px;
+    color: var(--gold); letter-spacing: -0.3px; min-width: 0;
+  }
+  .topbar-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .btn-sm {
+    background: var(--panel-light); color: var(--text);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 9px; padding: 6px 10px; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: transform .12s, background .15s;
+  }
+  .btn-sm:hover { background: #362e4f; transform: translateY(-1px); }
+  .btn-sm:active { transform: scale(0.96); }
+
+  /* Screen switching */
+  .screen { display: none; width: 100%; }
+  .screen.active { display: block; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ================= TITLE SCREEN ================= */
+  .title-card {
+    background: linear-gradient(160deg, #251d3a 0%, #151122 100%);
+    border: 2px solid rgba(251, 191, 36, 0.35);
+    border-radius: 22px;
+    padding: 28px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+  }
+  .title-badge {
+    display: inline-block;
+    background: rgba(251, 191, 36, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    color: var(--gold);
+    padding: 4px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 800; margin-bottom: 12px;
+  }
+  .hero-title {
+    font-size: clamp(28px, 6vw, 46px);
+    font-weight: 900; margin: 6px 0 8px;
+    line-height: 1.15;
+    background: linear-gradient(180deg, #fff7d6 0%, #fbbf24 55%, #f97316 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 14px rgba(249, 115, 22, 0.35));
+  }
+  .hero-sub {
+    color: #d4d4d8; font-size: 14px; max-width: 540px; margin: 0 auto 18px; line-height: 1.55;
+  }
+  .title-stage {
+    width: 240px; height: 150px; margin: 0 auto 16px;
+    position: relative;
+  }
+  .pudding-float { animation: floatY 2.4s ease-in-out infinite; }
+  @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  .mode-picker {
+    display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
+  }
+  .mode-btn {
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(255,255,255,0.14);
+    color: #e4e4e7; border-radius: 12px;
+    padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: all .15s;
+  }
+  .mode-btn.selected {
+    background: rgba(251, 191, 36, 0.18);
+    border-color: var(--gold); color: #fff;
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
+  }
+  .btn-start {
+    background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+    color: #fff; border: none; border-radius: 16px;
+    padding: 15px 30px; font-size: 17px; font-weight: 900;
+    cursor: pointer; letter-spacing: -0.3px;
+    box-shadow: 0 10px 28px rgba(239, 68, 68, 0.42);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-start:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 14px 34px rgba(239, 68, 68, 0.55); }
+  .btn-start:active { transform: scale(0.98); }
+  .stats-row {
+    margin-top: 18px; display: flex; justify-content: center; gap: 18px;
+    font-size: 12px; color: var(--muted); flex-wrap: wrap;
+  }
+  .stats-row strong { color: var(--gold); }
+
+  /* ================= CINEMATIC OPENING ================= */
+  .cinema-shell {
+    background: #050508;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.15);
+    box-shadow: 0 22px 60px rgba(0,0,0,0.75);
+    position: relative;
+  }
+  .cinema-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0a0a12;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  /* Letterbox bars */
+  .letterbox-top, .letterbox-bot {
+    position: absolute; left: 0; right: 0; height: 9%;
+    background: #000; z-index: 20; pointer-events: none;
+  }
+  .letterbox-top { top: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; pointer-events: auto; }
+  .letterbox-bot { bottom: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; }
+  .ep-tag { font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.75); letter-spacing: 1px; }
+  .skip-btn {
+    background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 7px; padding: 3px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  .skip-btn:hover { background: rgba(255,255,255,0.28); }
+
+  .scene-layer {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .scene-layer.active { opacity: 1; }
+
+  .subtitle-box {
+    position: absolute; bottom: 11%; left: 50%; transform: translateX(-50%);
+    width: 88%; max-width: 720px; z-index: 25;
+    background: rgba(8, 8, 14, 0.84);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    border-radius: 12px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: clamp(13px, 2.2vw, 17px);
+    font-weight: 800; color: #fff; line-height: 1.4;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+    pointer-events: none;
+  }
+  .subtitle-speaker {
+    display: inline-block; color: var(--gold); margin-right: 6px;
+  }
+  .timeline-bar {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: rgba(255,255,255,0.15); z-index: 30;
+  }
+  .timeline-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, #fbbf24, #ef4444);
+    transition: width 0.25s linear;
+  }
+  .cinema-hint {
+    font-size: 11px; color: rgba(255,255,255,0.65); font-weight: 700;
+  }
+
+  /* Cinematic Animations */
+  .shake-hard { animation: shakeHard 0.48s cubic-bezier(.36,.07,.19,.97) both; }
+  @keyframes shakeHard {
+    10%, 90% { transform: translate3d(-4px, -2px, 0) rotate(-0.6deg); }
+    20%, 80% { transform: translate3d(6px, 3px, 0) rotate(0.8deg); }
+    30%, 50%, 70% { transform: translate3d(-8px, -4px, 0) rotate(-1deg); }
+    40%, 60% { transform: translate3d(8px, 2px, 0) rotate(1deg); }
+  }
+  .zoom-slow { animation: zoomSlow 4.5s ease-out forwards; transform-origin: center center; }
+  @keyframes zoomSlow { from { transform: scale(1); } to { transform: scale(1.07); } }
+  .spin-lines { animation: spinLines 6s linear infinite; transform-origin: 480px 270px; }
+  @keyframes spinLines { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .glint-pulse { animation: glintPulse 0.45s ease-in-out infinite alternate; }
+  @keyframes glintPulse {
+    from { filter: drop-shadow(0 0 4px #fde047); transform: scale(0.95); }
+    to { filter: drop-shadow(0 0 18px #fef08a) drop-shadow(0 0 32px #f59e0b); transform: scale(1.16); }
+  }
+  .slam-in { animation: slamIn 0.45s cubic-bezier(.17,.89,.32,1.28) forwards; }
+  @keyframes slamIn {
+    0% { opacity: 0; transform: scale(2.4) rotate(-6deg); }
+    70% { opacity: 1; transform: scale(0.94) rotate(1deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  .cup-toss { animation: cupToss 1.1s cubic-bezier(.25,.46,.45,.94) forwards; }
+  @keyframes cupToss {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    50% { transform: translate(115px, -105px) rotate(190deg); opacity: 1; }
+    100% { transform: translate(225px, 65px) rotate(410deg); opacity: 0.9; }
+  }
+  .shadow-creep { animation: shadowCreep 1.1s ease-out forwards; }
+  @keyframes shadowCreep {
+    from { transform: translateX(-110px); opacity: 0.2; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  .slurp-pop { animation: slurpPop 0.6s ease-out forwards; }
+  @keyframes slurpPop {
+    0% { opacity: 0; transform: scale(0.4) rotate(-8deg); }
+    40% { opacity: 1; transform: scale(1.15) rotate(3deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-2deg); }
+  }
+  .flash-white {
+    position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 28;
+  }
+  .flash-white.fire { animation: flashFire 0.45s ease-out; }
+  @keyframes flashFire { 0% { opacity: 0.9; } 100% { opacity: 0; } }
+
+  /* ================= GAMEPLAY SCREEN ================= */
+  .hud-grid {
+    display: grid; grid-template-columns: 1fr auto; gap: 10px;
+    background: var(--panel); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 12px 14px; align-items: center;
+  }
+  .mom-bar { display: flex; align-items: center; gap: 12px; }
+  .mom-avatar {
+    width: 62px; height: 62px; border-radius: 14px;
+    background: linear-gradient(145deg, #3b1c2e, #1f1122);
+    border: 2px solid rgba(239, 68, 68, 0.55); flex-shrink: 0; overflow: hidden;
+  }
+  .mom-info { flex: 1; min-width: 0; }
+  .mom-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .mom-name { font-weight: 900; font-size: 14px; color: #fca5a5; }
+  .turn-pill {
+    background: rgba(251, 191, 36, 0.16); color: var(--gold);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  }
+  .rage-track {
+    width: 100%; height: 11px; background: rgba(255,255,255,0.09);
+    border-radius: 999px; overflow: hidden; margin-bottom: 5px;
+  }
+  .rage-fill {
+    height: 100%; width: 20%;
+    background: linear-gradient(90deg, #f59e0b, #ef4444, #dc2626);
+    transition: width .4s cubic-bezier(.22,1,.36,1);
+  }
+  .mom-speech {
+    font-size: 12.5px; color: #fde68a; font-weight: 700;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .role-badge-box {
+    text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 5px;
+  }
+  .role-chip {
+    padding: 6px 11px; border-radius: 10px; font-size: 12px; font-weight: 900;
+    border: 1.5px solid;
+  }
+  .role-chip.innocent { background: rgba(16, 185, 129, 0.15); border-color: #10b981; color: #6ee7b7; }
+  .role-chip.culprit { background: rgba(239, 68, 68, 0.18); border-color: #ef4444; color: #fca5a5; }
+  .clue-reminder {
+    font-size: 11px; color: #fde047; background: rgba(250, 204, 21, 0.12);
+    border: 1px dashed rgba(250, 204, 21, 0.45); padding: 3px 8px; border-radius: 8px;
+    cursor: pointer;
+  }
+
+  /* Family Suspect Cards */
+  .family-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    margin-top: 10px;
+  }
+  @media (max-width: 720px) {
+    .family-grid { grid-template-columns: repeat(2, 1fr); }
+    .hud-grid { grid-template-columns: 1fr; }
+    .role-badge-box { flex-direction: row; justify-content: space-between; align-items: center; }
+  }
+  .suspect-card {
+    background: linear-gradient(175deg, #241e38 0%, #171324 100%);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 10px;
+    position: relative;
+    transition: transform .15s, border-color .15s, box-shadow .15s;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .suspect-card.is-me { border-color: rgba(56, 189, 248, 0.45); }
+  .suspect-card.targetable {
+    cursor: pointer;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25), 0 8px 22px rgba(251, 191, 36, 0.22);
+    animation: pulseBorder 1.1s ease-in-out infinite alternate;
+  }
+  .suspect-card.targetable:hover { transform: translateY(-4px) scale(1.02); }
+  @keyframes pulseBorder {
+    from { border-color: #fbbf24; }
+    to { border-color: #f97316; }
+  }
+  .suspect-card.top-suspect {
+    box-shadow: 0 0 22px rgba(239, 68, 68, 0.28);
+  }
+  .top-crown {
+    position: absolute; top: -9px; left: 10px;
+    background: #ef4444; color: #fff; font-size: 10px; font-weight: 900;
+    padding: 2px 7px; border-radius: 999px; display: none;
+    box-shadow: 0 2px 8px rgba(239,68,68,0.5);
+  }
+  .suspect-card.top-suspect .top-crown { display: block; }
+
+  .nunchi-badge {
+    position: absolute; top: 8px; right: 8px;
+    font-size: 10.5px; font-weight: 800; padding: 3px 7px; border-radius: 8px;
+    background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(255,255,255,0.2);
+    z-index: 3;
+  }
+  .nunchi-badge.dodge { color: #93c5fd; border-color: #60a5fa; }
+  .nunchi-badge.cry { color: #f9a8d4; border-color: #f472b6; }
+  .nunchi-badge.capture { color: #fcd34d; border-color: #f59e0b; }
+
+  .preview-pill {
+    position: absolute; top: 44px; left: 50%; transform: translateX(-50%);
+    background: #111827; border: 2px solid var(--gold); color: #fff;
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 900;
+    white-space: nowrap; z-index: 10; display: none;
+    max-width: calc(100% - 8px); text-align: center; line-height: 1.25;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.65);
+  }
+  .suspect-card.targetable .preview-pill { display: block; }
+  .preview-pill.warn { border-color: #f472b6; color: #fbcfe8; }
+  .preview-pill.good { border-color: #34d399; color: #a7f3d0; }
+
+  .portrait-wrap {
+    width: 86px; height: 86px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #372f54, #1b162b);
+    border: 2px solid rgba(255,255,255,0.14);
+    margin: 6px 0 6px; overflow: hidden; position: relative;
+  }
+  .suspect-name { font-weight: 900; font-size: 14px; margin-bottom: 3px; }
+  .sus-row {
+    width: 100%; display: flex; justify-content: space-between; font-size: 11.5px;
+    font-weight: 800; color: #cbd5e1; margin-bottom: 3px;
+  }
+  .sus-bar {
+    width: 100%; height: 9px; background: rgba(255,255,255,0.1);
+    border-radius: 999px; overflow: hidden; margin-bottom: 7px;
+  }
+  .sus-fill {
+    height: 100%; width: 20%; border-radius: 999px;
+    transition: width .45s cubic-bezier(.22,1,.36,1), background .3s;
+  }
+  .speech-mini {
+    width: 100%; min-height: 36px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px; padding: 6px 8px;
+    font-size: 11.5px; color: #e4e4e7; text-align: center;
+    line-height: 1.35; display: flex; align-items: center; justify-content: center;
+  }
+  .float-delta {
+    position: absolute; top: 30%; left: 50%; transform: translateX(-50%);
+    font-size: 20px; font-weight: 900; pointer-events: none; z-index: 20;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.9);
+    animation: floatUp 1.05s ease-out forwards;
+  }
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+    30% { opacity: 1; transform: translate(-50%, -18px) scale(1.18); }
+    100% { opacity: 0; transform: translate(-50%, -52px) scale(0.95); }
+  }
+
+  /* Action Log & Combo Banner */
+  .log-strip {
+    margin-top: 10px;
+    background: rgba(16, 14, 24, 0.85);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 12px;
+    padding: 9px 13px;
+    font-size: 12.5px; color: #e2e8f0;
+    min-height: 40px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .combo-toast {
+    position: fixed; top: 20%; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff; font-size: clamp(18px, 4vw, 28px); font-weight: 900;
+    padding: 12px 26px; border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(239, 68, 68, 0.6);
+    border: 2px solid #fef08a;
+    z-index: 100; display: none; pointer-events: none;
+  }
+  .combo-toast.show { display: block; animation: slamIn 0.4s ease forwards; }
+
+  /* Hand Cards */
+  .hand-section {
+    margin-top: 10px;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 12px;
+  }
+  .hand-title-row {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+  }
+  .hand-title { font-size: 13px; font-weight: 900; color: var(--gold); }
+  .hand-sub { font-size: 11.5px; color: var(--muted); }
+  .cards-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  }
+  @media (max-width: 600px) { .cards-row { grid-template-columns: 1fr; } }
+  .play-card {
+    background: linear-gradient(160deg, #2d2546 0%, #1d1830 100%);
+    border: 2px solid rgba(255,255,255,0.14);
+    border-radius: 14px; padding: 12px;
+    cursor: pointer; text-align: left;
+    transition: transform .14s, border-color .14s, box-shadow .14s;
+    position: relative;
+  }
+  .play-card:hover:not(.disabled) {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+  }
+  .play-card.selected {
+    border-color: var(--gold);
+    background: linear-gradient(160deg, #42315c 0%, #261c3d 100%);
+    box-shadow: 0 0 0 2px rgba(251,191,36,0.35);
+    transform: translateY(-4px);
+  }
+  .play-card.golden {
+    background: linear-gradient(155deg, #5c3c0e 0%, #2a1b08 100%);
+    border-color: #fbbf24;
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.3);
+  }
+  .play-card.disabled { opacity: 0.45; cursor: not-allowed; }
+  .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .card-icon { font-size: 22px; }
+  .card-type {
+    font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    background: rgba(255,255,255,0.1); color: #e2e8f0;
+  }
+  .card-type.atk { background: rgba(239,68,68,0.22); color: #fca5a5; }
+  .card-type.def { background: rgba(16,185,129,0.22); color: #6ee7b7; }
+  .card-type.trick { background: rgba(168,85,247,0.25); color: #d8b4fe; }
+  .card-type.gold { background: rgba(251,191,36,0.3); color: #fef08a; }
+  .card-name { font-size: 14px; font-weight: 900; color: #fff; margin-bottom: 4px; }
+  .card-desc { font-size: 12px; color: #cbd5e1; line-height: 1.4; }
+
+  .nunchi-legend {
+    margin-top: 8px; display: flex; gap: 10px; flex-wrap: wrap;
+    font-size: 11px; color: var(--muted); justify-content: center;
+  }
+
+  /* ================= MODALS (WHISPER / VERDICT) ================= */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(5, 4, 10, 0.84);
+    backdrop-filter: blur(6px); z-index: 80;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+  }
+  .modal-backdrop.open { display: flex; animation: fadeIn .25s ease; }
+  .modal-card {
+    width: 100%; max-width: 520px; margin: auto 0;
+    max-height: calc(100dvh - 32px); overflow-y: auto;
+    background: linear-gradient(165deg, #261f3d 0%, #151123 100%);
+    border: 2px solid rgba(251, 191, 36, 0.45);
+    border-radius: 22px; padding: 22px 20px;
+    text-align: center;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.75);
+  }
+  .modal-kicker {
+    display: inline-block; font-size: 11px; font-weight: 900;
+    padding: 3px 10px; border-radius: 999px;
+    background: rgba(168, 85, 247, 0.22); color: #e9d5ff;
+    border: 1px solid rgba(168, 85, 247, 0.5); margin-bottom: 8px;
+  }
+  .modal-title { font-size: 22px; font-weight: 900; margin: 4px 0 10px; color: var(--gold); }
+  .modal-body { font-size: 14px; color: #e4e4e7; line-height: 1.55; margin-bottom: 16px; }
+  .whisper-avatar-row { display: flex; justify-content: center; margin: 6px 0 12px; }
+  .choice-stack { display: flex; flex-direction: column; gap: 9px; }
+  .choice-btn {
+    background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.18);
+    color: #fff; border-radius: 14px; padding: 12px 14px;
+    text-align: left; cursor: pointer; transition: all .15s;
+  }
+  .choice-btn:hover { background: rgba(251, 191, 36, 0.16); border-color: var(--gold); transform: translateY(-1px); }
+  .choice-btn strong { display: block; font-size: 14px; margin-bottom: 2px; color: #fef08a; }
+  .choice-btn span { font-size: 12px; color: #cbd5e1; }
+
+  .verdict-box {
+    background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px; padding: 12px; margin: 12px 0 16px;
+    display: flex; align-items: center; gap: 12px; text-align: left;
+  }
+  .verdict-clue-svg {
+    width: 68px; height: 68px; flex-shrink: 0;
+    background: radial-gradient(circle, rgba(251,191,36,0.25), rgba(0,0,0,0.4));
+    border: 1.5px solid rgba(251,191,36,0.55); border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .verdict-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff;
+    border: none; border-radius: 12px; padding: 12px 20px;
+    font-size: 14px; font-weight: 900; cursor: pointer;
+  }
+  .btn-secondary {
+    background: var(--panel-light); color: #fff;
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 12px 18px;
+    font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+
+  /* ===================== SMALL MOBILE (<=480px, e.g. 390x844) ===================== */
+  @media (max-width: 480px) {
+    #app {
+      padding: calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
+      gap: 8px;
+    }
+    .topbar { padding: 7px 10px; gap: 6px; }
+    .brand { font-size: 13.5px; gap: 6px; }
+    .topbar-btns { gap: 5px; }
+    .btn-sm { padding: 7px 9px; font-size: 11.5px; }
+    .title-card { padding: 22px 14px; border-radius: 18px; }
+    .hero-title { font-size: 30px; }
+    .hero-sub { font-size: 13px; margin-bottom: 14px; }
+    .title-stage { width: 200px; height: 125px; margin-bottom: 12px; }
+    .title-stage svg { width: 200px; height: 125px; }
+    .mode-picker { gap: 6px; margin-bottom: 14px; }
+    .mode-btn { padding: 9px 10px; font-size: 12.5px; flex: 1 1 auto; }
+    .btn-start { width: 100%; padding: 14px 18px; font-size: 15.5px; }
+    .stats-row { gap: 10px; font-size: 11.5px; margin-top: 14px; }
+    .hud-grid { padding: 10px; gap: 8px; border-radius: 14px; }
+    .mom-avatar { width: 54px; height: 54px; }
+    .mom-name { font-size: 13px; }
+    .turn-pill { font-size: 11px; padding: 2px 8px; }
+    .clue-reminder { padding: 6px 10px; }
+    .family-grid { gap: 8px; }
+    .suspect-card { padding: 8px 6px; border-radius: 14px; }
+    .portrait-wrap { width: 72px; height: 72px; }
+    .suspect-name { font-size: 13px; }
+    .nunchi-badge { font-size: 9.5px; padding: 2px 5px; top: 6px; right: 6px; }
+    .preview-pill { font-size: 11px; padding: 3px 8px; top: 40px; white-space: normal; line-height: 1.25; max-width: calc(100% - 8px); text-align: center; }
+    .speech-mini { font-size: 11px; min-height: 34px; padding: 5px 6px; }
+    .log-strip { padding: 9px 10px; font-size: 12px; }
+    .hand-section { padding: 10px; }
+    .hand-title-row { flex-wrap: wrap; gap: 4px; }
+    .play-card { padding: 11px; }
+    .modal-backdrop { padding: 12px; }
+    .modal-card { padding: 18px 14px; border-radius: 18px; max-height: calc(100dvh - 24px); }
+    .modal-title { font-size: 19px; }
+    .choice-btn { padding: 12px; min-height: 48px; }
+    .btn-primary, .btn-secondary { padding: 12px 14px; min-height: 46px; flex: 1 1 auto; }
+    .verdict-clue-svg { width: 56px; height: 56px; }
+    .subtitle-box { bottom: 9%; width: 92%; padding: 6px 10px; font-size: 12.5px; }
+    .cinema-hint { font-size: 10px; }
+    /* 모바일에서는 16:9가 너무 납작해 장면 속 단서가 자막에 가려지므로 4:3으로 키워 중앙 크롭합니다 */
+    .cinema-viewport { aspect-ratio: 4 / 3; }
+    .letterbox-top { padding: 0 8px; }
+    .ep-tag { font-size: 10px; }
+    .skip-btn { padding: 3px 8px; font-size: 10.5px; }
+    .letterbox-bot { justify-content: flex-end; padding: 0 8px; }
+    .letterbox-bot .cinema-hint:first-child { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="brand">🍮 누가 내 푸딩 먹었어? <span style="font-size:11px;color:#cbd5e1;font-weight:600;">시네마틱 에디션</span></div>
+    <div class="topbar-btns">
+      <button class="btn-sm" id="btnReplayIntro" onclick="replayIntro()" style="display:none;">🎬 오프닝</button>
+      <button class="btn-sm" id="btnSound" onclick="toggleSound()">🔊 사운드 ON</button>
+      <button class="btn-sm" onclick="goTitle()">🏠 타이틀</button>
+    </div>
+  </div>
+
+  <!-- 1. TITLE SCREEN -->
+  <section id="screen-title" class="screen active">
+    <div class="title-card">
+      <div class="title-badge">EPISODE 01 · 거실 식탁 가족 청문회</div>
+      <div class="title-stage">
+        <svg viewBox="0 0 240 150" width="240" height="150" class="pudding-float">
+          <defs>
+            <radialGradient id="tGlow" cx="50%" cy="55%" r="50%">
+              <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="tBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </linearGradient>
+            <linearGradient id="tCaramel" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7c2d12"/>
+              <stop offset="100%" stop-color="#451a03"/>
+            </linearGradient>
+          </defs>
+          <circle cx="120" cy="82" r="66" fill="url(#tGlow)"/>
+          <!-- Plate -->
+          <ellipse cx="120" cy="118" rx="84" ry="18" fill="#e2e8f0"/>
+          <ellipse cx="120" cy="115" rx="68" ry="12" fill="#ffffff"/>
+          <!-- Pudding body -->
+          <path d="M72 110 L86 48 Q120 38 154 48 L168 110 Q120 124 72 110 Z" fill="url(#tBody)" stroke="#d97706" stroke-width="2"/>
+          <!-- Caramel glaze -->
+          <path d="M84 52 Q120 35 156 52 Q158 68 148 70 Q138 62 132 76 Q124 64 114 75 Q102 63 92 72 Q82 67 84 52 Z" fill="url(#tCaramel)"/>
+          <!-- Gloss -->
+          <ellipse cx="104" cy="54" rx="10" ry="4" fill="#fff" opacity="0.55" transform="rotate(-14 104 54)"/>
+          <!-- Cherry -->
+          <path d="M122 36 Q132 18 144 20" stroke="#15803d" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="120" cy="40" r="10" fill="#dc2626"/>
+          <circle cx="117" cy="37" r="3" fill="#fecaca"/>
+          <!-- Sparkles -->
+          <path d="M46 44 L49 52 L57 55 L49 58 L46 66 L43 58 L35 55 L43 52 Z" fill="#fef08a"/>
+          <path d="M192 34 L194 40 L200 42 L194 44 L192 50 L190 44 L184 42 L190 40 Z" fill="#fde047"/>
+        </svg>
+      </div>
+      <h1 class="hero-title">누가 내 푸딩 먹었어?!</h1>
+      <p class="hero-sub">
+        엄마의 한정판 로열 카라멜 푸딩이 새벽 2시에 감쪽같이 사라졌다!<br/>
+        오프닝 속 <strong>찰나의 단서</strong>를 포착하고, <strong>1클릭 4턴 눈치 싸움</strong>에서 살아남아라!
+      </p>
+      <div class="mode-picker" id="modePicker">
+        <button class="mode-btn selected" data-mode="random" onclick="selectMode('random')">🎲 역할 랜덤</button>
+        <button class="mode-btn" data-mode="innocent" onclick="selectMode('innocent')">🔍 결백 탐정</button>
+        <button class="mode-btn" data-mode="culprit" onclick="selectMode('culprit')">😈 진범 누명</button>
+      </div>
+      <button class="btn-start" onclick="startEpisode(true)">▶ 에피소드 1 시작 — 사운드 ON</button>
+      <div class="stats-row">
+        <span>총 판수: <strong id="stPlays">0</strong></span>
+        <span>승리: <strong id="stWins">0</strong></span>
+        <span>완전범죄: <strong id="stPerfect">0</strong></span>
+        <span>현재 연승: <strong id="stStreak">0</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CINEMATIC OPENING SCREEN -->
+  <section id="screen-cinema" class="screen">
+    <div class="cinema-shell" id="cinemaShell">
+      <div class="cinema-viewport" id="cinemaViewport" onclick="nextCut()">
+        <div class="letterbox-top">
+          <span class="ep-tag" id="cutTag">SCENE 1 / 4 · AM 06:30 주방</span>
+          <button class="skip-btn" onclick="event.stopPropagation(); skipIntro();">⏭ 스킵</button>
+        </div>
+
+        <div class="flash-white" id="cinemaFlash"></div>
+
+        <!-- SCENE 1: MOM STORES PUDDING -->
+        <div class="scene-layer" id="scene-1">
+          <svg viewBox="0 0 960 540" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="s1Wall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fef3c7"/>
+                <stop offset="100%" stop-color="#fde68a"/>
+              </linearGradient>
+              <linearGradient id="s1Sun" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+                <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g class="zoom-slow">
+              <rect width="960" height="540" fill="url(#s1Wall)"/>
+              <!-- Window + Sunbeams -->
+              <rect x="65" y="75" width="175" height="175" rx="8" fill="#bae6fd" stroke="#92400e" stroke-width="8"/>
+              <line x1="152" y1="75" x2="152" y2="250" stroke="#92400e" stroke-width="6"/>
+              <line x1="65" y1="162" x2="240" y2="162" stroke="#92400e" stroke-width="6"/>
+              <polygon points="65,250 240,250 480,540 160,540" fill="url(#s1Sun)"/>
+              <!-- Kitchen Counter -->
+              <rect x="0" y="395" width="960" height="145" fill="#d97706"/>
+              <rect x="0" y="388" width="960" height="16" fill="#fffbeb"/>
+              <!-- Open Fridge on Right -->
+              <rect x="610" y="80" width="230" height="360" rx="16" fill="#e2e8f0" stroke="#94a3b8" stroke-width="5"/>
+              <rect x="628" y="102" width="194" height="316" rx="8" fill="#ecfeff"/>
+              <line x1="628" y1="196" x2="822" y2="196" stroke="#67e8f9" stroke-width="6"/>
+              <line x1="628" y1="294" x2="822" y2="294" stroke="#67e8f9" stroke-width="6"/>
+              <!-- Open Door -->
+              <polygon points="840,80 935,108 935,415 840,440" fill="#cbd5e1" stroke="#94a3b8" stroke-width="4"/>
+              <!-- Pudding glowing on top shelf -->
+              <circle cx="725" cy="156" r="46" fill="#fde047" opacity="0.45"/>
+              <ellipse cx="725" cy="184" rx="40" ry="9" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+              <path d="M697 180 L705 144 Q725 137 745 144 L753 180 Q725 188 697 180 Z" fill="#facc15" stroke="#d97706" stroke-width="2"/>
+              <path d="M704 146 Q725 135 746 146 Q742 158 732 156 Q725 164 716 155 Q707 159 704 146 Z" fill="#7c2d12"/>
+              <circle cx="725" cy="138" r="6" fill="#dc2626"/>
+              <!-- Milk & Eggs on lower shelf -->
+              <rect x="652" y="232" width="38" height="58" rx="4" fill="#38bdf8"/>
+              <rect x="652" y="250" width="38" height="22" fill="#fff"/>
+              <ellipse cx="755" cy="276" rx="28" ry="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <!-- Happy Mom Character -->
+              <g transform="translate(330, 125)">
+                <!-- Hair back -->
+                <circle cx="110" cy="86" r="66" fill="#451a03"/>
+                <circle cx="165" cy="52" r="24" fill="#451a03"/>
+                <!-- Body / Apron -->
+                <path d="M44 265 Q52 162 110 162 Q168 162 176 265 Z" fill="#fb7185"/>
+                <path d="M68 265 L75 180 L145 180 L152 265 Z" fill="#fff1f2"/>
+                <!-- Ribbon Box in hand -->
+                <rect x="135" y="198" width="76" height="54" rx="8" fill="#fef08a" stroke="#d97706" stroke-width="3"/>
+                <line x1="173" y1="198" x2="173" y2="252" stroke="#ef4444" stroke-width="7"/>
+                <line x1="135" y1="225" x2="211" y2="225" stroke="#ef4444" stroke-width="7"/>
+                <!-- Face -->
+                <circle cx="110" cy="100" r="52" fill="#fed7aa"/>
+                <path d="M58 92 Q84 44 162 84 Q142 32 108 34 Q68 36 58 92 Z" fill="#451a03"/>
+                <!-- Happy eyes -->
+                <path d="M84 96 Q94 84 104 96" stroke="#451a03" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M120 96 Q130 84 140 96" stroke="#451a03" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <!-- Blush & Smile -->
+                <ellipse cx="82" cy="110" rx="9" ry="5" fill="#fb7185" opacity="0.55"/>
+                <ellipse cx="142" cy="110" rx="9" ry="5" fill="#fb7185" opacity="0.55"/>
+                <path d="M98 118 Q112 134 126 118" stroke="#9a3412" stroke-width="4" fill="none" stroke-linecap="round"/>
+              </g>
+              <!-- Dream Speech Bubble -->
+              <g transform="translate(155, 72)">
+                <ellipse cx="120" cy="60" rx="112" ry="44" fill="#ffffff" stroke="#f59e0b" stroke-width="4"/>
+                <circle cx="220" cy="102" r="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
+                <circle cx="242" cy="116" r="6" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
+                <text x="120" y="54" text-anchor="middle" fill="#92400e" font-size="17" font-weight="900">✨ 한정판 로열 푸딩 ✨</text>
+                <text x="120" y="78" text-anchor="middle" fill="#b45309" font-size="14" font-weight="700">오늘 밤 드라마 보며 먹어야지~</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- SCENE 2: 02:00 AM SHADOW CULPRIT + CLUE ITEM -->
+        <div class="scene-layer" id="scene-2">
+          <svg viewBox="0 0 960 540" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="s2Beam" x1="1" y1="0.4" x2="0" y2="0.7">
+                <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect width="960" height="540" fill="#070812"/>
+            <!-- Wall Clock 02:00 AM -->
+            <g transform="translate(135, 118)">
+              <circle cx="0" cy="0" r="46" fill="#1e293b" stroke="#475569" stroke-width="6"/>
+              <line x1="0" y1="0" x2="0" y2="-28" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="21" y2="-12" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="4" fill="#fbbf24"/>
+              <text x="0" y="70" text-anchor="middle" fill="#38bdf8" font-size="18" font-weight="900">02:00 AM</text>
+            </g>
+            <!-- Fridge Open Cyan Glow -->
+            <rect x="640" y="90" width="215" height="350" rx="14" fill="#1e293b" stroke="#334155" stroke-width="5"/>
+            <rect x="656" y="110" width="182" height="308" rx="8" fill="#cffafe"/>
+            <line x1="656" y1="204" x2="838" y2="204" stroke="#22d3ee" stroke-width="5"/>
+            <line x1="656" y1="300" x2="838" y2="300" stroke="#22d3ee" stroke-width="5"/>
+            <!-- Volumetric Light Beam -->
+            <polygon points="656,110 656,418 180,520 180,175" fill="url(#s2Beam)"/>
+            <!-- Floor -->
+            <rect x="0" y="425" width="960" height="115" fill="#0f172a"/>
+
+            <!-- Black Conan-style Shadow Culprit -->
+            <g class="shadow-creep" transform="translate(350, 130)">
+              <path d="M62 295 Q70 165 130 158 Q195 165 205 295 Z" fill="#050507"/>
+              <circle cx="132" cy="100" r="54" fill="#050507"/>
+              <!-- Glowing Evil Eyes & Grin -->
+              <polygon points="104,92 126,98 106,104" fill="#fef08a"/>
+              <polygon points="164,92 142,98 162,104" fill="#fef08a"/>
+              <path d="M114 122 Q135 136 156 118" stroke="#f8fafc" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <!-- Spoon action -->
+              <line x1="175" y1="190" x2="245" y2="152" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+              <ellipse cx="250" cy="149" rx="14" ry="8" fill="#cbd5e1" transform="rotate(-24 250 149)"/>
+            </g>
+
+            <!-- Comic Slurp SFX -->
+            <g class="slurp-pop" transform="translate(360, 108)">
+              <text x="0" y="0" fill="#fde047" stroke="#000" stroke-width="6" paint-order="stroke" font-size="42" font-weight="900">후루룩— 촵!!</text>
+            </g>
+
+            <!-- Tossed Empty Cup -->
+            <g class="cup-toss" transform="translate(520, 250)">
+              <path d="M-16 -14 L16 -14 L12 16 L-12 16 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.5"/>
+              <line x1="-18" y1="-14" x2="18" y2="-14" stroke="#f8fafc" stroke-width="4"/>
+            </g>
+
+            <!-- Trash Can on Right-Bottom -->
+            <g transform="translate(740, 358)">
+              <path d="M-36 0 L36 0 L28 78 L-28 78 Z" fill="#334155" stroke="#64748b" stroke-width="4"/>
+              <line x1="-14" y1="12" x2="-10" y2="66" stroke="#1e293b" stroke-width="4"/>
+              <line x1="0" y1="12" x2="0" y2="66" stroke="#1e293b" stroke-width="4"/>
+              <line x1="14" y1="12" x2="10" y2="66" stroke="#1e293b" stroke-width="4"/>
+            </g>
+
+            <!-- GOLDEN SPARKLING CLUE ITEM NEXT TO TRASH CAN (dynamic!) -->
+            <g id="scene2ClueGroup" transform="translate(656, 348)">
+              <circle cx="0" cy="0" r="34" fill="#fde047" opacity="0.22" class="glint-pulse"/>
+              <g id="scene2ClueMount" class="glint-pulse"></g>
+              <text x="0" y="-44" text-anchor="middle" fill="#fef08a" stroke="#0b1220" stroke-width="4" paint-order="stroke" font-size="14" font-weight="900">✨ 툭! 무언가 떨어졌다…!</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- SCENE 3: DISCOVERY & MOM EXPLOSION + TITLE SLAM -->
+        <div class="scene-layer" id="scene-3">
+          <svg viewBox="0 0 960 540" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+            <rect width="960" height="540" fill="#450a0a"/>
+            <!-- Rotating Red/Black Speedlines -->
+            <g class="spin-lines" opacity="0.65">
+              <polygon points="480,270 430,-120 530,-120" fill="#dc2626"/>
+              <polygon points="480,270 760,-90 860,-20" fill="#991b1b"/>
+              <polygon points="480,270 1040,120 1040,230" fill="#dc2626"/>
+              <polygon points="480,270 1040,360 980,470" fill="#991b1b"/>
+              <polygon points="480,270 720,660 600,660" fill="#dc2626"/>
+              <polygon points="480,270 340,660 220,660" fill="#991b1b"/>
+              <polygon points="480,270 -80,440 -80,320" fill="#dc2626"/>
+              <polygon points="480,270 -80,180 -20,70" fill="#991b1b"/>
+              <polygon points="480,270 120,-90 240,-120" fill="#dc2626"/>
+            </g>
+            <!-- Left Inset: Empty Shelf + Trash Cup -->
+            <g transform="translate(55, 108)">
+              <rect x="0" y="0" width="210" height="145" rx="12" fill="#0f172a" stroke="#f8fafc" stroke-width="4"/>
+              <rect x="16" y="16" width="178" height="113" rx="6" fill="#cffafe"/>
+              <line x1="16" y1="95" x2="194" y2="95" stroke="#06b6d4" stroke-width="5"/>
+              <text x="105" y="72" text-anchor="middle" fill="#0e7490" font-size="34" font-weight="900">텅…</text>
+              <text x="105" y="122" text-anchor="middle" fill="#475569" font-size="13" font-weight="800">빈 선반 + 쓰레기통 빈 컵!</text>
+            </g>
+            <!-- Furious Mom Center-Right -->
+            <g transform="translate(365, 118)">
+              <circle cx="115" cy="96" r="76" fill="#451a03"/>
+              <circle cx="178" cy="54" r="28" fill="#451a03"/>
+              <circle cx="115" cy="112" r="62" fill="#fca5a5"/>
+              <path d="M53 102 Q86 44 176 92 Q152 34 114 36 Q66 38 53 102 Z" fill="#451a03"/>
+              <!-- Angry Vein -->
+              <path d="M150 74 L158 82 M158 74 L150 82" stroke="#991b1b" stroke-width="4"/>
+              <!-- Furious Eyes -->
+              <line x1="76" y1="92" x2="108" y2="106" stroke="#1c1917" stroke-width="7" stroke-linecap="round"/>
+              <line x1="154" y1="92" x2="122" y2="106" stroke="#1c1917" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="94" cy="112" r="6" fill="#1c1917"/>
+              <circle cx="136" cy="112" r="6" fill="#1c1917"/>
+              <!-- Shouting Mouth -->
+              <ellipse cx="115" cy="144" rx="22" ry="18" fill="#7f1d1d" stroke="#1c1917" stroke-width="4"/>
+            </g>
+            <!-- Lightning Bolts -->
+            <polygon points="735,90 700,170 735,170 695,255 775,155 738,155" fill="#fef08a"/>
+            <!-- Slamming Title Logo -->
+            <g class="slam-in" transform="translate(480, 365)">
+              <text x="0" y="-12" text-anchor="middle" fill="#fef08a" stroke="#7f1d1d" stroke-width="10" paint-order="stroke" font-size="56" font-weight="900">쾅!! 누가 내 푸딩 먹었어?!</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- SCENE 4: ROLE REVEAL -->
+        <div class="scene-layer" id="scene-4">
+          <svg viewBox="0 0 960 540" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="s4Spot" cx="50%" cy="42%" r="52%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#090712" stop-opacity="0.98"/>
+              </radialGradient>
+            </defs>
+            <rect width="960" height="540" fill="#090712"/>
+            <rect width="960" height="540" fill="url(#s4Spot)"/>
+            <!-- Spotlight Cone -->
+            <polygon points="480,-20 260,540 700,540" fill="#fde047" opacity="0.09"/>
+            <!-- Dynamic Role Content Mounted by JS -->
+            <g id="scene4RoleMount"></g>
+          </svg>
+        </div>
+
+        <div class="subtitle-box" id="cinemaSubtitle">
+          <span class="subtitle-speaker">엄마</span>"우와~ 드디어 구한 한정판 로열 카라멜 푸딩!"
+        </div>
+
+        <div class="letterbox-bot">
+          <span class="cinema-hint">화면 탭: 다음 장면 · 자동 재생 중</span>
+          <span class="cinema-hint" id="cutProgressText">1 / 4</span>
+        </div>
+        <div class="timeline-bar"><div class="timeline-fill" id="timelineFill"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GAMEPLAY SCREEN -->
+  <section id="screen-game" class="screen">
+    <!-- MOM JUDGE HUD -->
+    <div class="hud-grid">
+      <div class="mom-bar">
+        <div class="mom-avatar" id="momAvatar"></div>
+        <div class="mom-info">
+          <div class="mom-header">
+            <span class="mom-name">🔥 재판장 엄마 · 분노 <span id="rageVal">20</span>%</span>
+            <span class="turn-pill" id="turnPill">TURN 1 / 4</span>
+          </div>
+          <div class="rage-track"><div class="rage-fill" id="rageFill"></div></div>
+          <div class="mom-speech" id="momSpeech">"다들 식탁에 앉아! 솔직히 불기 전엔 아무도 못 일어나!"</div>
+        </div>
+      </div>
+      <div class="role-badge-box">
+        <div class="role-chip innocent" id="roleChip">🔍 내 역할: 결백 탐정</div>
+        <div class="clue-reminder" id="clueReminder" onclick="peekClueHint()">✨ 오프닝 단서 기억하기</div>
+      </div>
+    </div>
+
+    <!-- 4 FAMILY SUSPECTS -->
+    <div class="family-grid" id="familyGrid"></div>
+
+    <!-- ACTION LOG -->
+    <div class="log-strip">
+      <span id="logText">카드를 1장 클릭해 이번 턴 행동을 선택하세요!</span>
+      <button class="btn-sm" id="btnCancelSelect" onclick="cancelCardSelect()" style="display:none;">선택 취소</button>
+    </div>
+
+    <!-- HAND CARDS -->
+    <div class="hand-section">
+      <div class="hand-title-row">
+        <span class="hand-title">🃏 이번 턴 행동 카드 (1클릭 사용)</span>
+        <span class="hand-sub" id="handPrompt">카드 3장 중 1장을 골라주세요</span>
+      </div>
+      <div class="cards-row" id="cardsRow"></div>
+      <div class="nunchi-legend">
+        <span>😴 <strong>딴청</strong>: 지목 의심 반감</span>
+        <span>🥺 <strong>울먹임</strong>: 공격 시 역풍(나 +15%)</span>
+        <span>📸 <strong>캡처 대기</strong>: 방어 카드 쓰면 반격(+10%)</span>
+        <span>⚡ <strong>협공</strong>: AI와 같은 대상 지목 시 +12%</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- COMBO TOAST -->
+<div class="combo-toast" id="comboToast">⚡ 가족 협공! +12%</div>
+
+<!-- CORRIDOR WHISPER MODAL (AFTER TURN 2) -->
+<div class="modal-backdrop" id="modalWhisper">
+  <div class="modal-card">
+    <div class="modal-kicker">🚪 2턴 종료 · 복도 문틈 귓속말</div>
+    <h2 class="modal-title" id="whisperTitle">동생이 화장실 앞에서 속삭인다…</h2>
+    <div class="whisper-avatar-row" id="whisperAvatar"></div>
+    <p class="modal-body" id="whisperBody"></p>
+    <div class="choice-stack" id="whisperChoices"></div>
+  </div>
+</div>
+
+<!-- FINAL VERDICT MODAL -->
+<div class="modal-backdrop" id="modalVerdict">
+  <div class="modal-card">
+    <div class="modal-kicker" id="verdictKicker">🔨 최종 판결 — 탕! 탕! 탕!</div>
+    <h2 class="modal-title" id="verdictTitle">대성공! 진짜 범인 검거!</h2>
+    <p class="modal-body" id="verdictBody"></p>
+    <div class="verdict-box">
+      <div class="verdict-clue-svg" id="verdictClueSvg"></div>
+      <div>
+        <div style="font-size:12px;color:#fde047;font-weight:800;margin-bottom:3px;" id="verdictClueTitle">오프닝 현장 증거</div>
+        <div style="font-size:12.5px;color:#e4e4e7;line-height:1.45;" id="verdictClueDesc"></div>
+      </div>
+    </div>
+    <div class="verdict-actions">
+      <button class="btn-primary" onclick="startEpisode(false)">🔄 바로 다음 판 (스킵)</button>
+      <button class="btn-secondary" onclick="startEpisode(true)">🎬 오프닝부터 새 판</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================== AUDIO SYNTH ENGINE (Web Audio API) ===================== */
+let audioCtx = null;
+let soundOn = true;
+
+function ensureAudio() {
+  if (!soundOn) return null;
+  try {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') {
+      const pr = audioCtx.resume();
+      if (pr && pr.catch) pr.catch(() => {});
+    }
+    return audioCtx;
+  } catch (e) {
+    audioCtx = null;
+    return null;
+  }
+}
+
+// 모바일 브라우저는 첫 사용자 입력에서 AudioContext를 풀어줘야 소리가 납니다.
+window.addEventListener('pointerdown', () => { if (soundOn) ensureAudio(); }, { passive: true });
+window.addEventListener('keydown', () => { if (soundOn) ensureAudio(); });
+
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById('btnSound').textContent = soundOn ? '🔊 사운드 ON' : '🔇 사운드 OFF';
+  if (soundOn) playTone(523, 0.08, 'triangle', 0.12);
+}
+
+function playTone(freq, dur = 0.14, type = 'sine', vol = 0.14, delay = 0, slideTo = null) {
+  try {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  } catch (e) {}
+}
+
+function playNoise(dur = 0.2, vol = 0.16, delay = 0) {
+  try {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const bufSize = Math.floor(ctx.sampleRate * dur);
+    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+    src.connect(gain);
+    gain.connect(ctx.destination);
+    src.start(ctx.currentTime + delay);
+  } catch (e) {}
+}
+
+const SFX = {
+  musicBox() {
+    [523.25, 659.25, 783.99, 1046.5, 783.99, 880, 1046.5].forEach((f, i) => {
+      playTone(f, 0.28, 'triangle', 0.11, i * 0.18);
+    });
+  },
+  sneakSlurp() {
+    playTone(190, 0.35, 'sawtooth', 0.06, 0, 110);
+    playTone(220, 0.22, 'sine', 0.14, 0.55, 680); // slurp up
+    playTone(680, 0.1, 'triangle', 0.15, 0.78, 280); // chwap!
+    playTone(1318, 0.18, 'sine', 0.12, 1.35); // sparkle clue glint
+    playTone(1760, 0.22, 'sine', 0.11, 1.5);
+  },
+  momExplode() {
+    playTone(620, 0.16, 'sawtooth', 0.14, 0, 110); // record scratch
+    playNoise(0.32, 0.25, 0.22); // boom!
+    playTone(95, 0.45, 'sawtooth', 0.22, 0.22, 42);
+    playTone(130, 0.35, 'square', 0.12, 0.25, 58);
+  },
+  roleReveal(isCulprit) {
+    if (isCulprit) {
+      playTone(220, 0.35, 'sawtooth', 0.12, 0, 155);
+      playTone(155, 0.45, 'sawtooth', 0.14, 0.28, 110);
+    } else {
+      playTone(440, 0.14, 'triangle', 0.14, 0);
+      playTone(554, 0.14, 'triangle', 0.14, 0.12);
+      playTone(659, 0.28, 'triangle', 0.16, 0.24);
+    }
+  },
+  cardClick() { playTone(480, 0.07, 'triangle', 0.12, 0, 620); },
+  hit() { playTone(260, 0.12, 'square', 0.11, 0, 140); playNoise(0.08, 0.12); },
+  defend() { playTone(420, 0.14, 'sine', 0.12, 0, 680); },
+  backfire() { playTone(320, 0.16, 'sawtooth', 0.14, 0, 120); playTone(180, 0.22, 'sawtooth', 0.14, 0.15, 95); },
+  combo() {
+    [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.18, 'square', 0.11, i * 0.07));
+  },
+  whisper() {
+    playTone(392, 0.22, 'sine', 0.09, 0);
+    playTone(370, 0.28, 'sine', 0.09, 0.18);
+  },
+  gavelWin() {
+    playNoise(0.12, 0.2, 0); playNoise(0.12, 0.2, 0.2);
+    [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.28, 'triangle', 0.15, 0.42 + i * 0.1));
+  },
+  gavelLose() {
+    playNoise(0.16, 0.22, 0);
+    [330, 311, 293, 220].forEach((f, i) => playTone(f, 0.3, 'sawtooth', 0.12, 0.25 + i * 0.16));
+  }
+};
+
+/* ===================== CHARACTERS, CLUES & CUSTOM SVG ===================== */
+const FAMILY_META = {
+  dad: {
+    id: 'dad', name: '아빠', color: '#60a5fa',
+    clueName: '둥근 안경',
+    clueDesc: '새벽 2시 쓰레기통 옆에 떨어져 있던 아빠의 둥근 금테 안경!',
+    trait: '😴 딴청 장인',
+    lines: {
+      idle: ['"아빠는 10시에 기절해서 잤다니까?"', '"요즘 혈당 때문에 단 거 안 먹어~"'],
+      attacked: ['"어허! 아빠한테 왜 그래!"', '"야, 나 진짜 억울하다니까?"'],
+      dodge: ['"음? 뭐라고? 아빠 피곤해서 못 들었어~"'],
+      culpritSlip: ['"카라멜 시럽이 좀 달긴 했... 아니, 달 것 같다고!"']
+    }
+  },
+  bro: {
+    id: 'bro', name: '형', color: '#fbbf24',
+    clueName: '무선 이어폰 한 쪽',
+    clueDesc: '쓰레기통 옆에서 반짝이던 형의 흰색 무선 이어폰 한 쪽!',
+    trait: '📸 단톡방 캡처광',
+    lines: {
+      idle: ['"난 밤새 랭크 게임 돌렸어. 전적 기록 있음."', '"증거 없으면 함부로 지목하지 마라?"'],
+      attacked: ['"야! 내 방에서 한 발짝도 안 나왔거든?!"', '"오호라~ 너 지금 나한테 덮어씌우냐?"'],
+      capture: ['"캡처 각 나왔다 ㅋㅋ 방어해 보시지!"'],
+      culpritSlip: ['"숟가락이 은근 작더... 아니, 냉장고 근처 안 갔어!"']
+    }
+  },
+  sis: {
+    id: 'sis', name: '동생', color: '#f472b6',
+    clueName: '별 모양 머리핀',
+    clueDesc: '냉장고 빛 아래 반짝이던 동생의 노란 별 모양 머리핀!',
+    trait: '🥺 막내 울먹이기',
+    lines: {
+      idle: ['"난 키도 작아서 맨 윗칸 손도 안 닿아!"', '"엄마~ 나 진짜 안 먹었단 말이야~"'],
+      attacked: ['"으앙! 엄마, 나만 맨날 의심해!!"', '"진짜 너무해! 나 억울해서 울 거야!"'],
+      cry: ['"훌쩍… 나 건드리면 엄마한테 다 이를 거야…"'],
+      culpritSlip: ['"위에 체리가 제일 맛있... 아니, 예쁘게 생겼던데!"']
+    }
+  },
+  me: {
+    id: 'me', name: '나 (플레이어)', color: '#38bdf8',
+    clueName: '줄무늬 양말 한 짝',
+    clueDesc: '쓰레기통 옆에 흘리고 간 내 파란 줄무늬 양말 한 짝!',
+    trait: '🧠 주인공',
+    lines: {
+      idle: ['"침착하게 상황을 지켜보자…"', '"이 식탁에 범인이 있다."'],
+      attacked: ['"잠깐, 근거도 없이 왜 나야?!"', '"물타기 하지 마!"']
+    }
+  }
+};
+
+function renderClueSVG(id, size = 56) {
+  if (id === 'dad') {
+    return `<svg viewBox="-32 -24 64 48" width="${size}" height="${size}">
+      <circle cx="-13" cy="2" r="11" fill="#e0f2fe" fill-opacity="0.45" stroke="#fbbf24" stroke-width="3.5"/>
+      <circle cx="13" cy="2" r="11" fill="#e0f2fe" fill-opacity="0.45" stroke="#fbbf24" stroke-width="3.5"/>
+      <path d="M-2 2 Q0 -3 2 2" stroke="#fbbf24" stroke-width="3" fill="none"/>
+      <line x1="-24" y1="0" x2="-29" y2="-6" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+      <line x1="24" y1="0" x2="29" y2="-6" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+    </svg>`;
+  }
+  if (id === 'bro') {
+    return `<svg viewBox="-30 -30 60 60" width="${size}" height="${size}">
+      <rect x="-6" y="-2" width="9" height="24" rx="4.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+      <ellipse cx="3" cy="-8" rx="13" ry="11" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+      <circle cx="8" cy="-8" r="3.5" fill="#0f172a"/>
+      <rect x="-5" y="16" width="7" height="4" rx="2" fill="#38bdf8"/>
+    </svg>`;
+  }
+  if (id === 'sis') {
+    return `<svg viewBox="-32 -32 64 64" width="${size}" height="${size}">
+      <rect x="-24" y="-3" width="32" height="7" rx="3.5" fill="#f472b6" stroke="#be185d" stroke-width="2"/>
+      <polygon points="8,-20 12,-8 25,-8 15,0 19,12 8,5 -3,12 1,0 -9,-8 4,-8" fill="#fde047" stroke="#d97706" stroke-width="2"/>
+    </svg>`;
+  }
+  // me: striped sock
+  return `<svg viewBox="-32 -32 64 64" width="${size}" height="${size}">
+    <path d="M-10 -22 L10 -22 L10 4 L22 12 Q26 20 16 24 L-4 20 Q-12 16 -10 4 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+    <line x1="-10" y1="-13" x2="10" y2="-13" stroke="#ef4444" stroke-width="4"/>
+    <line x1="-10" y1="-4" x2="10" y2="-4" stroke="#3b82f6" stroke-width="4"/>
+    <circle cx="17" cy="17" r="6" fill="#3b82f6"/>
+  </svg>`;
+}
+
+function renderPortraitSVG(id, mood = 'normal') {
+  const skin = id === 'dad' ? '#f6c39b' : (id === 'sis' ? '#ffe0c7' : '#fed7aa');
+  let hair = '', acc = '', clothes = '#475569';
+  if (id === 'mom') {
+    clothes = '#fb7185';
+    hair = `<circle cx="50" cy="40" r="30" fill="#451a03"/><circle cx="76" cy="24" r="11" fill="#451a03"/>`;
+  } else if (id === 'dad') {
+    clothes = '#3b82f6';
+    hair = `<path d="M22 44 Q24 16 50 18 Q76 16 78 44 Q64 28 50 30 Q36 28 22 44 Z" fill="#334155"/>`;
+    acc = `<circle cx="39" cy="50" r="8" fill="none" stroke="#f59e0b" stroke-width="2.4"/><circle cx="61" cy="50" r="8" fill="none" stroke="#f59e0b" stroke-width="2.4"/><line x1="47" y1="50" x2="53" y2="50" stroke="#f59e0b" stroke-width="2"/>`;
+  } else if (id === 'bro') {
+    clothes = '#f59e0b';
+    hair = `<path d="M20 48 Q22 14 52 14 Q82 14 80 48 L72 34 L58 40 L48 31 L34 40 Z" fill="#1e293b"/>`;
+    acc = `<circle cx="23" cy="54" r="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>`;
+  } else if (id === 'sis') {
+    clothes = '#ec4899';
+    hair = `<circle cx="24" cy="48" r="13" fill="#78350f"/><circle cx="76" cy="48" r="13" fill="#78350f"/><path d="M22 46 Q28 16 50 16 Q72 16 78 46 Q62 32 50 34 Q38 32 22 46 Z" fill="#78350f"/>`;
+    acc = `<polygon points="69,28 71,33 76,33 72,36 73,41 69,38 65,41 66,36 62,33 67,33" fill="#fde047"/>`;
+  } else {
+    clothes = '#0ea5e9';
+    hair = `<path d="M21 47 Q24 15 50 15 Q76 15 79 47 Q66 32 52 34 Q38 30 21 47 Z" fill="#0f172a"/>`;
+  }
+
+  let eyes = `<circle cx="39" cy="50" r="3.6" fill="#1c1917"/><circle cx="61" cy="50" r="3.6" fill="#1c1917"/>`;
+  let mouth = `<path d="M43 66 Q50 71 57 66" stroke="#7c2d12" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+  let fx = '';
+
+  if (mood === 'angry') {
+    eyes = `<line x1="31" y1="42" x2="45" y2="47" stroke="#1c1917" stroke-width="3.5" stroke-linecap="round"/><line x1="69" y1="42" x2="55" y2="47" stroke="#1c1917" stroke-width="3.5" stroke-linecap="round"/><circle cx="39" cy="52" r="3.5" fill="#1c1917"/><circle cx="61" cy="52" r="3.5" fill="#1c1917"/>`;
+    mouth = `<ellipse cx="50" cy="67" rx="8" ry="6" fill="#991b1b"/>`;
+    fx = `<path d="M70 30 L76 36 M76 30 L70 36" stroke="#ef4444" stroke-width="3"/>`;
+  } else if (mood === 'panic' || mood === 'sweat') {
+    eyes = `<circle cx="39" cy="50" r="5" fill="#fff" stroke="#1c1917" stroke-width="2"/><circle cx="39" cy="50" r="2" fill="#1c1917"/><circle cx="61" cy="50" r="5" fill="#fff" stroke="#1c1917" stroke-width="2"/><circle cx="61" cy="50" r="2" fill="#1c1917"/>`;
+    mouth = `<path d="M41 68 Q45 63 50 68 Q55 73 59 68" stroke="#7c2d12" stroke-width="2.6" fill="none"/>`;
+    fx = `<path d="M72 38 Q77 48 72 52 Q67 48 72 38 Z" fill="#38bdf8"/>`;
+  } else if (mood === 'cry') {
+    eyes = `<path d="M33 50 Q39 45 45 50" stroke="#1c1917" stroke-width="3" fill="none"/><path d="M55 50 Q61 45 67 50" stroke="#1c1917" stroke-width="3" fill="none"/>`;
+    mouth = `<path d="M42 69 Q50 62 58 69" stroke="#7c2d12" stroke-width="2.8" fill="none"/>`;
+    fx = `<rect x="36" y="53" width="4" height="14" rx="2" fill="#60a5fa"/><rect x="60" y="53" width="4" height="14" rx="2" fill="#60a5fa"/>`;
+  } else if (mood === 'smug') {
+    eyes = `<line x1="33" y1="48" x2="45" y2="50" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/><line x1="67" y1="48" x2="55" y2="50" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="52" r="2.8" fill="#1c1917"/><circle cx="60" cy="52" r="2.8" fill="#1c1917"/>`;
+    mouth = `<path d="M43 66 Q53 72 60 63" stroke="#7c2d12" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+  } else if (mood === 'dodge') {
+    eyes = `<path d="M33 51 L45 51" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/><path d="M55 51 L67 51" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/>`;
+    mouth = `<circle cx="50" cy="67" r="3.5" fill="#7c2d12"/>`;
+    fx = `<text x="72" y="34" fill="#93c5fd" font-size="13" font-weight="900">Z</text>`;
+  }
+
+  return `<svg viewBox="0 0 100 100" width="100%" height="100%">
+    <path d="M18 100 Q22 72 50 72 Q78 72 82 100 Z" fill="${clothes}"/>
+    ${id === 'mom' ? hair : ''}
+    <circle cx="50" cy="52" r="27" fill="${skin}"/>
+    ${id !== 'mom' ? hair : `<path d="M23 46 Q40 20 77 44 Q64 20 48 22 Q30 22 23 46 Z" fill="#451a03"/>`}
+    ${eyes}
+    ${acc}
+    ${mouth}
+    ${fx}
+  </svg>`;
+}
+
+/* ===================== CARD DECK ===================== */
+const CARD_POOL = [
+  { id: 'point', name: '👉 결정적 지목', type: 'atk', icon: '👉', target: true, desc: '선택한 가족의 의심도 +24%', effect: (s, t) => ({ targetDelta: 24, rageDelta: 8 }) },
+  { id: 'snitch', name: '🗣️ 엄마한테 고자질', type: 'atk', icon: '🗣️', target: true, desc: '대상 의심도 +30% (엄마 분노 +16%)', effect: (s, t) => ({ targetDelta: 30, rageDelta: 16 }) },
+  { id: 'alibi', name: '🛡️ 철벽 알리바이', type: 'def', icon: '🛡️', target: false, desc: '내 의심도 -22% 감소', effect: () => ({ selfDelta: -22, rageDelta: 5 }) },
+  { id: 'water', name: '💧 조용히 물 따르기', type: 'def', icon: '💧', target: false, desc: '내 의심도 -14%, 엄마 분노 -12%', effect: () => ({ selfDelta: -14, rageDelta: -12 }) },
+  { id: 'cat', name: '🐱 고양이 탓하기', type: 'trick', icon: '🐱', target: false, desc: '현재 1위 의심자에게 +18%, 나 -10%', effect: () => ({ trick: 'topPush', rageDelta: 10 }) },
+  { id: 'muddy', name: '🌀 화제 물타기', type: 'trick', icon: '🌀', target: true, desc: '대상 +16% 및 내 의심도 -10%', effect: () => ({ targetDelta: 16, selfDelta: -10, rageDelta: 9 }) },
+  { id: 'receipt', name: '🧾 편의점 영수증', type: 'atk', icon: '🧾', target: true, desc: '딴청 무시! 대상 의심도 +22%', ignoreDodge: true, effect: () => ({ targetDelta: 22, rageDelta: 7 }) },
+  { id: 'blame_shift', name: '🔄 역공 몰아가기', type: 'trick', icon: '🔄', target: true, desc: '내 의심도의 절반(최대 20%)을 대상에게 떠넘김', effect: (s) => ({ shift: true, rageDelta: 11 }) }
+];
+
+const GOLDEN_CARD = {
+  id: 'golden_proof', name: '🌟 황금 결정적 증거', type: 'gold', icon: '🌟', target: true, golden: true, ignoreDodge: true, ignoreCry: true,
+  desc: '딴청·울먹임 완전 무시! 선택한 가족 의심도 +40%!',
+  effect: () => ({ targetDelta: 40, rageDelta: 12 })
+};
+
+/* ===================== GAME STATE ===================== */
+let selectedMode = 'random';
+let state = null;
+let cutTimer = null;
+let currentCut = 0;
+let pendingTimers = [];
+
+// 게임 진행 중에 예약한 타이머(판결·AI 턴 등)를 한 번에 취소할 수 있게 모아 둡니다.
+function later(fn, ms) {
+  const id = setTimeout(() => {
+    pendingTimers = pendingTimers.filter(x => x !== id);
+    fn();
+  }, ms);
+  pendingTimers.push(id);
+  return id;
+}
+function clearPendingTimers() {
+  pendingTimers.forEach(clearTimeout);
+  pendingTimers = [];
+}
+
+// localStorage가 막혀 있거나(file://, 시크릿 모드) 값이 깨져도 게임이 멈추지 않도록 안전하게 읽고 씁니다.
+function loadStats() {
+  const def = { plays: 0, wins: 0, perfect: 0, streak: 0 };
+  try {
+    const raw = window.localStorage.getItem('pudding_cinema_stats');
+    if (!raw) return def;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return def;
+    Object.keys(def).forEach(k => {
+      const v = Number(parsed[k]);
+      if (Number.isFinite(v) && v >= 0) def[k] = Math.floor(v);
+    });
+  } catch (e) {}
+  return def;
+}
+function saveStats() {
+  try {
+    window.localStorage.setItem('pudding_cinema_stats', JSON.stringify(stats));
+  } catch (e) {}
+}
+let stats = loadStats();
+function syncStatsUI() {
+  document.getElementById('stPlays').textContent = stats.plays;
+  document.getElementById('stWins').textContent = stats.wins;
+  document.getElementById('stPerfect').textContent = stats.perfect;
+  document.getElementById('stStreak').textContent = stats.streak;
+}
+syncStatsUI();
+
+function selectMode(m) {
+  selectedMode = m;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('selected', b.dataset.mode === m));
+  SFX.cardClick();
+}
+
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  document.getElementById('btnReplayIntro').style.display = (name === 'game') ? 'inline-block' : 'none';
+}
+
+function goTitle() {
+  clearTimeout(cutTimer);
+  clearPendingTimers();
+  closeModals();
+  if (state) state.busy = true;
+  showScreen('title');
+}
+
+function closeModals() {
+  document.getElementById('modalWhisper').classList.remove('open');
+  document.getElementById('modalVerdict').classList.remove('open');
+}
+
+/* ===================== START EPISODE ===================== */
+function startEpisode(playIntro = true) {
+  ensureAudio();
+  clearTimeout(cutTimer);
+  clearPendingTimers();
+  closeModals();
+
+  const ids = ['dad', 'bro', 'sis', 'me'];
+  let culpritId;
+  if (selectedMode === 'culprit') {
+    culpritId = 'me';
+  } else if (selectedMode === 'innocent') {
+    culpritId = ['dad', 'bro', 'sis'][Math.floor(Math.random() * 3)];
+  } else {
+    culpritId = ids[Math.floor(Math.random() * ids.length)];
+  }
+
+  state = {
+    turn: 1,
+    maxTurns: 4,
+    rage: 20,
+    culpritId,
+    playerIsCulprit: culpritId === 'me',
+    suspicion: { dad: 20, bro: 20, sis: 20, me: 20 },
+    badges: { dad: null, bro: null, sis: null, me: null },
+    speeches: {
+      dad: FAMILY_META.dad.lines.idle[0],
+      bro: FAMILY_META.bro.lines.idle[0],
+      sis: FAMILY_META.sis.lines.idle[0],
+      me: culpritId === 'me' ? '"(큰일이다… 표정 관리하자…)"' : '"오프닝에서 떨어진 물건을 기억해!"'
+    },
+    moods: { dad: 'normal', bro: 'normal', sis: 'normal', me: culpritId === 'me' ? 'sweat' : 'normal' },
+    hand: [],
+    selectedCardIdx: null,
+    busy: false,
+    whisperDone: false,
+    whisperAlly: null,
+    hasGoldenPending: false,
+    seenClue: playIntro,
+    finished: false
+  };
+
+  assignTurnBadges();
+  drawHand();
+
+  if (playIntro) {
+    startCinematicIntro();
+  } else {
+    enterGameBoard();
+  }
+}
+
+/* ===================== 4-CUT CINEMATIC OPENING ===================== */
+function replayIntro() {
+  if (!state || state.busy || state.finished) return;
+  clearPendingTimers();
+  startCinematicIntro(true);
+}
+
+function startCinematicIntro(isReplay = false) {
+  clearTimeout(cutTimer);
+  showScreen('cinema');
+
+  // Mount dynamic culprit clue SVG in Scene 2
+  document.getElementById('scene2ClueMount').innerHTML = renderClueSVG(state.culpritId, 52);
+
+  // Mount Scene 4 role reveal SVG
+  const s4 = document.getElementById('scene4RoleMount');
+  if (state.playerIsCulprit) {
+    s4.innerHTML = `
+      <g transform="translate(380, 92)">
+        <circle cx="100" cy="100" r="90" fill="#1f1122" stroke="#ef4444" stroke-width="5"/>
+        <foreignObject x="20" y="20" width="160" height="160">${renderPortraitSVG('me', 'sweat')}</foreignObject>
+      </g>
+      <g class="slam-in" transform="translate(480, 340)">
+        <rect x="-250" y="-44" width="500" height="72" rx="16" fill="#7f1d1d" stroke="#fca5a5" stroke-width="4"/>
+        <text x="0" y="4" text-anchor="middle" fill="#fff" font-size="30" font-weight="900">😈 진범은 바로 나였다!!</text>
+      </g>
+      <text x="480" y="408" text-anchor="middle" fill="#fca5a5" font-size="18" font-weight="800">목표: 4턴 끝날 때까지 의심 1위만 피해서 누명을 씌워라!</text>
+    `;
+  } else {
+    s4.innerHTML = `
+      <g transform="translate(380, 92)">
+        <circle cx="100" cy="100" r="90" fill="#0f2922" stroke="#10b981" stroke-width="5"/>
+        <foreignObject x="20" y="20" width="160" height="160">${renderPortraitSVG('me', 'normal')}</foreignObject>
+      </g>
+      <g class="slam-in" transform="translate(480, 340)">
+        <rect x="-250" y="-44" width="500" height="72" rx="16" fill="#065f46" stroke="#6ee7b7" stroke-width="4"/>
+        <text x="0" y="4" text-anchor="middle" fill="#fff" font-size="30" font-weight="900">🔍 결백한 탐정 모드!</text>
+      </g>
+      <text x="480" y="408" text-anchor="middle" fill="#a7f3d0" font-size="18" font-weight="800">목표: 아까 쓰레기통 옆 단서의 주인을 의심 1위로 몰아넣어라!</text>
+    `;
+  }
+
+  state.seenClue = true;
+  currentCut = 0;
+  playCut(1, isReplay);
+}
+
+const CUT_SCRIPT = {
+  1: {
+    tag: 'SCENE 1 / 4 · PM 08:30 행복한 주방',
+    speaker: '엄마',
+    text: '"줄 서서 사 온 한정판 로열 카라멜 푸딩~ 냉장고 맨 윗칸에 고이 모셔둬야지!"',
+    dur: 3900,
+    onEnter: () => { SFX.musicBox(); }
+  },
+  2: {
+    tag: 'SCENE 2 / 4 · AM 02:00 검은 그림자',
+    speaker: '???',
+    text: '"후루룩— 촵!! 크으, 꿀맛! 빈 통은 쓰레기통에 툭… 어, 뭐가 떨어졌나?"',
+    dur: 4200,
+    onEnter: () => { SFX.sneakSlurp(); }
+  },
+  3: {
+    tag: 'SCENE 3 / 4 · AM 08:15 극대노 발각',
+    speaker: '엄마',
+    text: '"텅 비었잖아?! 쓰레기통에 빈 컵까지!! 당장 전원 식탁 앞으로 집합해!!"',
+    dur: 3500,
+    onEnter: () => {
+      SFX.momExplode();
+      triggerCinemaFlash();
+      const shell = document.getElementById('cinemaShell');
+      shell.classList.remove('shake-hard');
+      void shell.offsetWidth;
+      shell.classList.add('shake-hard');
+    }
+  },
+  4: {
+    tag: 'SCENE 4 / 4 · 가족 청문회 개시',
+    speaker: '내 속마음',
+    text: () => state.playerIsCulprit
+      ? '"…사실 방금 그 검은 그림자, 나였다. 절대 들키지 말고 남에게 덮어씌우자!"'
+      : '"휴, 난 안 먹었어! 아까 쓰레기통 옆에서 반짝인 소품 주인을 잡아내자!"',
+    dur: 3600,
+    onEnter: () => { SFX.roleReveal(state.playerIsCulprit); }
+  }
+};
+
+function triggerCinemaFlash() {
+  const fl = document.getElementById('cinemaFlash');
+  fl.classList.remove('fire');
+  void fl.offsetWidth;
+  fl.classList.add('fire');
+}
+
+function playCut(num, isReplay = false) {
+  clearTimeout(cutTimer);
+  currentCut = num;
+  if (num > 4) {
+    enterGameBoard();
+    return;
+  }
+  const c = CUT_SCRIPT[num];
+  document.querySelectorAll('.scene-layer').forEach(el => el.classList.remove('active'));
+  const layer = document.getElementById('scene-' + num);
+  // re-trigger CSS animations cleanly (so replays animate again)
+  layer.querySelectorAll('*').forEach(el => { el.style.animation = 'none'; });
+  void layer.offsetWidth;
+  layer.querySelectorAll('*').forEach(el => { el.style.animation = ''; });
+  layer.classList.add('active');
+
+  document.getElementById('cutTag').textContent = c.tag;
+  const line = typeof c.text === 'function' ? c.text() : c.text;
+  document.getElementById('cinemaSubtitle').innerHTML = `<span class="subtitle-speaker">${c.speaker}</span>${line}`;
+  document.getElementById('cutProgressText').textContent = `${num} / 4`;
+  document.getElementById('timelineFill').style.width = `${num * 25}%`;
+
+  if (c.onEnter) c.onEnter();
+
+  cutTimer = setTimeout(() => {
+    playCut(num + 1, isReplay);
+  }, c.dur);
+}
+
+function nextCut() {
+  if (currentCut >= 4) {
+    skipIntro();
+  } else {
+    playCut(currentCut + 1);
+  }
+}
+
+function skipIntro() {
+  clearTimeout(cutTimer);
+  SFX.cardClick();
+  enterGameBoard();
+}
+
+/* ===================== GAMEPLAY CORE ===================== */
+function enterGameBoard() {
+  showScreen('game');
+  renderAll();
+}
+
+function assignTurnBadges() {
+  state.badges = { dad: null, bro: null, sis: null, me: null };
+  // Give 1 or 2 family members a signature nunchi badge each turn so choices matter!
+  const candidates = [
+    { id: 'dad', type: 'dodge', label: '😴 딴청', mood: 'dodge' },
+    { id: 'sis', type: 'cry', label: '🥺 울먹임', mood: 'cry' },
+    { id: 'bro', type: 'capture', label: '📸 캡처 대기', mood: 'smug' }
+  ];
+  // Shuffle and pick 2 active badges
+  candidates.sort(() => Math.random() - 0.5);
+  candidates.slice(0, 2).forEach(b => {
+    state.badges[b.id] = b;
+    state.moods[b.id] = b.mood;
+  });
+}
+
+function drawHand() {
+  const pool = [...CARD_POOL].sort(() => Math.random() - 0.5);
+  // Ensure at least 1 attack & 1 defense/trick
+  const atk = pool.find(c => c.type === 'atk');
+  const def = pool.find(c => c.type === 'def');
+  const rest = pool.filter(c => c !== atk && c !== def);
+  const hand = [atk, def, rest[0]];
+  if (state.hasGoldenPending) {
+    hand[2] = GOLDEN_CARD;
+    state.hasGoldenPending = false;
+  }
+  state.hand = hand;
+  state.selectedCardIdx = null;
+}
+
+function getTopSuspectId() {
+  let top = 'dad', maxVal = -1;
+  ['dad', 'bro', 'sis', 'me'].forEach(id => {
+    if (state.suspicion[id] > maxVal) { maxVal = state.suspicion[id]; top = id; }
+  });
+  return top;
+}
+
+function peekClueHint() {
+  SFX.cardClick();
+  const c = FAMILY_META[state.culpritId];
+  if (state.playerIsCulprit) {
+    setLog(`😈 오프닝 회상: 쓰레기통 옆에 떨어져 있던 건 내 [${c.clueName}]! 들키기 전에 남을 몰아가자!`);
+  } else {
+    setLog(`✨ 오프닝 회상: 새벽 2시 쓰레기통 옆에서 반짝이던 단서는 [${c.clueName}]이었다!`);
+  }
+}
+
+function setLog(msg) {
+  document.getElementById('logText').innerHTML = msg;
+}
+
+function computePreviewText(card, targetId) {
+  const badge = state.badges[targetId];
+  if (card.id === 'blame_shift') {
+    const amt = Math.min(20, Math.max(8, Math.round(state.suspicion.me / 2)));
+    if (badge && badge.type === 'cry') return { text: `대상 +${amt}% · 역풍 나+15%`, cls: 'warn' };
+    if (badge && badge.type === 'dodge') return { text: `반감 +${Math.round(amt/2)}% · 나-${amt}%`, cls: '' };
+    return { text: `대상 +${amt}% · 나 -${amt}%`, cls: 'good' };
+  }
+  const eff = card.effect(state, targetId);
+  let dmg = eff.targetDelta || 0;
+  const selfNote = eff.selfDelta ? ` · 나 ${eff.selfDelta}%` : '';
+  if (badge && badge.type === 'dodge' && !card.ignoreDodge) {
+    dmg = Math.round(dmg * 0.5);
+    return { text: `😴 딴청 반감! +${dmg}%${selfNote}`, cls: '' };
+  }
+  if (badge && badge.type === 'cry' && !card.ignoreCry) {
+    return { text: `대상 +${dmg}% · 🥺 역풍 나+15%${selfNote}`, cls: 'warn' };
+  }
+  return { text: `의심도 +${dmg}%${selfNote}`, cls: 'good' };
+}
+
+function renderAll() {
+  // Mom HUD
+  const momMood = state.rage >= 75 ? 'angry' : (state.rage >= 45 ? 'smug' : 'normal');
+  document.getElementById('momAvatar').innerHTML = renderPortraitSVG('mom', momMood);
+  document.getElementById('rageVal').textContent = state.rage;
+  document.getElementById('rageFill').style.width = Math.min(100, state.rage) + '%';
+  document.getElementById('turnPill').textContent = `TURN ${state.turn} / ${state.maxTurns}`;
+
+  const roleChip = document.getElementById('roleChip');
+  if (state.playerIsCulprit) {
+    roleChip.className = 'role-chip culprit';
+    roleChip.textContent = '😈 내 역할: 진범 (1위 피하기)';
+  } else {
+    roleChip.className = 'role-chip innocent';
+    roleChip.textContent = '🔍 내 역할: 결백 탐정';
+  }
+
+  // Family cards
+  const grid = document.getElementById('familyGrid');
+  const topId = getTopSuspectId();
+  const selCard = state.selectedCardIdx !== null ? state.hand[state.selectedCardIdx] : null;
+  grid.innerHTML = '';
+
+  ['dad', 'bro', 'sis', 'me'].forEach(id => {
+    const meta = FAMILY_META[id];
+    const sus = state.suspicion[id];
+    const badge = state.badges[id];
+    const isTargetable = !state.busy && selCard && selCard.target && id !== 'me';
+    const mood = sus >= 70 ? 'panic' : (state.moods[id] || 'normal');
+    const barColor = sus >= 65 ? '#ef4444' : (sus >= 40 ? '#f59e0b' : '#38bdf8');
+
+    let previewHtml = '';
+    if (isTargetable) {
+      const pv = computePreviewText(selCard, id);
+      previewHtml = `<div class="preview-pill ${pv.cls}">${pv.text}</div>`;
+    }
+
+    const cardEl = document.createElement('div');
+    cardEl.className = `suspect-card ${id === 'me' ? 'is-me' : ''} ${id === topId ? 'top-suspect' : ''} ${isTargetable ? 'targetable' : ''}`;
+    cardEl.id = 'card-' + id;
+    if (isTargetable) cardEl.onclick = () => executePlayerCard(state.selectedCardIdx, id);
+
+    cardEl.innerHTML = `
+      <div class="top-crown">🚨 의심 1위</div>
+      ${badge ? `<div class="nunchi-badge ${badge.type}">${badge.label}</div>` : ''}
+      ${previewHtml}
+      <div class="portrait-wrap">${renderPortraitSVG(id, mood)}</div>
+      <div class="suspect-name" style="color:${meta.color}">${meta.name}</div>
+      <div class="sus-row"><span>의심도</span><span>${sus}%</span></div>
+      <div class="sus-bar"><div class="sus-fill" style="width:${Math.min(100,sus)}%;background:${barColor}"></div></div>
+      <div class="speech-mini">${state.speeches[id]}</div>
+    `;
+    grid.appendChild(cardEl);
+  });
+
+  // Hand Cards
+  const row = document.getElementById('cardsRow');
+  row.innerHTML = '';
+  document.getElementById('btnCancelSelect').style.display = (selCard && selCard.target) ? 'inline-block' : 'none';
+  document.getElementById('handPrompt').textContent = (selCard && selCard.target)
+    ? '👆 위에서 지목할 가족 얼굴을 클릭하세요!'
+    : '카드 3장 중 1장을 클릭하세요';
+
+  state.hand.forEach((c, idx) => {
+    const typeLabel = c.type === 'gold' ? '황금 증거' : (c.type === 'atk' ? '지목·공격' : (c.type === 'def' ? '방어·진정' : '심리·물타기'));
+    const el = document.createElement('button');
+    el.className = `play-card ${c.golden ? 'golden' : ''} ${state.selectedCardIdx === idx ? 'selected' : ''} ${state.busy ? 'disabled' : ''}`;
+    el.disabled = state.busy;
+    el.onclick = () => onCardClick(idx);
+    el.innerHTML = `
+      <div class="card-top">
+        <span class="card-icon">${c.icon}</span>
+        <span class="card-type ${c.type}">${typeLabel}</span>
+      </div>
+      <div class="card-name">${c.name}</div>
+      <div class="card-desc">${c.desc}</div>
+    `;
+    row.appendChild(el);
+  });
+}
+
+function spawnFloatDelta(targetId, text, color = '#fca5a5') {
+  const card = document.getElementById('card-' + targetId);
+  if (!card) return;
+  const d = document.createElement('div');
+  d.className = 'float-delta';
+  d.style.color = color;
+  d.textContent = text;
+  card.appendChild(d);
+  setTimeout(() => d.remove(), 1100);
+}
+
+function showComboToast(text) {
+  const t = document.getElementById('comboToast');
+  t.textContent = text;
+  t.classList.remove('show');
+  void t.offsetWidth;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1450);
+}
+
+function onCardClick(idx) {
+  if (state.busy) return;
+  const card = state.hand[idx];
+  SFX.cardClick();
+  if (!card.target) {
+    executePlayerCard(idx, null);
+  } else {
+    state.selectedCardIdx = (state.selectedCardIdx === idx) ? null : idx;
+    renderAll();
+  }
+}
+
+function cancelCardSelect() {
+  state.selectedCardIdx = null;
+  renderAll();
+}
+
+function clamp(v, lo = 0, hi = 100) { return Math.max(lo, Math.min(hi, v)); }
+
+function executePlayerCard(idx, targetId) {
+  if (state.busy) return;
+  state.busy = true;
+  const card = state.hand[idx];
+  state.selectedCardIdx = null;
+
+  const eff = card.effect(state, targetId);
+  let logMsg = `<strong>[나]</strong> ${card.name} 사용! `;
+  let playerAttackedTarget = null;
+  // renderAll()이 카드 DOM을 새로 그리므로, 떠오르는 수치(%)는 마지막 렌더 뒤에 띄웁니다.
+  const pendingFloats = [];
+  const queueFloat = (id, text, color) => pendingFloats.push({ id, text, color });
+
+  // Check Bro's capture badge if player uses Defense card
+  const broCapture = state.badges.bro && state.badges.bro.type === 'capture';
+
+  if (eff.trick === 'topPush') {
+    // Cat blame: highest other suspect +18, me -10
+    const others = ['dad', 'bro', 'sis'].sort((a, b) => state.suspicion[b] - state.suspicion[a]);
+    const t = others[0];
+    state.suspicion[t] = clamp(state.suspicion[t] + 18);
+    state.suspicion.me = clamp(state.suspicion.me - 10);
+    state.speeches.me = '"우리 집 고양이 짓 아냐?! 아님 ' + FAMILY_META[t].name + '!"';
+    state.speeches[t] = FAMILY_META[t].lines.attacked[0];
+    SFX.hit();
+    renderAll();
+    queueFloat(t, '+18%', '#f87171');
+    queueFloat('me', '-10%', '#34d399');
+    logMsg += `${FAMILY_META[t].name} +18%, 나 -10%`;
+    playerAttackedTarget = t;
+  } else if (eff.shift && targetId) {
+    let amt = Math.min(20, Math.max(8, Math.round(state.suspicion.me / 2)));
+    const badge = state.badges[targetId];
+    let dealt = amt;
+    if (badge && badge.type === 'dodge') dealt = Math.round(amt * 0.5);
+    state.suspicion.me = clamp(state.suspicion.me - amt);
+    state.suspicion[targetId] = clamp(state.suspicion[targetId] + dealt);
+    state.speeches.me = `"나 말고 ${FAMILY_META[targetId].name}부터 조사해 봐!"`;
+    state.speeches[targetId] = FAMILY_META[targetId].lines.attacked[1];
+    SFX.hit();
+    renderAll();
+    queueFloat(targetId, `+${dealt}%`, '#f87171');
+    queueFloat('me', `-${amt}%`, '#34d399');
+    logMsg += `${FAMILY_META[targetId].name}에게 의심 +${dealt}% 떠넘김!`;
+    if (badge && badge.type === 'cry') {
+      state.suspicion.me = clamp(state.suspicion.me + 15);
+      SFX.backfire();
+      queueFloat('me', '역풍 +15%', '#f472b6');
+      logMsg += ' (🥺 울먹임 역풍 나 +15%!)';
+    }
+    playerAttackedTarget = targetId;
+  } else {
+    if (targetId && eff.targetDelta) {
+      let dmg = eff.targetDelta;
+      const badge = state.badges[targetId];
+      if (badge && badge.type === 'dodge' && !card.ignoreDodge) {
+        dmg = Math.round(dmg * 0.5);
+        state.speeches[targetId] = FAMILY_META[targetId].lines.dodge[0];
+        logMsg += `😴 딴청으로 반감! ${FAMILY_META[targetId].name} +${dmg}%`;
+      } else {
+        state.speeches[targetId] = FAMILY_META[targetId].lines.attacked[Math.floor(Math.random() * 2)];
+        logMsg += `${FAMILY_META[targetId].name} 의심 +${dmg}%!`;
+      }
+      state.suspicion[targetId] = clamp(state.suspicion[targetId] + dmg);
+      state.moods[targetId] = 'panic';
+      SFX.hit();
+      playerAttackedTarget = targetId;
+      renderAll();
+      queueFloat(targetId, `+${dmg}%`, card.golden ? '#fde047' : '#f87171');
+
+      if (badge && badge.type === 'cry' && !card.ignoreCry) {
+        state.suspicion.me = clamp(state.suspicion.me + 15);
+        state.moods.me = 'sweat';
+        SFX.backfire();
+        renderAll();
+        queueFloat('me', '🥺 역풍 +15%', '#f472b6');
+        logMsg += ' → 🥺 울먹임 역풍(나 +15%)!';
+      }
+    }
+    if (eff.selfDelta) {
+      state.suspicion.me = clamp(state.suspicion.me + eff.selfDelta);
+      state.speeches.me = card.id === 'water' ? '"엄마, 일단 물 한 잔 드시고 진정하세요…"' : '"난 그 시간에 확실히 내 방에 있었어!"';
+      SFX.defend();
+      renderAll();
+      queueFloat('me', `${eff.selfDelta}%`, '#34d399');
+      logMsg += ` 내 의심 ${eff.selfDelta}%`;
+
+      if (broCapture && card.type === 'def') {
+        state.suspicion.me = clamp(state.suspicion.me + 10);
+        state.speeches.bro = '"어허~ 방금 단톡방 캡처 보니까 그 시간 깨어있던데?!"';
+        SFX.backfire();
+        renderAll();
+        queueFloat('me', '📸 캡처 +10%', '#fbbf24');
+        logMsg += ' → 📸 형의 캡처 반격(+10%)!';
+      }
+    }
+  }
+
+  state.rage = clamp(state.rage + (eff.rageDelta || 0));
+  if (eff.rageDelta < 0) {
+    document.getElementById('momSpeech').textContent = '"휴… 그래, 물은 고맙다. 그래도 범인은 꼭 잡는다!"';
+  } else if (state.rage >= 75) {
+    document.getElementById('momSpeech').textContent = '"내 인내심이 한계다!! 당장 자수해!!"';
+  }
+  setLog(logMsg);
+  renderAll();
+  pendingFloats.forEach(f => spawnFloatDelta(f.id, f.text, f.color));
+
+  // Check immediate Mom Rage 100%
+  if (state.rage >= 100) {
+    later(() => finishGame('엄마의 분노가 100% 폭발해 즉시 판결이 내려졌습니다!'), 950);
+    return;
+  }
+
+  // AI Turn after short delay
+  later(() => runAITurn(playerAttackedTarget), 880);
+}
+
+function runAITurn(playerAttackedTarget) {
+  const aiIds = ['dad', 'bro', 'sis'];
+  let comboTriggered = false;
+  let aiNotes = [];
+  // renderAll() 전에 만든 수치는 사라지므로, AI 공방이 끝난 뒤 한 번에 띄웁니다.
+  const aiFloats = [];
+
+  aiIds.forEach(ai => {
+    const others = ['dad', 'bro', 'sis', 'me'].filter(x => x !== ai);
+    // Whisper ally avoids targeting player
+    let pool = (state.whisperAlly === ai) ? others.filter(x => x !== 'me') : others;
+
+    // Smart-ish target choice: slightly favors whoever has high suspicion or the real culprit if AI is innocent
+    let pick;
+    if (Math.random() < 0.42 && playerAttackedTarget && playerAttackedTarget !== ai && pool.includes(playerAttackedTarget)) {
+      pick = playerAttackedTarget; // Creates fun Family Combo opportunity!
+    } else if (ai !== state.culpritId && Math.random() < 0.45 && pool.includes(state.culpritId)) {
+      pick = state.culpritId;
+    } else {
+      pick = pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    const dmg = 10 + Math.floor(Math.random() * 6);
+    state.suspicion[pick] = clamp(state.suspicion[pick] + dmg);
+    aiNotes.push(`${FAMILY_META[ai].name}→${FAMILY_META[pick].name}(+${dmg}%)`);
+    aiFloats.push({ id: pick, text: `+${dmg}%`, color: '#fb923c' });
+
+    // Subtle verbal slip if this AI is the real culprit!
+    if (ai === state.culpritId && Math.random() < 0.45) {
+      state.speeches[ai] = FAMILY_META[ai].lines.culpritSlip[0];
+    } else {
+      state.speeches[ai] = `"내 생각엔 ${FAMILY_META[pick].name} 쪽이 제일 수상해!"`;
+    }
+
+    // Check Family Combo with Player!
+    if (!comboTriggered && playerAttackedTarget && pick === playerAttackedTarget) {
+      comboTriggered = true;
+      state.suspicion[pick] = clamp(state.suspicion[pick] + 12);
+      SFX.combo();
+      showComboToast(`⚡ 가족 협공! ${FAMILY_META[pick].name} +12%`);
+      aiFloats.push({ id: pick, text: '⚡+12%', color: '#fde047' });
+    }
+  });
+
+  state.rage = clamp(state.rage + 8);
+  setLog(`💬 가족 공방: ${aiNotes.join(' · ')}`);
+  renderAll();
+  aiFloats.forEach(f => spawnFloatDelta(f.id, f.text, f.color));
+
+  if (state.rage >= 100) {
+    later(() => finishGame('식탁 분위기가 폭발해 엄마가 즉시 판결을 내렸습니다!'), 1000);
+    return;
+  }
+
+  later(() => advanceTurn(), 950);
+}
+
+function advanceTurn() {
+  if (state.turn >= state.maxTurns) {
+    finishGame('4턴의 치열한 청문회가 끝났습니다! 엄마가 최종 판결을 내립니다!');
+    return;
+  }
+
+  // Trigger Corridor Whisper after Turn 2!
+  if (state.turn === 2 && !state.whisperDone) {
+    state.whisperDone = true;
+    openWhisperModal();
+    return;
+  }
+
+  proceedNextTurn();
+}
+
+function proceedNextTurn() {
+  state.turn += 1;
+  state.busy = false;
+  assignTurnBadges();
+  drawHand();
+  const momLines = [
+    '"아직도 자백 안 해? 시간이 얼마 안 남았다!"',
+    '"슬슬 범인이 눈에 보이는데… 마지막 변명 기회다!"',
+    '"마지막 턴이다! 이번 한 방으로 설거지 1개월 당첨자를 정한다!"'
+  ];
+  document.getElementById('momSpeech').textContent = momLines[Math.min(momLines.length - 1, state.turn - 2)];
+  renderAll();
+}
+
+/* ===================== CORRIDOR WHISPER EVENT ===================== */
+function openWhisperModal() {
+  SFX.whisper();
+  const candidates = ['dad', 'bro', 'sis'];
+  const allyId = candidates[Math.floor(Math.random() * candidates.length)];
+  const ally = FAMILY_META[allyId];
+
+  document.getElementById('whisperTitle').textContent = `${ally.name}이(가) 복도 문틈에서 속삭인다…`;
+  document.getElementById('whisperAvatar').innerHTML = `<div style="width:74px;height:74px;border-radius:50%;overflow:hidden;border:2px solid #a855f7;background:#1e1633;">${renderPortraitSVG(allyId, 'smug')}</div>`;
+  document.getElementById('whisperBody').innerHTML =
+    `"야, 잠깐만! 나한테 몰아가지 않겠다고 약속하면,<br/>다음 턴에 쓸 수 있는 <strong>🌟 황금 결정적 증거(+40%)</strong> 넘겨줄게. 어때?"`;
+
+  const choices = document.getElementById('whisperChoices');
+  choices.innerHTML = `
+    <button class="choice-btn" onclick="resolveWhisper('${allyId}', true)">
+      <strong>🤝 은밀한 거래 수락!</strong>
+      <span>다음 턴 🌟 황금 증거 카드(+40%, 배지 무시) 획득 + ${ally.name}은(는) 나를 공격 안 함 (단, 엄마 분노 +10%)</span>
+    </button>
+    <button class="choice-btn" onclick="resolveWhisper('${allyId}', false)">
+      <strong>🙅 단호하게 거절한다</strong>
+      <span>내 의심도 -12% 감소 (정직함 어필!), 거래 없이 깔끔하게 승부</span>
+    </button>
+  `;
+  document.getElementById('modalWhisper').classList.add('open');
+}
+
+function resolveWhisper(allyId, accepted) {
+  document.getElementById('modalWhisper').classList.remove('open');
+  SFX.cardClick();
+  if (accepted) {
+    state.hasGoldenPending = true;
+    state.whisperAlly = allyId;
+    state.rage = clamp(state.rage + 10);
+    setLog(`🤝 ${FAMILY_META[allyId].name}과(와) 비밀 동맹! 다음 턴에 🌟 황금 증거 카드가 손에 들어옵니다!`);
+  } else {
+    state.suspicion.me = clamp(state.suspicion.me - 12);
+    setLog(`🙅 뒷거래를 거절하고 정정당당하게 나섰다! (내 의심도 -12%)`);
+  }
+  proceedNextTurn();
+}
+
+/* ===================== FINAL VERDICT ===================== */
+function finishGame(reason) {
+  if (!state || state.finished) return;
+  state.finished = true;
+  state.busy = true;
+  const accusedId = getTopSuspectId();
+  const accused = FAMILY_META[accusedId];
+  const real = FAMILY_META[state.culpritId];
+
+  let won = false;
+  let perfect = false;
+  let title = '';
+  let body = '';
+
+  if (state.playerIsCulprit) {
+    if (accusedId !== 'me') {
+      won = true;
+      const gap = state.suspicion[accusedId] - state.suspicion.me;
+      if (gap >= 25) {
+        perfect = true;
+        title = '👑 완전범죄 성공!! (최고 보너스)';
+        body = `${reason}<br/><br/>엄마가 <strong>${accused.name}</strong>에게 설거지 1개월을 선고했다! (${accused.name} ${state.suspicion[accusedId]}% vs 나 ${state.suspicion.me}%)<br/>푸딩은 배 속에, 누명은 ${accused.name}에게 완벽하게 떠넘겼다!`;
+      } else {
+        title = '😈 생존 성공! 아슬아슬 누명 씌우기!';
+        body = `${reason}<br/><br/>엄마의 최종 지목은 <strong>${accused.name} (${state.suspicion[accusedId]}%)</strong>! 땀을 삐질삐질 흘렸지만 무사히 위기를 넘겼다.`;
+      }
+    } else {
+      title = '💥 덜미 잡힘! 자백 엔딩…';
+      body = `${reason}<br/><br/>결국 <strong>나 (${state.suspicion.me}%)</strong>가 의심 1위로 찍혀버렸다! 엄마에게 두 손 들고 한 달 설거지 당첨…`;
+    }
+  } else {
+    if (accusedId === state.culpritId) {
+      won = true;
+      title = '🏆 대성공! 진짜 범인 완벽 검거!';
+      body = `${reason}<br/><br/>오프닝 단서대로 진짜 범인 <strong>${real.name} (${state.suspicion[accusedId]}%)</strong>을 정확히 잡아냈다! 엄마에게 용돈 보너스 획득!`;
+    } else if (accusedId === 'me') {
+      title = '😱 억울한 누명 패배…';
+      body = `${reason}<br/><br/>난 결백한데 <strong>나 (${state.suspicion.me}%)</strong>가 의심 1위가 되어버렸다! 진짜 범인 <strong>${real.name}</strong>이(가) 뒤에서 몰래 웃고 있다…`;
+    } else {
+      title = '😅 절반의 성공 (억울한 희생양)';
+      body = `${reason}<br/><br/>난 살아남았지만 엉뚱한 <strong>${accused.name}</strong>이(가) 누명을 썼다. 사실 진짜 범인은 <strong>${real.name}</strong>이었다!`;
+    }
+  }
+
+  stats.plays += 1;
+  if (won) { stats.wins += 1; stats.streak += 1; } else { stats.streak = 0; }
+  if (perfect) stats.perfect += 1;
+  saveStats();
+  syncStatsUI();
+
+  if (won) SFX.gavelWin(); else SFX.gavelLose();
+
+  document.getElementById('verdictTitle').textContent = title;
+  document.getElementById('verdictBody').innerHTML = body;
+  document.getElementById('verdictClueSvg').innerHTML = renderClueSVG(state.culpritId, 52);
+  document.getElementById('verdictClueTitle').textContent = `🔍 아하! 진짜 범인: ${real.name} (${real.clueName})`;
+  document.getElementById('verdictClueDesc').textContent = real.clueDesc;
+  document.getElementById('modalVerdict').classList.add('open');
+}
+</script>
+</body>
+</html>
