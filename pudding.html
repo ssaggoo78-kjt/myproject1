@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>누가 내 푸딩 먹었어? — 시네마틱 에디션</title>
+<title>누가 내 푸딩 먹었어? v3 — 시네마틱 에디션</title>
 <style>
   :root {
     --bg: #12101a;
@@ -585,13 +585,157 @@
     .letterbox-bot { justify-content: flex-end; padding: 0 8px; }
     .letterbox-bot .cinema-hint:first-child { display: none; }
   }
+
+  /* ===================== V3: 숨은 증거 · 가족 이름 입력 · 판결문 공유 카드 ===================== */
+  /* -- 숨은 증거 핫스팟 (SVG 내부) -- */
+  .scene-layer.active { pointer-events: auto; }
+  .clue-hotspot { cursor: pointer; pointer-events: none; }
+  .scene-layer.active .clue-hotspot { pointer-events: all; }
+  .scene-layer.active .clue-hotspot .clue-hit { fill: transparent; pointer-events: all; }
+  .clue-ring { animation: clueRing 1.15s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+  @keyframes clueRing { from { opacity: 0.14; transform: scale(0.82); } to { opacity: 0.5; transform: scale(1.16); } }
+  .clue-spark { animation: clueSpark 0.8s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+  @keyframes clueSpark { from { opacity: 0.6; transform: scale(0.8) rotate(-8deg); } to { opacity: 1; transform: scale(1.25) rotate(8deg); } }
+  .clue-hotspot.collected, .scene-layer.active .clue-hotspot.collected { pointer-events: none; }
+  .scene-layer.active .clue-hotspot.collected .clue-hit { pointer-events: none; }
+  .clue-hotspot.collected .clue-ring, .clue-hotspot.collected .clue-spark { animation: none; opacity: 0; }
+  .clue-hotspot.collected .clue-art { opacity: 0.22; }
+  .clue-check { display: none; }
+  .clue-hotspot.collected .clue-check { display: block; }
+
+  .clue-toast {
+    position: absolute; top: 12%; left: 50%; transform: translateX(-50%);
+    z-index: 40; display: none; max-width: 92%;
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    color: #1c1206; font-size: clamp(13px, 2.4vw, 18px); font-weight: 900;
+    padding: 9px 18px; border-radius: 14px; border: 2px solid #fef08a;
+    box-shadow: 0 12px 34px rgba(0,0,0,0.6); text-align: center; pointer-events: none;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .clue-toast.show { display: block; animation: clueToastIn .38s cubic-bezier(.17,.89,.32,1.28); }
+  @keyframes clueToastIn {
+    0% { opacity: 0; transform: translateX(-50%) scale(1.8) rotate(-4deg); }
+    70% { opacity: 1; transform: translateX(-50%) scale(0.95) rotate(1deg); }
+    100% { opacity: 1; transform: translateX(-50%) scale(1) rotate(0deg); }
+  }
+
+  /* -- 플레이 중 증거 배지 -- */
+  .evidence-strip {
+    font-size: 11px; font-weight: 800; color: #cbd5e1;
+    background: rgba(56, 189, 248, 0.12); border: 1px dashed rgba(56, 189, 248, 0.5);
+    padding: 3px 8px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+  }
+  .evidence-strip.has { color: #fef08a; background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.65); }
+
+  /* -- 가족 이름 입력 -- */
+  .names-row { margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .btn-names {
+    min-height: 44px; padding: 10px 18px; border-radius: 12px;
+    background: rgba(255,255,255,0.07); color: #fef08a;
+    border: 1.5px solid rgba(251,191,36,0.45); font-size: 13px; font-weight: 800; cursor: pointer;
+    transition: transform .12s, background .15s;
+  }
+  .btn-names:hover { background: rgba(251,191,36,0.16); }
+  .btn-names:active { transform: scale(0.97); }
+  .names-preview { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+  .names-drawer {
+    display: none; margin-top: 12px; text-align: left;
+    background: rgba(0,0,0,0.26); border: 1px solid rgba(251,191,36,0.35);
+    border-radius: 14px; padding: 12px;
+  }
+  .names-drawer.open { display: block; animation: fadeIn .2s ease; }
+  .names-head { font-size: 12.5px; font-weight: 900; color: var(--gold); margin-bottom: 9px; }
+  .names-head span { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+  .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .name-field { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; font-weight: 800; color: #e4e4e7; }
+  .name-field input {
+    width: 100%; min-height: 44px; padding: 9px 10px; border-radius: 10px;
+    border: 1.5px solid rgba(255,255,255,0.2); background: #1a1629; color: #fff;
+    font-size: 16px; font-family: inherit; font-weight: 700; outline: none;
+    user-select: text; -webkit-user-select: text;
+  }
+  .name-field input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(251,191,36,0.25); }
+  .names-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .names-actions button { flex: 1 1 0; min-height: 44px; padding: 10px 8px; border-radius: 11px; font-size: 12.5px; font-weight: 900; cursor: pointer; border: none; }
+  .btn-apply-names { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; }
+  .btn-reset-names { background: var(--panel-light); color: #fff; border: 1px solid rgba(255,255,255,0.22) !important; }
+  .names-note { margin-top: 8px; min-height: 16px; font-size: 11.5px; font-weight: 700; color: #a7f3d0; text-align: center; }
+
+  /* -- 판결 증거 제시 -- */
+  .twist-note {
+    margin: -6px 0 14px; padding: 10px 12px; border-radius: 12px;
+    background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.5);
+    font-size: 12.5px; font-weight: 700; color: #fef08a; line-height: 1.5;
+  }
+  .evidence-choice { border-color: rgba(251,191,36,0.55) !important; background: rgba(251,191,36,0.10) !important; }
+  .court-flash { position: fixed; inset: 0; opacity: 0; pointer-events: none; z-index: 120;
+    background: radial-gradient(circle, #ffffff 0%, #fde047 55%, #f59e0b 100%); }
+  .court-flash.fire { animation: courtFlashAnim 0.85s ease-out; }
+  @keyframes courtFlashAnim { 0% { opacity: 0.95; } 100% { opacity: 0; } }
+  .evidence-banner {
+    position: fixed; left: 50%; top: 36%; transform: translate(-50%, -50%) rotate(-2deg);
+    z-index: 130; display: none; text-align: center; pointer-events: none;
+    padding: 18px 24px; border-radius: 20px; width: min(92vw, 430px); max-width: min(92vw, 430px);
+    background: linear-gradient(150deg, #f59e0b 0%, #b91c1c 100%);
+    border: 3px solid #fef08a; box-shadow: 0 22px 70px rgba(0,0,0,0.75);
+  }
+  .evidence-banner.show { display: block; animation: ebSlam 0.45s cubic-bezier(.17,.89,.32,1.28) forwards; }
+  @keyframes ebSlam {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(2.2) rotate(-8deg); }
+    70% { opacity: 1; transform: translate(-50%, -50%) scale(0.95) rotate(1deg); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-2deg); }
+  }
+  .eb-kicker { font-size: 13px; font-weight: 900; color: #fef08a; letter-spacing: 1px; }
+  .eb-name { font-size: 30px; font-weight: 900; color: #fff; margin: 4px 0; text-shadow: 0 3px 10px rgba(0,0,0,0.5); }
+  .eb-desc { font-size: 12.5px; font-weight: 700; color: #fff7d6; line-height: 1.45; }
+
+  /* -- 판결문 공유 카드 -- */
+  .share-section { margin-top: 4px; margin-bottom: 16px; }
+  .share-title { font-size: 13px; font-weight: 900; color: var(--gold); margin-bottom: 8px; }
+  #shareCardCanvas {
+    display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto;
+    border-radius: 16px; box-shadow: 0 12px 34px rgba(0,0,0,0.55);
+    border: 1px solid rgba(251,191,36,0.35);
+  }
+  .share-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .btn-share {
+    flex: 1 1 140px; min-height: 52px; border-radius: 14px; border: none;
+    font-size: 15px; font-weight: 900; cursor: pointer; padding: 12px 10px;
+    transition: transform .12s; touch-action: manipulation;
+  }
+  .btn-share:active { transform: scale(0.97); }
+  .btn-share.primary { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; box-shadow: 0 8px 22px rgba(239,68,68,0.4); }
+  .btn-share.secondary { background: var(--panel-light); color: #fef08a; border: 1.5px solid rgba(251,191,36,0.45); }
+  .share-text-box {
+    width: 100%; margin-top: 10px; padding: 8px 10px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.16); background: rgba(0,0,0,0.3); color: #cbd5e1;
+    font-size: 12px; font-family: inherit; line-height: 1.45; resize: none;
+    user-select: text; -webkit-user-select: text;
+  }
+  .share-note { margin-top: 8px; font-size: 11px; color: var(--muted); line-height: 1.5; }
+  .share-toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    z-index: 140; display: none; max-width: 92vw; text-align: center;
+    background: #111827; color: #fef08a; border: 2px solid #fbbf24;
+    padding: 11px 18px; border-radius: 14px; font-size: 13px; font-weight: 900;
+    box-shadow: 0 12px 34px rgba(0,0,0,0.65);
+  }
+  .share-toast.show { display: block; }
+  input, textarea { user-select: text; -webkit-user-select: text; }
+
+  @media (max-width: 480px) {
+    .role-badge-box { flex-wrap: wrap; justify-content: center; row-gap: 5px; }
+    .eb-name { font-size: 25px; }
+    .btn-share { min-height: 54px; font-size: 15.5px; }
+    .clue-toast { padding: 8px 12px; }
+  }
 </style>
 </head>
 <body>
 <div id="app">
   <!-- TOP BAR -->
   <div class="topbar">
-    <div class="brand">🍮 누가 내 푸딩 먹었어? <span style="font-size:11px;color:#cbd5e1;font-weight:600;">시네마틱 에디션</span></div>
+    <div class="brand">🍮 누가 내 푸딩 먹었어? <span style="font-size:11px;color:#cbd5e1;font-weight:600;">시네마틱 에디션 v3</span></div>
     <div class="topbar-btns">
       <button class="btn-sm" id="btnReplayIntro" onclick="replayIntro()" style="display:none;">🎬 오프닝</button>
       <button class="btn-sm" id="btnSound" onclick="toggleSound()">🔊 사운드 ON</button>
@@ -654,6 +798,24 @@
         <span>승리: <strong id="stWins">0</strong></span>
         <span>완전범죄: <strong id="stPerfect">0</strong></span>
         <span>현재 연승: <strong id="stStreak">0</strong></span>
+      </div>
+      <div class="names-row">
+        <button class="btn-names" id="btnNames" onclick="toggleNamesDrawer()">✏️ 가족 이름 바꾸기</button>
+        <div class="names-preview" id="namesPreview"></div>
+      </div>
+      <div class="names-drawer" id="namesDrawer">
+        <div class="names-head">✏️ 가족 이름 직접 입력 <span>(최대 8글자 · 비우면 기본 이름)</span></div>
+        <div class="names-grid">
+          <label class="name-field">👨 아빠<input id="nameInput-dad" type="text" maxlength="8" autocomplete="off" inputmode="text" placeholder="아빠" /></label>
+          <label class="name-field">🎮 형<input id="nameInput-bro" type="text" maxlength="8" autocomplete="off" inputmode="text" placeholder="형" /></label>
+          <label class="name-field">🎀 동생<input id="nameInput-sis" type="text" maxlength="8" autocomplete="off" inputmode="text" placeholder="동생" /></label>
+          <label class="name-field">🫵 나 (플레이어)<input id="nameInput-me" type="text" maxlength="8" autocomplete="off" inputmode="text" placeholder="나 (플레이어)" /></label>
+        </div>
+        <div class="names-actions">
+          <button class="btn-apply-names" id="btnApplyNames" onclick="applyFamilyNames()">✅ 적용</button>
+          <button class="btn-reset-names" id="btnResetNames" onclick="resetFamilyNames()">↩️ 기본 이름으로 초기화</button>
+        </div>
+        <div class="names-note" id="namesNote"></div>
       </div>
     </div>
   </section>
@@ -741,6 +903,20 @@
                 <text x="120" y="78" text-anchor="middle" fill="#b45309" font-size="14" font-weight="700">오늘 밤 드라마 보며 먹어야지~</text>
               </g>
             </g>
+            <!-- V3 숨은 증거 1: 수상한 숟가락 (탭해서 줍기, 터치 영역 r=48) -->
+            <g id="clueSpot-spoon" class="clue-hotspot" transform="translate(288, 356)" onclick="event.stopPropagation(); collectClue('spoon')" role="button" aria-label="숨은 증거 줍기: 수상한 숟가락">
+              <circle class="clue-ring" r="36" fill="#fde047"/>
+              <g class="clue-art">
+                <ellipse cx="0" cy="18" rx="42" ry="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                <ellipse cx="-6" cy="8" rx="12" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5" transform="rotate(-24 -6 8)"/>
+                <line x1="4" y1="2" x2="28" y2="-12" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="-3" cy="6" r="3.5" fill="#d97706"/>
+              </g>
+              <path class="clue-spark" d="M0 -42 L4 -32 L14 -28 L4 -24 L0 -14 L-4 -24 L-14 -28 L-4 -32 Z" fill="#fef08a" stroke="#d97706" stroke-width="1.5"/>
+              <path class="clue-spark" d="M32 -26 L34 -20 L40 -18 L34 -16 L32 -10 L30 -16 L24 -18 L30 -20 Z" fill="#fde047"/>
+              <g class="clue-check"><circle r="19" fill="#10b981" stroke="#ffffff" stroke-width="3"/><path d="M-8 0 L-2 7 L9 -6" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <circle class="clue-hit" r="48"/>
+            </g>
           </svg>
         </div>
 
@@ -810,6 +986,19 @@
               <g id="scene2ClueMount" class="glint-pulse"></g>
               <text x="0" y="-44" text-anchor="middle" fill="#fef08a" stroke="#0b1220" stroke-width="4" paint-order="stroke" font-size="14" font-weight="900">✨ 툭! 무언가 떨어졌다…!</text>
             </g>
+            <!-- V3 숨은 증거 2: 찢어진 포장 래퍼 (탭해서 줍기, 터치 영역 r=48) -->
+            <g id="clueSpot-wrapper" class="clue-hotspot" transform="translate(296, 384)" onclick="event.stopPropagation(); collectClue('wrapper')" role="button" aria-label="숨은 증거 줍기: 찢어진 포장 래퍼">
+              <circle class="clue-ring" r="38" fill="#fde047"/>
+              <g class="clue-art">
+                <polygon points="-34,10 -22,-14 6,-20 32,-6 28,18 -6,24" fill="#f472b6" stroke="#be185d" stroke-width="2.5"/>
+                <polygon points="-16,2 4,-10 18,4 0,14" fill="#fbcfe8" opacity="0.9"/>
+                <path d="M8 -12 Q16 -2 10 10" stroke="#be185d" stroke-width="2" fill="none" opacity="0.7"/>
+              </g>
+              <path class="clue-spark" d="M0 -46 L4 -36 L14 -32 L4 -28 L0 -18 L-4 -28 L-14 -32 L-4 -36 Z" fill="#fef08a" stroke="#d97706" stroke-width="1.5"/>
+              <path class="clue-spark" d="M-36 -22 L-34 -16 L-28 -14 L-34 -12 L-36 -6 L-38 -12 L-44 -14 L-38 -16 Z" fill="#fde047"/>
+              <g class="clue-check"><circle r="19" fill="#10b981" stroke="#ffffff" stroke-width="3"/><path d="M-8 0 L-2 7 L9 -6" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <circle class="clue-hit" r="48"/>
+            </g>
           </svg>
         </div>
 
@@ -859,6 +1048,23 @@
             <g class="slam-in" transform="translate(480, 365)">
               <text x="0" y="-12" text-anchor="middle" fill="#fef08a" stroke="#7f1d1d" stroke-width="10" paint-order="stroke" font-size="56" font-weight="900">쾅!! 누가 내 푸딩 먹었어?!</text>
             </g>
+            <!-- V3 숨은 증거 3: 부스러기 흔적 (탭해서 줍기, 터치 영역 r=48) -->
+            <g id="clueSpot-crumbs" class="clue-hotspot" transform="translate(270, 394)" onclick="event.stopPropagation(); collectClue('crumbs')" role="button" aria-label="숨은 증거 줍기: 부스러기 흔적">
+              <circle class="clue-ring" r="38" fill="#fde047"/>
+              <g class="clue-art">
+                <circle cx="-34" cy="10" r="5" fill="#fbbf24"/>
+                <circle cx="-20" cy="2" r="6.5" fill="#f59e0b"/>
+                <circle cx="-5" cy="12" r="5.5" fill="#fde68a"/>
+                <circle cx="9" cy="1" r="7" fill="#fbbf24"/>
+                <circle cx="24" cy="11" r="6" fill="#f59e0b"/>
+                <circle cx="36" cy="2" r="4.5" fill="#fde68a"/>
+                <ellipse cx="0" cy="18" rx="46" ry="6" fill="#fde047" opacity="0.18"/>
+              </g>
+              <path class="clue-spark" d="M0 -44 L4 -34 L14 -30 L4 -26 L0 -16 L-4 -26 L-14 -30 L-4 -34 Z" fill="#fef08a" stroke="#d97706" stroke-width="1.5"/>
+              <path class="clue-spark" d="M40 -26 L42 -20 L48 -18 L42 -16 L40 -10 L38 -16 L32 -18 L38 -20 Z" fill="#fde047"/>
+              <g class="clue-check"><circle r="19" fill="#10b981" stroke="#ffffff" stroke-width="3"/><path d="M-8 0 L-2 7 L9 -6" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <circle class="clue-hit" r="48"/>
+            </g>
           </svg>
         </div>
 
@@ -890,6 +1096,7 @@
         </div>
         <div class="timeline-bar"><div class="timeline-fill" id="timelineFill"></div></div>
       </div>
+      <div class="clue-toast" id="clueToast"></div>
     </div>
   </section>
 
@@ -911,6 +1118,7 @@
       <div class="role-badge-box">
         <div class="role-chip innocent" id="roleChip">🔍 내 역할: 결백 탐정</div>
         <div class="clue-reminder" id="clueReminder" onclick="peekClueHint()">✨ 오프닝 단서 기억하기</div>
+        <div class="evidence-strip" id="evidenceStrip" onclick="showEvidenceList()">🔍 증거 <strong id="evidenceCount">0/3</strong></div>
       </div>
     </div>
 
@@ -954,25 +1162,53 @@
   </div>
 </div>
 
-<!-- FINAL VERDICT MODAL -->
+<!-- FINAL VERDICT MODAL (v3: 증거 제시 → 판결 → 판결문 공유 카드) -->
 <div class="modal-backdrop" id="modalVerdict">
-  <div class="modal-card">
-    <div class="modal-kicker" id="verdictKicker">🔨 최종 판결 — 탕! 탕! 탕!</div>
-    <h2 class="modal-title" id="verdictTitle">대성공! 진짜 범인 검거!</h2>
-    <p class="modal-body" id="verdictBody"></p>
-    <div class="verdict-box">
-      <div class="verdict-clue-svg" id="verdictClueSvg"></div>
-      <div>
-        <div style="font-size:12px;color:#fde047;font-weight:800;margin-bottom:3px;" id="verdictClueTitle">오프닝 현장 증거</div>
-        <div style="font-size:12.5px;color:#e4e4e7;line-height:1.45;" id="verdictClueDesc"></div>
-      </div>
+  <div class="modal-card" id="verdictCard">
+    <!-- 1) 증거 제시 기회 (증거를 1개 이상 모았을 때만 표시) -->
+    <div id="verdictOfferStage" style="display:none;">
+      <div class="modal-kicker">🔨 최종 판결 — 잠깐, 증거 제시 기회!</div>
+      <h2 class="modal-title">🔍 증거 제시하기!</h2>
+      <p class="modal-body" id="offerBody"></p>
+      <div class="choice-stack" id="offerChoices"></div>
+      <button class="btn-secondary" id="btnSkipOffer" style="margin-top:10px;width:100%;" onclick="skipEvidenceOffer()">그냥 판결 받기</button>
     </div>
-    <div class="verdict-actions">
-      <button class="btn-primary" onclick="startEpisode(false)">🔄 바로 다음 판 (스킵)</button>
-      <button class="btn-secondary" onclick="startEpisode(true)">🎬 오프닝부터 새 판</button>
+
+    <!-- 2) 최종 판결 결과 + 판결문 공유 카드 -->
+    <div id="verdictResultStage">
+      <div class="modal-kicker" id="verdictKicker">🔨 최종 판결 — 탕! 탕! 탕!</div>
+      <h2 class="modal-title" id="verdictTitle">대성공! 진짜 범인 검거!</h2>
+      <p class="modal-body" id="verdictBody"></p>
+      <div class="twist-note" id="verdictTwistNote" style="display:none;"></div>
+      <div class="verdict-box">
+        <div class="verdict-clue-svg" id="verdictClueSvg"></div>
+        <div>
+          <div style="font-size:12px;color:#fde047;font-weight:800;margin-bottom:3px;" id="verdictClueTitle">오프닝 현장 증거</div>
+          <div style="font-size:12.5px;color:#e4e4e7;line-height:1.45;" id="verdictClueDesc"></div>
+        </div>
+      </div>
+      <div class="share-section" id="shareSection">
+        <div class="share-title">📜 판결문 카드 미리보기</div>
+        <canvas id="shareCardCanvas" width="1280" height="1800" aria-label="판결문 공유 카드 미리보기"></canvas>
+        <div class="share-actions">
+          <button class="btn-share primary" id="btnSaveImage" onclick="saveVerdictImage()">🖼️ 이미지 저장</button>
+          <button class="btn-share secondary" id="btnCopyShare" onclick="copyShareText()">📋 공유 문구 복사</button>
+        </div>
+        <textarea class="share-text-box" id="shareTextBox" rows="5" readonly onclick="this.select()"></textarea>
+        <div class="share-note">💡 카카오톡 등 인앱 브라우저에서는 이미지 저장이 막힐 수 있어요. 그럴 땐 카드를 길게 눌러 저장하거나 공유 문구를 복사해 붙여 넣어 주세요.</div>
+      </div>
+      <div class="verdict-actions">
+        <button class="btn-primary" onclick="startEpisode(false)">🔄 바로 다음 판 (스킵)</button>
+        <button class="btn-secondary" onclick="startEpisode(true)">🎬 오프닝부터 새 판</button>
+      </div>
     </div>
   </div>
 </div>
+
+<!-- V3: 증거 제시 연출 / 공유 토스트 -->
+<div class="court-flash" id="courtFlash"></div>
+<div class="evidence-banner" id="evidenceBanner"></div>
+<div class="share-toast" id="shareToast"></div>
 
 <script>
 /* ===================== AUDIO SYNTH ENGINE (Web Audio API) ===================== */
@@ -1094,6 +1330,18 @@ const SFX = {
   gavelLose() {
     playNoise(0.16, 0.22, 0);
     [330, 311, 293, 220].forEach((f, i) => playTone(f, 0.3, 'sawtooth', 0.12, 0.25 + i * 0.16));
+  },
+  cluePickup() {
+    // v3: 숨은 증거 획득 - 경쾌한 반짝임 픽업음
+    playTone(880, 0.09, 'triangle', 0.14, 0, 1320);
+    playTone(1320, 0.12, 'sine', 0.13, 0.08, 1760);
+    playTone(1760, 0.2, 'sine', 0.1, 0.18);
+  },
+  evidenceSlam() {
+    // v3: 법정 스타일 "증거 제시!" - 망치 쿵! + 상승 팡파레
+    playNoise(0.14, 0.24, 0);
+    playTone(220, 0.3, 'sawtooth', 0.14, 0.05, 90);
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.3, 'triangle', 0.14, 0.35 + i * 0.09));
   }
 };
 
@@ -1102,7 +1350,7 @@ const FAMILY_META = {
   dad: {
     id: 'dad', name: '아빠', color: '#60a5fa',
     clueName: '둥근 안경',
-    clueDesc: '새벽 2시 쓰레기통 옆에 떨어져 있던 아빠의 둥근 금테 안경!',
+    clueDesc: '새벽 2시 쓰레기통 옆에 떨어져 있던 {name}의 둥근 금테 안경!',
     trait: '😴 딴청 장인',
     lines: {
       idle: ['"아빠는 10시에 기절해서 잤다니까?"', '"요즘 혈당 때문에 단 거 안 먹어~"'],
@@ -1114,7 +1362,7 @@ const FAMILY_META = {
   bro: {
     id: 'bro', name: '형', color: '#fbbf24',
     clueName: '무선 이어폰 한 쪽',
-    clueDesc: '쓰레기통 옆에서 반짝이던 형의 흰색 무선 이어폰 한 쪽!',
+    clueDesc: '쓰레기통 옆에서 반짝이던 {name}의 흰색 무선 이어폰 한 쪽!',
     trait: '📸 단톡방 캡처광',
     lines: {
       idle: ['"난 밤새 랭크 게임 돌렸어. 전적 기록 있음."', '"증거 없으면 함부로 지목하지 마라?"'],
@@ -1126,7 +1374,7 @@ const FAMILY_META = {
   sis: {
     id: 'sis', name: '동생', color: '#f472b6',
     clueName: '별 모양 머리핀',
-    clueDesc: '냉장고 빛 아래 반짝이던 동생의 노란 별 모양 머리핀!',
+    clueDesc: '냉장고 빛 아래 반짝이던 {name}의 노란 별 모양 머리핀!',
     trait: '🥺 막내 울먹이기',
     lines: {
       idle: ['"난 키도 작아서 맨 윗칸 손도 안 닿아!"', '"엄마~ 나 진짜 안 먹었단 말이야~"'],
@@ -1138,7 +1386,7 @@ const FAMILY_META = {
   me: {
     id: 'me', name: '나 (플레이어)', color: '#38bdf8',
     clueName: '줄무늬 양말 한 짝',
-    clueDesc: '쓰레기통 옆에 흘리고 간 내 파란 줄무늬 양말 한 짝!',
+    clueDesc: '쓰레기통 옆에 흘리고 간 {name}의 파란 줄무늬 양말 한 짝!',
     trait: '🧠 주인공',
     lines: {
       idle: ['"침착하게 상황을 지켜보자…"', '"이 식탁에 범인이 있다."'],
@@ -1146,6 +1394,95 @@ const FAMILY_META = {
     }
   }
 };
+
+/* ===================== V3: 가족 이름 직접 입력 모드 ===================== */
+const DEFAULT_NAMES = { dad: '아빠', bro: '형', sis: '동생', me: '나 (플레이어)' };
+const NAMES_STORAGE_KEY = 'pudding_v3_names';
+const NAME_MAX_LEN = 8;
+
+function sanitizeName(v, fallback) {
+  const s = String(v == null ? '' : v).replace(/[<>&"'`]/g, '').trim().slice(0, NAME_MAX_LEN);
+  return s || fallback;
+}
+function loadFamilyNames() {
+  const out = { ...DEFAULT_NAMES };
+  try {
+    const raw = window.localStorage.getItem(NAMES_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        Object.keys(DEFAULT_NAMES).forEach(k => {
+          if (typeof parsed[k] === 'string' && parsed[k].trim()) out[k] = sanitizeName(parsed[k], DEFAULT_NAMES[k]);
+        });
+      }
+    }
+  } catch (e) {}
+  return out;
+}
+let familyNames = loadFamilyNames();
+function saveFamilyNames() {
+  try { window.localStorage.setItem(NAMES_STORAGE_KEY, JSON.stringify(familyNames)); } catch (e) {}
+}
+function fname(id) { return familyNames[id] || DEFAULT_NAMES[id]; }
+function isDefaultName(id) { return fname(id) === DEFAULT_NAMES[id]; }
+// 단서 설명문의 {name} 자리에 현재 가족 이름을 넣습니다. (기본 '나'는 "내"로 자연스럽게)
+function clueDescFor(id) {
+  const raw = FAMILY_META[id].clueDesc;
+  if (id === 'me' && isDefaultName('me')) return raw.replace('{name}', '내');
+  return raw.replace('{name}', fname(id));
+}
+function syncNamesUI() {
+  const prev = document.getElementById('namesPreview');
+  if (prev) prev.textContent = `지금 가족: 엄마 · ${fname('dad')} · ${fname('bro')} · ${fname('sis')} · ${fname('me')}`;
+  ['dad', 'bro', 'sis', 'me'].forEach(id => {
+    const inp = document.getElementById('nameInput-' + id);
+    if (inp && document.activeElement !== inp) inp.value = fname(id);
+  });
+}
+function toggleNamesDrawer(force) {
+  const dr = document.getElementById('namesDrawer');
+  if (!dr) return;
+  const willOpen = typeof force === 'boolean' ? force : !dr.classList.contains('open');
+  dr.classList.toggle('open', willOpen);
+  if (willOpen) {
+    ['dad', 'bro', 'sis', 'me'].forEach(id => {
+      const inp = document.getElementById('nameInput-' + id);
+      if (inp) inp.value = fname(id);
+    });
+    const note = document.getElementById('namesNote');
+    if (note) note.textContent = '';
+  }
+  SFX.cardClick();
+}
+function showNamesNote(msg, color) {
+  const n = document.getElementById('namesNote');
+  if (!n) return;
+  n.textContent = msg;
+  n.style.color = color || '#a7f3d0';
+}
+function applyFamilyNames() {
+  ['dad', 'bro', 'sis', 'me'].forEach(id => {
+    const inp = document.getElementById('nameInput-' + id);
+    familyNames[id] = sanitizeName(inp ? inp.value : '', DEFAULT_NAMES[id]);
+    if (inp) inp.value = familyNames[id];
+  });
+  saveFamilyNames();
+  syncNamesUI();
+  SFX.cardClick();
+  showNamesNote('✅ 이름 저장 완료! 이제 게임에 이 이름으로 등장해요.');
+}
+function resetFamilyNames() {
+  familyNames = { ...DEFAULT_NAMES };
+  try { window.localStorage.removeItem(NAMES_STORAGE_KEY); } catch (e) {}
+  ['dad', 'bro', 'sis', 'me'].forEach(id => {
+    const inp = document.getElementById('nameInput-' + id);
+    if (inp) inp.value = DEFAULT_NAMES[id];
+  });
+  syncNamesUI();
+  SFX.cardClick();
+  showNamesNote('↩️ 기본 이름으로 초기화했어요.', '#fde68a');
+}
+syncNamesUI();
 
 function renderClueSVG(id, size = 56) {
   if (id === 'dad') {
@@ -1258,6 +1595,68 @@ const GOLDEN_CARD = {
   effect: () => ({ targetDelta: 40, rageDelta: 12 })
 };
 
+/* ===================== V3: 숨은 증거 줍기 → 판결 역전 ===================== */
+const CLUES = {
+  spoon: { id: 'spoon', scene: 1, name: '수상한 숟가락', desc: '식탁 위 접시에 반짝이던 숟가락! 누가 미리 준비해 둔 걸까?' },
+  wrapper: { id: 'wrapper', scene: 2, name: '찢어진 포장 래퍼', desc: '쓰레기통 근처 바닥에 떨어진 핑크색 포장지 조각!' },
+  crumbs: { id: 'crumbs', scene: 3, name: '부스러기 흔적', desc: '식탁 앞 바닥까지 이어진 달콤한 부스러기 흔적!' }
+};
+const CLUE_ORDER = ['spoon', 'wrapper', 'crumbs'];
+
+function collectedCount() { return (state && Array.isArray(state.clues)) ? state.clues.length : 0; }
+
+function collectClue(id) {
+  if (!state || state.finished) return;
+  const clue = CLUES[id];
+  if (!clue) return;
+  if (!Array.isArray(state.clues)) state.clues = [];
+  if (state.clues.includes(id)) return;
+  state.clues.push(id);
+  const spot = document.getElementById('clueSpot-' + id);
+  if (spot) spot.classList.add('collected');
+  SFX.cluePickup();
+  showClueToast(`🔍 증거 획득: ${clue.name}!`);
+  updateEvidenceBadge();
+}
+let clueToastTimer = null;
+function showClueToast(text) {
+  const t = document.getElementById('clueToast');
+  if (!t) return;
+  t.textContent = text;
+  t.classList.remove('show');
+  void t.offsetWidth;
+  t.classList.add('show');
+  clearTimeout(clueToastTimer);
+  clueToastTimer = setTimeout(() => t.classList.remove('show'), 1700);
+}
+function updateEvidenceBadge() {
+  const el = document.getElementById('evidenceCount');
+  const strip = document.getElementById('evidenceStrip');
+  const n = collectedCount();
+  if (el) el.textContent = `${n}/${CLUE_ORDER.length}`;
+  if (strip) strip.classList.toggle('has', n > 0);
+}
+function showEvidenceList() {
+  if (!state) return;
+  SFX.cardClick();
+  if (!state.clues || state.clues.length === 0) {
+    setLog('🔍 아직 모은 증거가 없어요! 오프닝 장면에서 ✨ 반짝이는 증거를 탭해서 주우면 판결 순간에 쓸 수 있어요.');
+    return;
+  }
+  const list = state.clues.map((id, i) => `${i + 1}. ${CLUES[id].name}`).join(' · ');
+  setLog(`🔍 모은 증거 ${state.clues.length}/${CLUE_ORDER.length}: ${list} — 판결 순간에 1개를 제시할 수 있어요!`);
+}
+function resetClueHotspots() {
+  CLUE_ORDER.forEach(id => {
+    const spot = document.getElementById('clueSpot-' + id);
+    if (spot) spot.classList.remove('collected');
+  });
+  const t = document.getElementById('clueToast');
+  if (t) t.classList.remove('show');
+  clearTimeout(clueToastTimer);
+  updateEvidenceBadge();
+}
+
 /* ===================== GAME STATE ===================== */
 let selectedMode = 'random';
 let state = null;
@@ -1331,6 +1730,9 @@ function goTitle() {
 function closeModals() {
   document.getElementById('modalWhisper').classList.remove('open');
   document.getElementById('modalVerdict').classList.remove('open');
+  const eb = document.getElementById('evidenceBanner'); if (eb) eb.classList.remove('show');
+  const cf = document.getElementById('courtFlash'); if (cf) cf.classList.remove('fire');
+  const ct = document.getElementById('clueToast'); if (ct) ct.classList.remove('show');
 }
 
 /* ===================== START EPISODE ===================== */
@@ -1352,10 +1754,11 @@ function startEpisode(playIntro = true) {
 
   state = {
     turn: 1,
-    maxTurns: 4,
+    maxTurns: EPISODE.maxTurns,
     rage: 20,
     culpritId,
     playerIsCulprit: culpritId === 'me',
+    mode: selectedMode,
     suspicion: { dad: 20, bro: 20, sis: 20, me: 20 },
     badges: { dad: null, bro: null, sis: null, me: null },
     speeches: {
@@ -1372,9 +1775,13 @@ function startEpisode(playIntro = true) {
     whisperAlly: null,
     hasGoldenPending: false,
     seenClue: playIntro,
+    clues: [],
+    evidencePresented: false,
     finished: false
   };
 
+  pendingVerdictReason = '';
+  resetClueHotspots();
   assignTurnBadges();
   drawHand();
 
@@ -1463,7 +1870,7 @@ const CUT_SCRIPT = {
   },
   4: {
     tag: 'SCENE 4 / 4 · 가족 청문회 개시',
-    speaker: '내 속마음',
+    speaker: () => isDefaultName('me') ? '내 속마음' : `${fname('me')}의 속마음`,
     text: () => state.playerIsCulprit
       ? '"…사실 방금 그 검은 그림자, 나였다. 절대 들키지 말고 남에게 덮어씌우자!"'
       : '"휴, 난 안 먹었어! 아까 쓰레기통 옆에서 반짝인 소품 주인을 잡아내자!"',
@@ -1471,6 +1878,21 @@ const CUT_SCRIPT = {
     onEnter: () => { SFX.roleReveal(state.playerIsCulprit); }
   }
 };
+
+/* ===================== EPISODE REGISTRY (다음 에피소드 추가 대비) =====================
+   새 에피소드를 만들 때는 아래 EPISODES 배열에 항목을 추가하고,
+   장면 SVG(scene-1~4)와 CUT_SCRIPT·CLUES를 쌍으로 맞춰 주면 됩니다. */
+const EPISODES = [
+  {
+    id: 'ep01',
+    badge: 'EPISODE 01 · 거실 식탁 가족 청문회',
+    maxTurns: 4,
+    culpritIds: ['dad', 'bro', 'sis', 'me'],
+    clues: CLUES,
+    cutScript: CUT_SCRIPT
+  }
+];
+const EPISODE = EPISODES[0];
 
 function triggerCinemaFlash() {
   const fl = document.getElementById('cinemaFlash');
@@ -1497,7 +1919,8 @@ function playCut(num, isReplay = false) {
 
   document.getElementById('cutTag').textContent = c.tag;
   const line = typeof c.text === 'function' ? c.text() : c.text;
-  document.getElementById('cinemaSubtitle').innerHTML = `<span class="subtitle-speaker">${c.speaker}</span>${line}`;
+  const speaker = typeof c.speaker === 'function' ? c.speaker() : c.speaker;
+  document.getElementById('cinemaSubtitle').innerHTML = `<span class="subtitle-speaker">${speaker}</span>${line}`;
   document.getElementById('cutProgressText').textContent = `${num} / 4`;
   document.getElementById('timelineFill').style.width = `${num * 25}%`;
 
@@ -1603,6 +2026,7 @@ function computePreviewText(card, targetId) {
 }
 
 function renderAll() {
+  updateEvidenceBadge();
   // Mom HUD
   const momMood = state.rage >= 75 ? 'angry' : (state.rage >= 45 ? 'smug' : 'normal');
   document.getElementById('momAvatar').innerHTML = renderPortraitSVG('mom', momMood);
@@ -1649,7 +2073,7 @@ function renderAll() {
       ${badge ? `<div class="nunchi-badge ${badge.type}">${badge.label}</div>` : ''}
       ${previewHtml}
       <div class="portrait-wrap">${renderPortraitSVG(id, mood)}</div>
-      <div class="suspect-name" style="color:${meta.color}">${meta.name}</div>
+      <div class="suspect-name" style="color:${meta.color}">${fname(id)}</div>
       <div class="sus-row"><span>의심도</span><span>${sus}%</span></div>
       <div class="sus-bar"><div class="sus-fill" style="width:${Math.min(100,sus)}%;background:${barColor}"></div></div>
       <div class="speech-mini">${state.speeches[id]}</div>
@@ -1744,13 +2168,13 @@ function executePlayerCard(idx, targetId) {
     const t = others[0];
     state.suspicion[t] = clamp(state.suspicion[t] + 18);
     state.suspicion.me = clamp(state.suspicion.me - 10);
-    state.speeches.me = '"우리 집 고양이 짓 아냐?! 아님 ' + FAMILY_META[t].name + '!"';
+    state.speeches.me = '"우리 집 고양이 짓 아냐?! 아님 ' + fname(t) + '!"';
     state.speeches[t] = FAMILY_META[t].lines.attacked[0];
     SFX.hit();
     renderAll();
     queueFloat(t, '+18%', '#f87171');
     queueFloat('me', '-10%', '#34d399');
-    logMsg += `${FAMILY_META[t].name} +18%, 나 -10%`;
+    logMsg += `${fname(t)} +18%, 나 -10%`;
     playerAttackedTarget = t;
   } else if (eff.shift && targetId) {
     let amt = Math.min(20, Math.max(8, Math.round(state.suspicion.me / 2)));
@@ -1759,13 +2183,13 @@ function executePlayerCard(idx, targetId) {
     if (badge && badge.type === 'dodge') dealt = Math.round(amt * 0.5);
     state.suspicion.me = clamp(state.suspicion.me - amt);
     state.suspicion[targetId] = clamp(state.suspicion[targetId] + dealt);
-    state.speeches.me = `"나 말고 ${FAMILY_META[targetId].name}부터 조사해 봐!"`;
+    state.speeches.me = `"나 말고 ${fname(targetId)}부터 조사해 봐!"`;
     state.speeches[targetId] = FAMILY_META[targetId].lines.attacked[1];
     SFX.hit();
     renderAll();
     queueFloat(targetId, `+${dealt}%`, '#f87171');
     queueFloat('me', `-${amt}%`, '#34d399');
-    logMsg += `${FAMILY_META[targetId].name}에게 의심 +${dealt}% 떠넘김!`;
+    logMsg += `${fname(targetId)}에게 의심 +${dealt}% 떠넘김!`;
     if (badge && badge.type === 'cry') {
       state.suspicion.me = clamp(state.suspicion.me + 15);
       SFX.backfire();
@@ -1780,10 +2204,10 @@ function executePlayerCard(idx, targetId) {
       if (badge && badge.type === 'dodge' && !card.ignoreDodge) {
         dmg = Math.round(dmg * 0.5);
         state.speeches[targetId] = FAMILY_META[targetId].lines.dodge[0];
-        logMsg += `😴 딴청으로 반감! ${FAMILY_META[targetId].name} +${dmg}%`;
+        logMsg += `😴 딴청으로 반감! ${fname(targetId)} +${dmg}%`;
       } else {
         state.speeches[targetId] = FAMILY_META[targetId].lines.attacked[Math.floor(Math.random() * 2)];
-        logMsg += `${FAMILY_META[targetId].name} 의심 +${dmg}%!`;
+        logMsg += `${fname(targetId)} 의심 +${dmg}%!`;
       }
       state.suspicion[targetId] = clamp(state.suspicion[targetId] + dmg);
       state.moods[targetId] = 'panic';
@@ -1864,14 +2288,14 @@ function runAITurn(playerAttackedTarget) {
 
     const dmg = 10 + Math.floor(Math.random() * 6);
     state.suspicion[pick] = clamp(state.suspicion[pick] + dmg);
-    aiNotes.push(`${FAMILY_META[ai].name}→${FAMILY_META[pick].name}(+${dmg}%)`);
+    aiNotes.push(`${fname(ai)}→${fname(pick)}(+${dmg}%)`);
     aiFloats.push({ id: pick, text: `+${dmg}%`, color: '#fb923c' });
 
     // Subtle verbal slip if this AI is the real culprit!
     if (ai === state.culpritId && Math.random() < 0.45) {
       state.speeches[ai] = FAMILY_META[ai].lines.culpritSlip[0];
     } else {
-      state.speeches[ai] = `"내 생각엔 ${FAMILY_META[pick].name} 쪽이 제일 수상해!"`;
+      state.speeches[ai] = `"내 생각엔 ${fname(pick)} 쪽이 제일 수상해!"`;
     }
 
     // Check Family Combo with Player!
@@ -1879,7 +2303,7 @@ function runAITurn(playerAttackedTarget) {
       comboTriggered = true;
       state.suspicion[pick] = clamp(state.suspicion[pick] + 12);
       SFX.combo();
-      showComboToast(`⚡ 가족 협공! ${FAMILY_META[pick].name} +12%`);
+      showComboToast(`⚡ 가족 협공! ${fname(pick)} +12%`);
       aiFloats.push({ id: pick, text: '⚡+12%', color: '#fde047' });
     }
   });
@@ -1934,7 +2358,7 @@ function openWhisperModal() {
   const allyId = candidates[Math.floor(Math.random() * candidates.length)];
   const ally = FAMILY_META[allyId];
 
-  document.getElementById('whisperTitle').textContent = `${ally.name}이(가) 복도 문틈에서 속삭인다…`;
+  document.getElementById('whisperTitle').textContent = `${fname(allyId)}이(가) 복도 문틈에서 속삭인다…`;
   document.getElementById('whisperAvatar').innerHTML = `<div style="width:74px;height:74px;border-radius:50%;overflow:hidden;border:2px solid #a855f7;background:#1e1633;">${renderPortraitSVG(allyId, 'smug')}</div>`;
   document.getElementById('whisperBody').innerHTML =
     `"야, 잠깐만! 나한테 몰아가지 않겠다고 약속하면,<br/>다음 턴에 쓸 수 있는 <strong>🌟 황금 결정적 증거(+40%)</strong> 넘겨줄게. 어때?"`;
@@ -1943,7 +2367,7 @@ function openWhisperModal() {
   choices.innerHTML = `
     <button class="choice-btn" onclick="resolveWhisper('${allyId}', true)">
       <strong>🤝 은밀한 거래 수락!</strong>
-      <span>다음 턴 🌟 황금 증거 카드(+40%, 배지 무시) 획득 + ${ally.name}은(는) 나를 공격 안 함 (단, 엄마 분노 +10%)</span>
+      <span>다음 턴 🌟 황금 증거 카드(+40%, 배지 무시) 획득 + ${fname(allyId)}은(는) 나를 공격 안 함 (단, 엄마 분노 +10%)</span>
     </button>
     <button class="choice-btn" onclick="resolveWhisper('${allyId}', false)">
       <strong>🙅 단호하게 거절한다</strong>
@@ -1960,7 +2384,7 @@ function resolveWhisper(allyId, accepted) {
     state.hasGoldenPending = true;
     state.whisperAlly = allyId;
     state.rage = clamp(state.rage + 10);
-    setLog(`🤝 ${FAMILY_META[allyId].name}과(와) 비밀 동맹! 다음 턴에 🌟 황금 증거 카드가 손에 들어옵니다!`);
+    setLog(`🤝 ${fname(allyId)}과(와) 비밀 동맹! 다음 턴에 🌟 황금 증거 카드가 손에 들어옵니다!`);
   } else {
     state.suspicion.me = clamp(state.suspicion.me - 12);
     setLog(`🙅 뒷거래를 거절하고 정정당당하게 나섰다! (내 의심도 -12%)`);
@@ -1968,19 +2392,139 @@ function resolveWhisper(allyId, accepted) {
   proceedNextTurn();
 }
 
-/* ===================== FINAL VERDICT ===================== */
+/* ===================== FINAL VERDICT (v3: 증거 제시 → 판결 역전 → 공유 카드) ===================== */
+let pendingVerdictReason = '';
+let lastVerdict = null;
+const MODE_LABELS = { random: '🎲 역할 랜덤', innocent: '🔍 결백 탐정', culprit: '😈 진범 누명' };
+
+function formatDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${dd}`;
+}
+
 function finishGame(reason) {
   if (!state || state.finished) return;
   state.finished = true;
   state.busy = true;
+  pendingVerdictReason = reason;
+  // v3: 모은 증거가 1개 이상 있으면 최종 판결 전에 "증거 제시" 기회를 준다. (0개면 바로 판결)
+  if (Array.isArray(state.clues) && state.clues.length > 0 && !state.evidencePresented) {
+    openEvidenceOffer(reason);
+  } else {
+    finalizeVerdict(reason, null);
+  }
+}
+
+function openEvidenceOffer(reason) {
+  const ct = document.getElementById('comboToast'); if (ct) ct.classList.remove('show');
+  document.getElementById('verdictResultStage').style.display = 'none';
+  document.getElementById('verdictOfferStage').style.display = 'block';
+  document.getElementById('offerBody').innerHTML =
+    `${reason}<br/><br/>모은 증거가 <strong>${state.clues.length}개</strong> 있어요! 판결이 나기 전에 1개를 제시하면 의심도가 크게 흔들려 판결이 뒤집힐 수도 있어요!`;
+  document.getElementById('offerChoices').innerHTML = state.clues.map(id => {
+    const c = CLUES[id];
+    if (!c) return '';
+    return `<button class="choice-btn evidence-choice" data-clue="${id}" onclick="presentEvidence('${id}')">
+      <strong>🔍 ${c.name} 제시!</strong>
+      <span>${c.desc}</span>
+    </button>`;
+  }).join('');
+  document.getElementById('modalVerdict').classList.add('open');
+  const card = document.querySelector('#modalVerdict .modal-card');
+  if (card) card.scrollTop = 0;
+  SFX.whisper();
+}
+
+function skipEvidenceOffer() {
+  if (!state || state.evidencePresented) return;
+  state.evidencePresented = true;
+  SFX.cardClick();
+  document.getElementById('verdictOfferStage').style.display = 'none';
+  finalizeVerdict(pendingVerdictReason, null);
+}
+
+function presentEvidence(clueId) {
+  if (!state || state.evidencePresented) return;
+  const clue = CLUES[clueId];
+  if (!clue || !Array.isArray(state.clues) || !state.clues.includes(clueId)) return;
+  state.evidencePresented = true;
+  document.getElementById('verdictOfferStage').style.display = 'none';
+
+  const banner = document.getElementById('evidenceBanner');
+  banner.innerHTML = `<div class="eb-kicker">⚖️ 증거 제시!</div><div class="eb-name">${clue.name}</div><div class="eb-desc">${clue.desc}</div>`;
+  banner.classList.remove('show');
+  void banner.offsetWidth;
+  banner.classList.add('show');
+
+  const fl = document.getElementById('courtFlash');
+  fl.classList.remove('fire');
+  void fl.offsetWidth;
+  fl.classList.add('fire');
+  SFX.evidenceSlam();
+
+  const twist = applyEvidenceTwist(clueId);
+  later(() => {
+    banner.classList.remove('show');
+    finalizeVerdict(pendingVerdictReason, twist);
+  }, 1350);
+}
+
+function applyEvidenceTwist(clueId) {
+  const beforeId = getTopSuspectId();
+  const realId = state.culpritId;
+  const changes = [];
+  const add = (id, d) => {
+    const old = state.suspicion[id];
+    state.suspicion[id] = clamp(old + d);
+    const diff = state.suspicion[id] - old;
+    if (diff !== 0) changes.push({ id, diff });
+  };
+
+  if (!state.playerIsCulprit) {
+    // 결백 탐정: 결정적 증거로 진짜 범인을 압박하고, 억울하게 몰린 사람은 풀어준다.
+    add(realId, 30);
+    if (beforeId === 'me') add('me', -30);
+    else if (beforeId !== realId) add(beforeId, -20);
+    state.speeches[realId] = '"(어… 그, 그건 왜 거기…?! 저, 잠깐만!)"';
+    state.moods[realId] = 'panic';
+  } else {
+    // 진범: 증거를 교묘히 조작해 남에게 덮어씌운다.
+    if (beforeId === 'me') {
+      const others = ['dad', 'bro', 'sis'].sort((a, b) => state.suspicion[b] - state.suspicion[a]);
+      add('me', -25);
+      add(others[0], 25);
+      state.speeches.me = `"그 증거는 ${fname(others[0])} 쪽 이야기예요!"`;
+    } else {
+      add(beforeId, 22);
+      add('me', -12);
+      state.speeches.me = `"그 증거는 ${fname(beforeId)} 쪽 이야기예요!"`;
+    }
+  }
+
+  const afterId = getTopSuspectId();
+  return {
+    clueId,
+    clueName: CLUES[clueId].name,
+    beforeId,
+    afterId,
+    flipped: afterId !== beforeId,
+    changes
+  };
+}
+
+function finalizeVerdict(reason, twist) {
   const accusedId = getTopSuspectId();
-  const accused = FAMILY_META[accusedId];
   const real = FAMILY_META[state.culpritId];
 
   let won = false;
   let perfect = false;
   let title = '';
   let body = '';
+  let stamp = '';
+  let summary = '';
+  let stampTone = 'lose';
 
   if (state.playerIsCulprit) {
     if (accusedId !== 'me') {
@@ -1989,27 +2533,52 @@ function finishGame(reason) {
       if (gap >= 25) {
         perfect = true;
         title = '👑 완전범죄 성공!! (최고 보너스)';
-        body = `${reason}<br/><br/>엄마가 <strong>${accused.name}</strong>에게 설거지 1개월을 선고했다! (${accused.name} ${state.suspicion[accusedId]}% vs 나 ${state.suspicion.me}%)<br/>푸딩은 배 속에, 누명은 ${accused.name}에게 완벽하게 떠넘겼다!`;
+        body = `${reason}<br/><br/>엄마가 <strong>${fname(accusedId)}</strong>에게 설거지 1개월을 선고했다! (${fname(accusedId)} ${state.suspicion[accusedId]}% vs 나 ${state.suspicion.me}%)<br/>푸딩은 배 속에, 누명은 ${fname(accusedId)}에게 완벽하게 떠넘겼다!`;
+        summary = `${fname(accusedId)}에게 누명 성공! (${fname(accusedId)} ${state.suspicion[accusedId]}% vs 나 ${state.suspicion.me}%)`;
       } else {
         title = '😈 생존 성공! 아슬아슬 누명 씌우기!';
-        body = `${reason}<br/><br/>엄마의 최종 지목은 <strong>${accused.name} (${state.suspicion[accusedId]}%)</strong>! 땀을 삐질삐질 흘렸지만 무사히 위기를 넘겼다.`;
+        body = `${reason}<br/><br/>엄마의 최종 지목은 <strong>${fname(accusedId)} (${state.suspicion[accusedId]}%)</strong>! 땀을 삐질삐질 흘렸지만 무사히 위기를 넘겼다.`;
+        summary = `${fname(accusedId)} 지목 성공! 아슬아슬하게 위기 탈출`;
       }
     } else {
       title = '💥 덜미 잡힘! 자백 엔딩…';
       body = `${reason}<br/><br/>결국 <strong>나 (${state.suspicion.me}%)</strong>가 의심 1위로 찍혀버렸다! 엄마에게 두 손 들고 한 달 설거지 당첨…`;
+      summary = `나 ${state.suspicion.me}% 의심 1위… 한 달 설거지 당첨`;
     }
   } else {
     if (accusedId === state.culpritId) {
       won = true;
       title = '🏆 대성공! 진짜 범인 완벽 검거!';
-      body = `${reason}<br/><br/>오프닝 단서대로 진짜 범인 <strong>${real.name} (${state.suspicion[accusedId]}%)</strong>을 정확히 잡아냈다! 엄마에게 용돈 보너스 획득!`;
+      body = `${reason}<br/><br/>오프닝 단서대로 진짜 범인 <strong>${fname(accusedId)} (${state.suspicion[accusedId]}%)</strong>을 정확히 잡아냈다! 엄마에게 용돈 보너스 획득!`;
+      summary = `진짜 범인 ${fname(accusedId)} 검거! (${state.suspicion[accusedId]}%)`;
     } else if (accusedId === 'me') {
       title = '😱 억울한 누명 패배…';
-      body = `${reason}<br/><br/>난 결백한데 <strong>나 (${state.suspicion.me}%)</strong>가 의심 1위가 되어버렸다! 진짜 범인 <strong>${real.name}</strong>이(가) 뒤에서 몰래 웃고 있다…`;
+      body = `${reason}<br/><br/>난 결백한데 <strong>나 (${state.suspicion.me}%)</strong>가 의심 1위가 되어버렸다! 진짜 범인 <strong>${fname(state.culpritId)}</strong>이(가) 뒤에서 몰래 웃고 있다…`;
+      summary = `결백한 내가 의심 1위… 진짜 범인은 ${fname(state.culpritId)}`;
     } else {
       title = '😅 절반의 성공 (억울한 희생양)';
-      body = `${reason}<br/><br/>난 살아남았지만 엉뚱한 <strong>${accused.name}</strong>이(가) 누명을 썼다. 사실 진짜 범인은 <strong>${real.name}</strong>이었다!`;
+      body = `${reason}<br/><br/>난 살아남았지만 엉뚱한 <strong>${fname(accusedId)}</strong>이(가) 누명을 썼다. 사실 진짜 범인은 <strong>${fname(state.culpritId)}</strong>이었다!`;
+      summary = `${fname(accusedId)}이(가) 억울한 희생양… 진짜 범인은 ${fname(state.culpritId)}`;
     }
+  }
+
+  const flipped = !!(twist && twist.flipped);
+  if (won) {
+    stampTone = 'win';
+    if (twist && flipped) {
+      title = '⚡ 역전 승소! ' + title;
+      stamp = '⚡ 역전 판결';
+    } else if (state.playerIsCulprit) {
+      stamp = '😈 완전범죄 성공';
+    } else {
+      stamp = '👑 명탐정 승소';
+    }
+  } else if (!state.playerIsCulprit && accusedId === 'me') {
+    stamp = '😭 억울한 누명';
+  } else if (state.playerIsCulprit && accusedId === 'me') {
+    stamp = '💥 덜미 잡힘';
+  } else {
+    stamp = '😅 절반의 성공';
   }
 
   stats.plays += 1;
@@ -2019,13 +2588,287 @@ function finishGame(reason) {
   syncStatsUI();
 
   if (won) SFX.gavelWin(); else SFX.gavelLose();
+  const ct0 = document.getElementById('comboToast'); if (ct0) ct0.classList.remove('show');
 
+  document.getElementById('verdictOfferStage').style.display = 'none';
+  document.getElementById('verdictResultStage').style.display = 'block';
   document.getElementById('verdictTitle').textContent = title;
   document.getElementById('verdictBody').innerHTML = body;
   document.getElementById('verdictClueSvg').innerHTML = renderClueSVG(state.culpritId, 52);
-  document.getElementById('verdictClueTitle').textContent = `🔍 아하! 진짜 범인: ${real.name} (${real.clueName})`;
-  document.getElementById('verdictClueDesc').textContent = real.clueDesc;
+  document.getElementById('verdictClueTitle').textContent = `🔍 아하! 진짜 범인: ${fname(state.culpritId)} (${real.clueName})`;
+  document.getElementById('verdictClueDesc').textContent = clueDescFor(state.culpritId);
+
+  const note = document.getElementById('verdictTwistNote');
+  if (twist) {
+    const parts = twist.changes.map(c => `${fname(c.id)} ${c.diff > 0 ? '+' : ''}${c.diff}%`).join(' · ');
+    let head;
+    if (flipped && won) head = '⚡ 역전 성공! 제시한 증거가 판결을 뒤집었다!';
+    else if (flipped) head = '⚖️ 의심 1위가 바뀌었지만… 판결은 아직 뒤집히지 않았다!';
+    else if (won) head = '⚖️ 결정적 증거로 판결을 굳혔다!';
+    else head = '⚖️ 증거를 제시했지만 판결은 그대로였다…';
+    note.innerHTML = `<div style="font-size:13px;font-weight:900;color:#fde047;margin-bottom:3px;">${head}</div><div>제시한 증거: <strong>[${twist.clueName}]</strong>${parts ? ' → ' + parts : ''}</div>`;
+    note.style.display = 'block';
+  } else {
+    note.style.display = 'none';
+    note.innerHTML = '';
+  }
+
+  const info = {
+    stamp,
+    stampTone,
+    title,
+    summary,
+    modeLabel: MODE_LABELS[state.mode] || MODE_LABELS[selectedMode] || MODE_LABELS.random,
+    turns: state.turn,
+    maxTurns: state.maxTurns,
+    clueCount: Array.isArray(state.clues) ? state.clues.length : 0,
+    clueTotal: CLUE_ORDER.length,
+    presentedName: twist ? twist.clueName : '',
+    family: `엄마 · ${fname('dad')} · ${fname('bro')} · ${fname('sis')} · ${fname('me')}`,
+    dateStr: formatDate(new Date()),
+    won
+  };
+  lastVerdict = info;
+  drawVerdictCard(info);
+  document.getElementById('shareTextBox').value = buildShareText(info);
   document.getElementById('modalVerdict').classList.add('open');
+  const card = document.querySelector('#modalVerdict .modal-card');
+  if (card) card.scrollTop = 0;
+}
+
+/* ===================== V3: 판결문 공유 카드 (Canvas PNG + 공유 문구) ===================== */
+function roundRectPath(ctx, x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
+function wrapCanvasLines(ctx, text, maxW) {
+  const out = [];
+  String(text).split('\n').forEach(par => {
+    const tokens = par.split(' ');
+    let line = '';
+    const flush = () => { if (line) { out.push(line); line = ''; } };
+    tokens.forEach(tok => {
+      const candidate = line ? line + ' ' + tok : tok;
+      if (ctx.measureText(candidate).width <= maxW) { line = candidate; return; }
+      flush();
+      if (ctx.measureText(tok).width <= maxW) { line = tok; return; }
+      let piece = '';
+      for (const ch of tok) {
+        if (piece && ctx.measureText(piece + ch).width > maxW) { out.push(piece); piece = ch; }
+        else piece += ch;
+      }
+      line = piece;
+    });
+    flush();
+  });
+  return out;
+}
+
+function drawVerdictCard(info) {
+  const canvas = document.getElementById('shareCardCanvas');
+  if (!canvas) return;
+  const W = 640, H = 900, SCALE = 2;
+  canvas.width = W * SCALE;
+  canvas.height = H * SCALE;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const FONT = `'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Pretendard', system-ui, sans-serif`;
+
+  // 배경
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#2a2045');
+  bg.addColorStop(0.55, '#171226');
+  bg.addColorStop(1, '#0e0b18');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+  const glow = ctx.createRadialGradient(W / 2, 60, 10, W / 2, 60, 430);
+  glow.addColorStop(0, 'rgba(251,191,36,0.30)');
+  glow.addColorStop(1, 'rgba(251,191,36,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  // 테두리
+  ctx.strokeStyle = '#fbbf24';
+  ctx.lineWidth = 4;
+  roundRectPath(ctx, 16, 16, W - 32, H - 32, 28);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+  ctx.lineWidth = 1.5;
+  roundRectPath(ctx, 28, 28, W - 56, H - 56, 20);
+  ctx.stroke();
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#c4b5fd';
+  ctx.font = `800 16px ${FONT}`;
+  ctx.fillText('정태네 미니 게임방 · EPISODE 01', W / 2, 66);
+
+  ctx.fillStyle = '#fde68a';
+  ctx.font = `900 40px ${FONT}`;
+  ctx.fillText('누가 내 푸딩 먹었어? v3', W / 2, 122);
+
+  const div = ctx.createLinearGradient(80, 0, W - 80, 0);
+  div.addColorStop(0, 'rgba(251,191,36,0)');
+  div.addColorStop(0.5, 'rgba(251,191,36,0.85)');
+  div.addColorStop(1, 'rgba(251,191,36,0)');
+  ctx.fillStyle = div;
+  ctx.fillRect(80, 144, W - 160, 2);
+
+  // 결과 도장(스탬프)
+  const sw = 480, sh = 94, sx = (W - sw) / 2, sy = 168;
+  const st = ctx.createLinearGradient(sx, sy, sx + sw, sy + sh);
+  if (info.stampTone === 'win') { st.addColorStop(0, '#f59e0b'); st.addColorStop(1, '#dc2626'); }
+  else { st.addColorStop(0, '#475569'); st.addColorStop(1, '#1e293b'); }
+  ctx.fillStyle = st;
+  roundRectPath(ctx, sx, sy, sw, sh, 24);
+  ctx.fill();
+  ctx.strokeStyle = info.stampTone === 'win' ? '#fef08a' : '#94a3b8';
+  ctx.lineWidth = 3;
+  roundRectPath(ctx, sx, sy, sw, sh, 24);
+  ctx.stroke();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = `900 38px ${FONT}`;
+  ctx.fillText(info.stamp, W / 2, sy + 62);
+
+  // 정보 행
+  const rows = [
+    ['가족', info.family],
+    ['모드', info.modeLabel],
+    ['사용 턴', `${info.turns} / ${info.maxTurns}턴`],
+    ['모은 증거', `${info.clueCount} / ${info.clueTotal}개`],
+    ['제시한 증거', info.presentedName ? `⚖️ ${info.presentedName}` : '없음']
+  ];
+  let y = 320;
+  rows.forEach(([label, value]) => {
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#a1a1aa';
+    ctx.font = `800 18px ${FONT}`;
+    ctx.fillText(label, 62, y);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = `800 20px ${FONT}`;
+    const lines = wrapCanvasLines(ctx, value, W - 62 - 240).slice(0, 2);
+    lines.forEach((ln, i) => ctx.fillText(ln, 238, y + i * 27));
+    y += 27 * Math.max(1, lines.length) + 22;
+  });
+
+  // 판결 한 줄 요약 박스
+  const boxX = 56, boxW = W - 112, boxH = 156;
+  const boxY = Math.min(Math.max(y + 4, 590), 650);
+  ctx.fillStyle = 'rgba(0,0,0,0.30)';
+  roundRectPath(ctx, boxX, boxY, boxW, boxH, 18);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(251,191,36,0.45)';
+  ctx.lineWidth = 2;
+  roundRectPath(ctx, boxX, boxY, boxW, boxH, 18);
+  ctx.stroke();
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = `900 16px ${FONT}`;
+  ctx.fillText('📜 최종 판결 한 줄 요약', boxX + 24, boxY + 36);
+  ctx.fillStyle = '#fff7d6';
+  ctx.font = `800 24px ${FONT}`;
+  const sumLines = wrapCanvasLines(ctx, info.summary, boxW - 48).slice(0, 3);
+  sumLines.forEach((ln, i) => ctx.fillText(ln, boxX + 24, boxY + 78 + i * 33));
+
+  // 푸터
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#a1a1aa';
+  ctx.font = `700 15px ${FONT}`;
+  ctx.fillText(`📅 ${info.dateStr} · 정태네 미니 게임방`, W / 2, 812);
+  ctx.fillStyle = 'rgba(253,230,138,0.85)';
+  ctx.font = `800 15px ${FONT}`;
+  ctx.fillText('숨은 증거 역전 · 가족 이름 입력 · 판결문 공유', W / 2, 842);
+}
+
+function buildShareText(info) {
+  const cleanTitle = String(info.title || '').replace(/^⚡ 역전 승소! /, '');
+  return [
+    '🍮 누가 내 푸딩 먹었어? v3',
+    `[${info.stamp}] ${cleanTitle}`,
+    `👨‍👩‍👧‍👦 ${info.family}`,
+    `🎮 ${info.modeLabel} · ${info.turns}/${info.maxTurns}턴 · 🔍 증거 ${info.clueCount}/${info.clueTotal}${info.presentedName ? ` (제시: ${info.presentedName})` : ''}`,
+    `📝 ${info.summary}`,
+    `📅 ${info.dateStr} · 정태네 미니 게임방`,
+    '👉 우리 가족도 직접 도전해 보기: 정태네 미니 게임방 > 누가 내 푸딩 먹었어? v3'
+  ].join('\n');
+}
+
+let shareToastTimer = null;
+function showShareToast(msg) {
+  const t = document.getElementById('shareToast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(shareToastTimer);
+  shareToastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function saveVerdictImage() {
+  try {
+    const canvas = document.getElementById('shareCardCanvas');
+    if (!canvas || !canvas.width) throw new Error('no canvas');
+    const dataUrl = canvas.toDataURL('image/png');
+    if (!dataUrl || dataUrl.length < 200) throw new Error('empty data url');
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = 'pudding_verdict.png';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showShareToast('🖼️ 판결문 이미지 저장을 시작했어요! 안 되면 카드를 길게 눌러 저장해 주세요.');
+  } catch (e) {
+    showShareToast('⚠️ 이 브라우저에서는 이미지 저장이 막혀 있어요. 카드를 길게 눌러 저장하거나 문구를 복사해 주세요.');
+  }
+}
+
+function legacyCopyText(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch (e) { return false; }
+}
+
+function copyShareText() {
+  const text = lastVerdict
+    ? buildShareText(lastVerdict)
+    : (document.getElementById('shareTextBox') ? document.getElementById('shareTextBox').value : '');
+  if (!text) return;
+  const done = () => showShareToast('복사 완료! 단톡방에 붙여 넣어 보세요');
+  const fallback = () => {
+    if (legacyCopyText(text)) done();
+    else showShareToast('⚠️ 복사가 막혀 있어요. 아래 공유 문구를 길게 눌러 직접 복사해 주세요.');
+  };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  } catch (e) {
+    fallback();
+  }
 }
 </script>
 </body>
