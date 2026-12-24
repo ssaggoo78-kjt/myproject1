@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>원샷 철거반 (Demolition Crew) v4 — 10스테이지 메가 스케일</title>
+<title>원샷 철거반 (Demolition Crew) v5 — 10스테이지 시네마틱 인트로</title>
 <style>
   :root{
     --bg:#0b0e14; --panel:#161b26; --border:#2d3648;
@@ -119,19 +119,1190 @@
     .hint-pill{display:none;}
     .wrap{min-height:110px;}
   }
+  /* ================= v5: SCREEN SWITCHING ================= */
+  .screen{display:none;width:100%;}
+  .screen.active{display:flex;}
+  #screenTitle.active{
+    flex-direction:column;flex:1;min-height:0;gap:clamp(6px,1.4dvh,12px);
+    overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+    padding:2px 1px 8px;align-items:center;
+    background:radial-gradient(560px 260px at 50% 0%,rgba(249,115,22,0.16),transparent 72%);
+  }
+  #screenGame.active{flex-direction:column;flex:1;min-height:0;gap:8px;}
+  #screenCinema.active{flex-direction:column;align-items:center;justify-content:center;flex:1;min-height:0;}
+
+  /* ================= v5: TITLE SCREEN ================= */
+  .title-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;flex-shrink:0;}
+  .title-brand{font-size:13px;font-weight:900;color:var(--amber);letter-spacing:-.2px;display:flex;align-items:center;gap:6px;white-space:nowrap;}
+  .title-brand small{font-weight:800;color:var(--muted);font-size:11px;}
+  .btn-util{
+    background:var(--panel);border:1px solid var(--border);color:#e2e8f0;border-radius:12px;
+    font-weight:900;font-size:12.5px;padding:0 13px;min-height:44px;cursor:pointer;font-family:inherit;
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
+    transition:transform .08s,filter .12s;touch-action:manipulation;flex-shrink:0;
+  }
+  .btn-util:hover{filter:brightness(1.15);border-color:#3d4a63;}
+  .btn-util:active{transform:scale(.96);}
+  .btn-util.on{border-color:rgba(251,191,36,.55);color:#fde68a;}
+
+  .hero-frame{
+    position:relative;width:100%;max-width:600px;aspect-ratio:960/420;flex-shrink:0;
+    border-radius:16px;overflow:hidden;background:#120c1f;
+    border:2px solid rgba(251,191,36,.42);
+    box-shadow:0 14px 36px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.65),0 0 34px rgba(249,115,22,.16);
+  }
+  .hero-frame svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .hero-frame::after{
+    content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+    box-shadow:inset 0 0 46px rgba(0,0,0,.5);
+    background:linear-gradient(180deg,rgba(8,6,14,.0) 62%,rgba(8,6,14,.55) 100%);
+  }
+  .hero-live{
+    position:absolute;top:9px;left:10px;z-index:3;display:inline-flex;align-items:center;gap:5px;
+    background:rgba(8,10,16,.72);border:1px solid rgba(239,68,68,.55);color:#fecaca;
+    border-radius:999px;padding:3px 9px;font-size:10px;font-weight:900;letter-spacing:.04em;
+  }
+  .live-dot{width:6px;height:6px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444;animation:livePulse 1.1s ease-in-out infinite;}
+  @keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+
+  .title-badge{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;
+    background:rgba(251,191,36,.13);border:1px solid rgba(251,191,36,.5);color:var(--amber);
+    border-radius:999px;padding:5px 14px;font-size:11px;font-weight:900;letter-spacing:.07em;
+  }
+  .title-logo-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-shrink:0;padding:0 4px;}
+  .title-logo{
+    margin:0;font-size:clamp(38px,10.6vw,60px);font-weight:900;letter-spacing:-.035em;line-height:1.06;
+    color:#fbbf24;background:linear-gradient(180deg,#fff8d8 0%,#fde047 32%,#f59e0b 66%,#ea580c 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(2.4px 0 0 #1a0e07) drop-shadow(-2.4px 0 0 #1a0e07) drop-shadow(0 2.4px 0 #1a0e07) drop-shadow(0 -2.4px 0 #1a0e07) drop-shadow(0 5px 0 #120a05) drop-shadow(0 0 18px rgba(249,115,22,.55));
+    white-space:nowrap;padding:2px 4px;
+  }
+  .v5-pill{
+    display:inline-flex;align-items:center;justify-content:center;transform:rotate(5deg);
+    background:linear-gradient(180deg,#fde047,#f59e0b);color:#1b0f08;font-weight:900;
+    font-size:clamp(13px,3.6vw,18px);line-height:1;padding:5px 10px 6px;border-radius:10px;
+    border:2px solid #1b0f08;box-shadow:0 3px 0 #7c2d12;letter-spacing:0;flex-shrink:0;
+  }
+  .title-tag{
+    margin:0;text-align:center;color:#fde68a;font-weight:800;
+    font-size:clamp(12.5px,3.3vw,15.5px);line-height:1.4;letter-spacing:-.01em;
+    text-shadow:0 2px 8px rgba(0,0,0,.65);padding:0 6px;
+  }
+  .title-stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;flex-shrink:0;}
+  .stat-pill{
+    display:inline-flex;align-items:center;gap:5px;background:rgba(22,27,38,.92);
+    border:1px solid var(--border);border-radius:999px;padding:6px 14px;
+    font-weight:800;font-size:12.5px;color:#cbd5e1;white-space:nowrap;
+  }
+  .stat-pill b{color:var(--amber);font-size:14px;font-weight:900;}
+
+  .title-actions{display:flex;flex-direction:column;gap:8px;width:100%;max-width:440px;margin:0 auto;flex-shrink:0;}
+  .btn-cta{
+    position:relative;overflow:hidden;width:100%;min-height:64px;border:none;border-radius:16px;
+    padding:9px 16px;cursor:pointer;font-family:inherit;color:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    background:linear-gradient(135deg,#f97316 0%,#ef4444 55%,#b91c1c 100%);
+    box-shadow:0 8px 26px rgba(239,68,68,.45),inset 0 1px 0 rgba(255,255,255,.35),0 0 0 2px rgba(253,224,71,.85);
+    transition:transform .08s,filter .15s;touch-action:manipulation;
+  }
+  .btn-cta::after{
+    content:"";position:absolute;top:-70%;left:-40%;width:34%;height:240%;transform:rotate(18deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);
+    animation:ctaShine 3.4s ease-in-out infinite;pointer-events:none;
+  }
+  @keyframes ctaShine{0%,55%{left:-45%}85%,100%{left:135%}}
+  .btn-cta:hover{filter:brightness(1.08);}
+  .btn-cta:active{transform:scale(.98);}
+  .btn-cta .cta-main{font-size:20px;font-weight:900;letter-spacing:-.02em;text-shadow:0 2px 0 rgba(0,0,0,.35);position:relative;z-index:1;}
+  .btn-cta .cta-sub{font-size:11.5px;font-weight:800;color:#fef3c7;opacity:.96;position:relative;z-index:1;}
+  .title-secondary{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;}
+  .btn-sec{
+    min-height:52px;border-radius:14px;border:1.5px solid rgba(251,191,36,.42);
+    background:linear-gradient(180deg,#242d41,#161b26);color:#f8fafc;font-weight:900;font-size:14px;
+    font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .08s,filter .12s,border-color .12s;touch-action:manipulation;padding:8px 6px;white-space:nowrap;
+  }
+  .btn-sec:hover{filter:brightness(1.15);border-color:var(--amber);}
+  .btn-sec:active{transform:scale(.97);}
+  .title-howto{
+    width:100%;max-width:440px;margin:0 auto;text-align:center;
+    font-size:clamp(10.5px,2.9vw,12.5px);font-weight:800;color:#cbd5e1;
+    background:rgba(22,27,38,.78);border:1px dashed rgba(148,163,184,.35);
+    border-radius:999px;padding:7px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;
+  }
+  @media (max-aspect-ratio: 1/1){
+    .hero-frame{max-width:100%;aspect-ratio:16/8.6;}
+  }
+
+  /* ================= v5: HERO SCENE ANIMATIONS ================= */
+  .hero .beacon{animation:beaconBlink 1.25s ease-in-out infinite;}
+  @keyframes beaconBlink{0%,100%{opacity:1}45%{opacity:.12}}
+  .hero .beacon-glow{animation:beaconGlowAnim 1.25s ease-in-out infinite;}
+  @keyframes beaconGlowAnim{0%,100%{opacity:.6;transform:scale(1)}45%{opacity:.06;transform:scale(.72)}}
+  .hero .dust{animation:dustDrift 7s linear infinite;opacity:0;}
+  @keyframes dustDrift{0%{opacity:0;transform:translate(0,0)}12%{opacity:.62}70%{opacity:.42}100%{opacity:0;transform:translate(34px,-120px)}}
+  .hero .tower-wob{animation:towerWobble 4.6s ease-in-out infinite;}
+  @keyframes towerWobble{0%,57%{transform:rotate(0deg)}59%{transform:rotate(-.9deg)}61%{transform:rotate(.7deg)}63%{transform:rotate(-.45deg)}65%{transform:rotate(.25deg)}67%,100%{transform:rotate(0deg)}}
+  .hero .blast-flash{animation:blastFlash 4.6s ease-out infinite;opacity:0;}
+  @keyframes blastFlash{0%,57%{opacity:0;transform:scale(.2)}59%{opacity:.95;transform:scale(1.1)}64%{opacity:.6;transform:scale(1.45)}72%,100%{opacity:0;transform:scale(1.9)}}
+  .hero .shock{animation:shockRing 4.6s ease-out infinite;opacity:0;}
+  @keyframes shockRing{0%,58%{opacity:0;transform:scale(.15)}59.5%{opacity:.9}78%{opacity:.25;transform:scale(2.5)}100%{opacity:0;transform:scale(3.1)}}
+  .hero .deb{animation:debFlyHero 4.6s cubic-bezier(.2,.6,.4,1) infinite;opacity:0;}
+  @keyframes debFlyHero{0%,59.5%{opacity:0;transform:translate(0,0) rotate(0deg)}60.5%{opacity:1}74%{opacity:1}92%{opacity:0;transform:translate(var(--dx,40px),var(--dy,-60px)) rotate(var(--rot,220deg))}100%{opacity:0;transform:translate(var(--dx,40px),var(--dy,-60px)) rotate(var(--rot,220deg))}}
+  .hero .smoke{animation:smokeRise 4.6s ease-out infinite;opacity:0;}
+  @keyframes smokeRise{0%,61%{opacity:0;transform:translate(0,0) scale(.35)}65%{opacity:.72;transform:translate(-4px,-14px) scale(.9)}84%{opacity:.38}100%{opacity:0;transform:translate(-16px,-64px) scale(1.7)}}
+  .hero .beacon-glow,.hero .blast-flash,.hero .shock,.hero .deb,.hero .smoke,.hero .dust,.hero .tower-wob{transform-box:fill-box;transform-origin:center;}
+
+  /* ================= v5: HUD BUTTONS ================= */
+  .hud-btns{display:inline-flex;align-items:center;gap:6px;margin-left:auto;}
+  .btn-hud{
+    background:#1e2636;border:1px solid var(--border);color:#f8fafc;border-radius:9px;
+    min-height:34px;padding:0 10px;font-size:12px;font-weight:900;cursor:pointer;font-family:inherit;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+    touch-action:manipulation;transition:transform .08s,filter .12s,border-color .12s;
+  }
+  .btn-hud:hover{filter:brightness(1.15);border-color:var(--amber);}
+  .btn-hud:active{transform:scale(.95);}
+
+  /* ================= v5: 4-CUT CINEMATIC OPENING ================= */
+  .cinema-shell{
+    position:relative;width:min(1120px,100%,calc((100dvh - 24px) * 16 / 9));aspect-ratio:16/9;
+    background:#04050a;border-radius:18px;overflow:hidden;
+    border:2px solid rgba(251,191,36,.3);box-shadow:0 22px 64px rgba(0,0,0,.78);
+  }
+  @media (max-aspect-ratio: 1/1){
+    .cinema-shell{width:100%;aspect-ratio:3/4.1;max-height:calc(100dvh - 12px);}
+  }
+  .cinema-viewport{position:absolute;inset:0;overflow:hidden;cursor:pointer;background:#04050a;}
+  .letterbox-top{
+    position:absolute;top:0;left:0;right:0;height:11%;min-height:48px;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;pointer-events:auto;
+    background:linear-gradient(180deg,rgba(4,5,10,.9) 0%,rgba(4,5,10,.6) 55%,rgba(4,5,10,0) 100%);
+  }
+  .ep-tag{font-size:11px;font-weight:900;color:rgba(255,255,255,.82);letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .skip-btn{
+    background:rgba(15,23,42,.75);color:#fef3c7;border:1.5px solid rgba(251,191,36,.62);border-radius:999px;
+    min-height:40px;padding:0 14px;font-size:12.5px;font-weight:900;cursor:pointer;font-family:inherit;
+    white-space:nowrap;touch-action:manipulation;flex-shrink:0;
+  }
+  .skip-btn:hover{background:rgba(251,191,36,.25);}
+  .skip-btn:active{transform:scale(.96);}
+  .scene-layer{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .32s ease;z-index:2;}
+  .scene-layer.active{opacity:1;}
+  .scene-layer svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .scene-layer svg text{font-family:inherit;}
+  .subtitle-box{
+    position:absolute;bottom:11%;left:50%;transform:translateX(-50%);width:88%;max-width:700px;z-index:25;
+    background:rgba(8,8,14,.86);border:1px solid rgba(251,191,36,.5);border-radius:12px;
+    padding:9px 14px;text-align:center;font-size:clamp(12.5px,2.1vw,16.5px);font-weight:800;color:#fff;
+    line-height:1.42;text-shadow:0 2px 6px rgba(0,0,0,.9);pointer-events:none;
+  }
+  .subtitle-speaker{display:inline-block;color:var(--amber);margin-right:6px;font-weight:900;}
+  .letterbox-bot{
+    position:absolute;bottom:0;left:0;right:0;height:9%;min-height:32px;z-index:22;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px;
+    background:linear-gradient(0deg,rgba(4,5,10,.82) 0%,rgba(4,5,10,0) 100%);
+  }
+  .cinema-hint{font-size:10.5px;color:rgba(255,255,255,.62);font-weight:800;white-space:nowrap;}
+  #cutDots{letter-spacing:3px;color:#fbbf24;font-size:11px;}
+  .timeline-bar{position:absolute;bottom:0;left:0;right:0;height:4px;background:rgba(255,255,255,.14);z-index:30;pointer-events:none;}
+  .timeline-fill{height:100%;width:25%;background:linear-gradient(90deg,#fbbf24,#ef4444);transition:width .25s linear;}
+  .flash-white{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:28;}
+  .flash-white.fire{animation:flashFire .5s ease-out;}
+  @keyframes flashFire{0%{opacity:.95}100%{opacity:0}}
+  .shake-hard{animation:shakeHard .52s cubic-bezier(.36,.07,.19,.97) both;}
+  @keyframes shakeHard{
+    10%,90%{transform:translate3d(-4px,-2px,0) rotate(-.5deg)}
+    20%,80%{transform:translate3d(6px,3px,0) rotate(.7deg)}
+    30%,50%,70%{transform:translate3d(-8px,-4px,0) rotate(-.9deg)}
+    40%,60%{transform:translate3d(8px,2px,0) rotate(.9deg)}
+  }
+
+  /* Cutscene scene animations (always on a wrapper <g>, never mixing with a transform attribute) */
+  .scene-layer .zoom-slow{animation:zoomSlow 5.4s ease-out forwards;transform-origin:center center;}
+  @keyframes zoomSlow{from{transform:scale(1)}to{transform:scale(1.07)}}
+  .scene-layer .zoom-punch{animation:zoomPunch 4.4s ease-out forwards;transform-origin:center center;}
+  @keyframes zoomPunch{0%{transform:scale(1)}55%{transform:scale(1.085)}100%{transform:scale(1.085)}}
+  .scene-layer .spin-lines{animation:spinLines 7s linear infinite;transform-origin:480px 270px;}
+  @keyframes spinLines{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .scene-layer .slam-in{animation:slamIn .48s cubic-bezier(.17,.89,.32,1.28) both;}
+  @keyframes slamIn{0%{opacity:0;transform:scale(2.4) rotate(-5deg)}70%{opacity:1;transform:scale(.94) rotate(1deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
+  .scene-layer .slide-in{animation:slideIn .62s cubic-bezier(.2,.9,.3,1.15) both;}
+  @keyframes slideIn{0%{opacity:0;transform:translateX(-130px)}100%{opacity:1;transform:translateX(0)}}
+  .scene-layer .stamp-in{animation:stampIn .5s cubic-bezier(.17,.89,.32,1.28) both;}
+  @keyframes stampIn{0%{opacity:0;transform:scale(1.8) rotate(-6deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
+  .scene-layer .pop-in{animation:popIn .45s cubic-bezier(.17,.89,.32,1.28) both;}
+  @keyframes popIn{0%{opacity:0;transform:scale(.25)}70%{opacity:1;transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
+  .scene-layer .blink{animation:blinkAnim 1s ease-in-out infinite;}
+  @keyframes blinkAnim{0%,100%{opacity:1}50%{opacity:.28}}
+  .scene-layer .pulse-glow{animation:pulseGlowAnim 1s ease-in-out infinite alternate;}
+  @keyframes pulseGlowAnim{from{opacity:.2;transform:scale(.95)}to{opacity:.78;transform:scale(1.06)}}
+  .scene-layer .spark{animation:sparkBlink .42s ease-in-out infinite;}
+  @keyframes sparkBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.55)}}
+  .scene-layer .wheel{animation:wheelSpin .85s linear infinite;}
+  @keyframes wheelSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .scene-layer .road-dash{animation:roadDash .8s linear infinite;}
+  @keyframes roadDash{from{transform:translateX(0)}to{transform:translateX(120px)}}
+  .scene-layer .streak{animation:streakMove 1.15s linear infinite;opacity:0;}
+  @keyframes streakMove{0%{opacity:0;transform:translateX(0)}15%{opacity:.6}100%{opacity:0;transform:translateX(-280px)}}
+  .scene-layer .ball-sway{animation:ballSway 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0%;}
+  @keyframes ballSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+  .scene-layer .reticle-spin{animation:reticleSpin 7s linear infinite;}
+  @keyframes reticleSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .scene-layer .scan-sweep{animation:scanSweep 2.8s ease-in-out infinite alternate;}
+  @keyframes scanSweep{0%{transform:translateX(0)}100%{transform:translateX(360px)}}
+  .scene-layer .radar-sweep{animation:radarSpin 1.8s linear infinite;}
+  @keyframes radarSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .scene-layer .target-ping{animation:targetPing 1.5s ease-out infinite;opacity:0;}
+  @keyframes targetPing{0%{opacity:.9;transform:scale(.45)}100%{opacity:0;transform:scale(1.9)}}
+  .scene-layer .deb-fly{opacity:0;animation:debFlyCut 1.9s cubic-bezier(.18,.6,.35,1) .05s both;}
+  @keyframes debFlyCut{0%{opacity:1;transform:translate(0,0) rotate(0deg)}62%{opacity:1}100%{opacity:0;transform:translate(var(--dx,120px),var(--dy,-140px)) rotate(var(--rot,260deg))}}
+  .scene-layer .ring{opacity:0;animation:ringExpand 1.15s ease-out both;}
+  @keyframes ringExpand{0%{opacity:.95;transform:scale(.15)}100%{opacity:0;transform:scale(2.8)}}
+  .scene-layer .ring2{animation-delay:.16s;}
+  .scene-layer .slam-in,.scene-layer .slide-in,.scene-layer .stamp-in,.scene-layer .pop-in,
+  .scene-layer .pulse-glow,.scene-layer .spark,.scene-layer .wheel,.scene-layer .reticle-spin,
+  .scene-layer .radar-sweep,.scene-layer .target-ping,.scene-layer .deb-fly,.scene-layer .ring,
+  .scene-layer .beacon-glow,.scene-layer .zoom-punch,.scene-layer .zoom-slow{
+    transform-box:fill-box;transform-origin:center;
+  }
+  .scene-layer .zoom-punch,.scene-layer .zoom-slow,.scene-layer .reticle-spin{transform-box:view-box;transform-origin:50% 50%;}
+  .scene-layer .beacon{animation:beaconBlink 1.1s ease-in-out infinite;}
+  .scene-layer .beacon-glow{animation:beaconGlowAnim 1.1s ease-in-out infinite;}
+  .scene-layer .flame{animation:flameFlick .38s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%;}
+  @keyframes flameFlick{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.18,1.28) rotate(4deg)}}
+  .scene-layer .smoke-cloud{animation:smokeCloud 2.6s ease-out infinite;}
+  @keyframes smokeCloud{0%{opacity:.2;transform:scale(.92)}50%{opacity:.95;transform:scale(1.03)}100%{opacity:.2;transform:scale(.92)}}
+
+  /* ================= v5: STAGE SELECT MODAL ================= */
+  .modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(5,8,14,.86);}
+  .modal.show{display:flex;}
+  .modal-card{
+    background:linear-gradient(170deg,#1d2433 0%,#121722 100%);border:2px solid var(--orange);border-radius:20px;
+    padding:14px 13px 12px;width:100%;max-width:560px;max-height:calc(100dvh - 24px);overflow-y:auto;
+    box-shadow:0 24px 60px rgba(0,0,0,.72);-webkit-overflow-scrolling:touch;
+  }
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
+  .modal-title{margin:0;font-size:18px;font-weight:900;color:var(--amber);display:flex;align-items:center;gap:6px;}
+  .modal-x{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--border);background:#1e2636;color:#f8fafc;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit;}
+  .modal-x:active{transform:scale(.95);}
+  .stage-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+  .stage-card{
+    position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:60px;
+    padding:9px 11px 10px;border-radius:13px;border:1.5px solid var(--border);
+    background:linear-gradient(170deg,#232c3f,#161b26);color:#f8fafc;cursor:pointer;font-family:inherit;
+    text-align:left;transition:transform .08s,border-color .12s,filter .12s;touch-action:manipulation;
+  }
+  .stage-card:hover{border-color:var(--amber);filter:brightness(1.12);}
+  .stage-card:active{transform:scale(.97);}
+  .stage-card.cleared{border-color:#22c55e;box-shadow:inset 0 0 0 1px rgba(34,197,94,.28);}
+  .stage-card .sc-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px;}
+  .stage-card .sc-num{font-size:14.5px;font-weight:900;color:var(--amber);letter-spacing:-.01em;white-space:nowrap;}
+  .stage-card.cleared .sc-num{color:#86efac;}
+  .stage-card .sc-stars{font-size:12.5px;letter-spacing:1px;white-space:nowrap;color:#fbbf24;}
+  .stage-card .sc-stars .off{color:#475569;}
+  .stage-card .sc-name{font-size:11px;font-weight:700;color:#94a3b8;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+  .modal-foot{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:#cbd5e1;padding:0 2px;}
+  .modal-foot b{color:var(--amber);font-size:13.5px;}
+
+  @media (max-width:600px){
+    #screenGame.active{gap:6px;}
+    .btn-hud{min-height:40px;padding:0 9px;font-size:11.5px;}
+    .title-brand{font-size:12px;}
+    .btn-util{font-size:12px;padding:0 11px;}
+    .btn-sec{font-size:13px;}
+    .btn-cta .cta-main{font-size:19px;}
+    .subtitle-box{bottom:9%;width:92%;padding:8px 12px;}
+    .letterbox-bot{padding:0 12px;}
+    .letterbox-top{padding:0 10px;}
+    .ep-tag{font-size:10px;}
+  }
+  @media (min-width:700px){
+    .stage-grid{grid-template-columns:repeat(5,1fr);}
+  }
+  @media (max-height:520px){
+    .hero-frame{max-height:150px;aspect-ratio:auto;}
+    .title-howto{display:none;}
+  }
+
+  /* ================= v5: REDUCED MOTION ================= */
+  @media (prefers-reduced-motion: reduce){
+    .hero *, .scene-layer *, .btn-cta::after, .live-dot, .shake-hard{animation:none !important;}
+    .scene-layer *{transition:none !important;}
+  }
+
 </style>
 </head>
 <body>
 <div id="app">
+  <!-- ================= 1. TITLE SCREEN (v5) ================= -->
+  <section id="screenTitle" class="screen active" aria-label="원샷 철거반 v5 타이틀">
+    <div class="title-top">
+      <div class="title-brand">🧨 원샷 철거반 <small>v5 · 10스테이지</small></div>
+      <button class="btn-util on" id="btnSoundTitle" type="button">🔊 소리 켜짐</button>
+    </div>
+
+    <div class="hero-frame hero">
+      <svg viewBox="0 0 960 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="해 질 녘 철거 현장: 경고등이 깜빡이는 철거 타워, 흩날리는 먼지, 작은 폭발 미리보기">
+  <defs>
+    <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c0a1e"/>
+      <stop offset="32%" stop-color="#2b1240"/>
+      <stop offset="58%" stop-color="#7c2d12"/>
+      <stop offset="80%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <radialGradient id="hSun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff7cc" stop-opacity=".95"/>
+      <stop offset="32%" stop-color="#fde047" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hTower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#243047"/>
+      <stop offset="55%" stop-color="#3d4d6b"/>
+      <stop offset="100%" stop-color="#1c2638"/>
+    </linearGradient>
+    <linearGradient id="hWin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="hHaze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity=".42"/>
+    </linearGradient>
+    <radialGradient id="hBlast" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffbe6"/>
+      <stop offset="35%" stop-color="#fde047"/>
+      <stop offset="72%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hVig" cx="50%" cy="52%" r="72%">
+      <stop offset="0%" stop-color="#05060a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#05060a" stop-opacity=".55"/>
+    </radialGradient>
+    <pattern id="hHazard" width="22" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+      <rect width="22" height="12" fill="#0b0e14"/>
+      <rect width="11" height="12" fill="#f59e0b"/>
+    </pattern>
+    <filter id="hGlow" x="-90%" y="-90%" width="280%" height="280%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- SKY -->
+  <rect width="960" height="420" fill="url(#hSky)"/>
+  <g fill="#fef3c7" opacity=".6">
+    <circle cx="92" cy="34" r="1.5"/><circle cx="188" cy="58" r="1.1"/><circle cx="286" cy="26" r="1.4"/>
+    <circle cx="392" cy="46" r="1.1"/><circle cx="520" cy="24" r="1.5"/><circle cx="612" cy="56" r="1.1"/>
+    <circle cx="704" cy="30" r="1.4"/><circle cx="802" cy="48" r="1.1"/><circle cx="884" cy="24" r="1.4"/>
+  </g>
+  <!-- SUN -->
+  <circle cx="722" cy="268" r="150" fill="url(#hSun)"/>
+  <circle cx="722" cy="268" r="42" fill="#fde68a"/>
+  <circle cx="722" cy="268" r="42" fill="none" stroke="#fff7cc" stroke-opacity=".55" stroke-width="3"/>
+  <!-- clouds -->
+  <g opacity=".72">
+    <ellipse cx="180" cy="112" rx="120" ry="14" fill="#1b1030"/>
+    <ellipse cx="520" cy="88" rx="150" ry="12" fill="#1b1030"/>
+    <ellipse cx="810" cy="126" rx="110" ry="12" fill="#1b1030"/>
+    <ellipse cx="330" cy="150" rx="90" ry="9" fill="#3b1c46" opacity=".8"/>
+  </g>
+  <!-- FAR SKYLINE -->
+  <path d="M0 356 L0 292 L44 292 L44 268 L96 268 L96 318 L140 318 L140 276 L190 276 L190 330 L246 330 L246 300 L286 300 L286 342 L666 342 L666 306 L712 306 L712 282 L752 282 L752 326 L836 326 L836 290 L888 290 L888 318 L928 318 L928 302 L960 302 L960 356 Z" fill="#2a1738" opacity=".9"/>
+  <g fill="#fbbf24" opacity=".55">
+    <rect x="58" y="282" width="5" height="7"/><rect x="70" y="296" width="5" height="7"/>
+    <rect x="154" y="290" width="5" height="7"/><rect x="166" y="304" width="5" height="7"/>
+    <rect x="724" y="296" width="5" height="7"/><rect x="736" y="310" width="5" height="7"/>
+    <rect x="852" y="302" width="5" height="7"/>
+  </g>
+  <!-- NEAR SKYLINE -->
+  <path d="M0 356 L0 324 L64 324 L64 304 L118 304 L118 336 L204 336 L204 316 L252 316 L252 350 L670 350 L670 326 L726 326 L726 344 L846 344 L846 316 L902 316 L902 336 L960 336 L960 356 Z" fill="#150d23"/>
+
+  <!-- CRANE (left) -->
+  <g>
+    <rect x="168" y="128" width="16" height="228" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+    <path d="M168 150 L184 170 M184 150 L168 170 M168 196 L184 216 M184 196 L168 216 M168 242 L184 262 M184 242 L168 262 M168 288 L184 308 M184 288 L168 308 M168 334 L184 354 M184 334 L168 354" stroke="#334155" stroke-width="2"/>
+    <rect x="132" y="120" width="150" height="10" fill="#334155"/>
+    <path d="M176 124 L330 108" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+    <path d="M176 130 L330 114" stroke="#1e293b" stroke-width="2"/>
+    <rect x="118" y="128" width="38" height="26" rx="3" fill="#334155"/>
+    <line x1="322" y1="112" x2="322" y2="212" stroke="#94a3b8" stroke-width="2.5"/>
+    <g transform="translate(322, 212)">
+      <g class="ball-sway">
+        <line x1="0" y1="0" x2="0" y2="34" stroke="#94a3b8" stroke-width="2.5"/>
+        <circle cx="0" cy="54" r="21" fill="#0f172a" stroke="#475569" stroke-width="3"/>
+        <path d="M-10 46 Q-4 38 6 40" stroke="#64748b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+    <circle cx="332" cy="106" r="14" fill="#ef4444" opacity=".45" class="beacon-glow"/>
+    <circle cx="332" cy="106" r="5" fill="#fca5a5" class="beacon" filter="url(#hGlow)"/>
+  </g>
+
+  <!-- TOWER (center) -->
+  <g transform="translate(480, 0)">
+    <g class="tower-wob">
+      <rect x="-74" y="96" width="148" height="260" fill="url(#hTower)" stroke="#0a1020" stroke-width="3"/>
+      <path d="M-74 96 L-74 84 L-44 84 L-44 68 L-12 68 L-12 90 L20 90 L20 76 L50 76 L50 96 Z" fill="#334155" stroke="#0a1020" stroke-width="3" stroke-linejoin="round"/>
+      <line x1="34" y1="74" x2="34" y2="38" stroke="#64748b" stroke-width="3.5"/>
+      <circle cx="34" cy="30" r="16" fill="#ef4444" opacity=".42" class="beacon-glow"/>
+      <circle cx="34" cy="30" r="5.5" fill="#fecaca" class="beacon" filter="url(#hGlow)"/>
+      <g fill="#1a2436">
+        <rect x="-80" y="148" width="160" height="7"/><rect x="-80" y="202" width="160" height="7"/>
+        <rect x="-80" y="256" width="160" height="7"/><rect x="-80" y="310" width="160" height="7"/>
+      </g>
+      <g fill="#55688a" opacity=".7">
+        <rect x="-80" y="148" width="160" height="1.6"/><rect x="-80" y="202" width="160" height="1.6"/>
+        <rect x="-80" y="256" width="160" height="1.6"/><rect x="-80" y="310" width="160" height="1.6"/>
+      </g>
+      <!-- windows -->
+      <rect x="-56" y="110" width="26" height="18" fill="url(#hWin)" opacity=".9"/>
+      <rect x="-13" y="110" width="26" height="18" fill="#b45309" opacity=".55"/>
+      <rect x="30" y="110" width="26" height="18" fill="#0f172a" opacity=".85"/>
+      <rect x="-56" y="162" width="26" height="18" fill="#0f172a" opacity=".85"/>
+      <rect x="-13" y="162" width="26" height="18" fill="url(#hWin)" opacity=".85"/>
+      <rect x="30" y="162" width="26" height="18" fill="url(#hWin)" opacity=".7"/>
+      <rect x="-56" y="216" width="26" height="18" fill="url(#hWin)" opacity=".85"/>
+      <rect x="-13" y="216" width="26" height="18" fill="#0f172a" opacity=".85"/>
+      <rect x="-56" y="270" width="26" height="18" fill="#b45309" opacity=".5"/>
+      <rect x="-13" y="270" width="26" height="18" fill="url(#hWin)" opacity=".8"/>
+      <rect x="30" y="270" width="26" height="18" fill="#0f172a" opacity=".85"/>
+      <rect x="-56" y="324" width="26" height="18" fill="#0f172a" opacity=".85"/>
+      <rect x="-13" y="324" width="26" height="18" fill="#0f172a" opacity=".85"/>
+      <rect x="30" y="324" width="26" height="18" fill="url(#hWin)" opacity=".85"/>
+      <!-- hole -->
+      <path d="M22 218 L50 208 L62 240 L46 268 L20 254 Z" fill="#070a12" stroke="#0a1020" stroke-width="2"/>
+      <!-- cracks -->
+      <path d="M-34 104 L-12 136 L-28 164 L-6 196 L-22 230 L-4 262" stroke="#070a12" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-32 106 L-10 138 L-26 166" stroke="#fbbf24" stroke-width="1.6" fill="none" opacity=".65"/>
+      <path d="M40 252 L18 284 L36 312 L12 344" stroke="#070a12" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-44 68 Q-50 52 -40 44" stroke="#64748b" stroke-width="2.5" fill="none"/>
+      <path d="M50 76 Q58 60 50 50" stroke="#64748b" stroke-width="2.5" fill="none"/>
+      <!-- warning sign -->
+      <g transform="translate(-104, 168)">
+        <line x1="8" y1="0" x2="22" y2="14" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="-30" y="10" width="62" height="26" rx="4" fill="#fbbf24" stroke="#0b0e14" stroke-width="2.5"/>
+        <text x="1" y="29" text-anchor="middle" font-size="14" font-weight="900" fill="#0b0e14">철거</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- warning cones (right) -->
+  <g>
+    <polygon points="806,356 820,318 834,356" fill="#f97316" stroke="#0b0e14" stroke-width="2"/>
+    <rect x="812" y="336" width="16" height="5" fill="#fff7ed"/>
+    <polygon points="848,356 858,328 868,356" fill="#f97316" stroke="#0b0e14" stroke-width="2"/>
+    <rect x="853" y="341" width="11" height="4" fill="#fff7ed"/>
+  </g>
+
+  <!-- haze, ground, hazard line -->
+  <rect x="0" y="286" width="960" height="70" fill="url(#hHaze)"/>
+  <rect x="0" y="356" width="960" height="64" fill="#0a0d16"/>
+  <rect x="0" y="356" width="960" height="10" fill="url(#hHazard)"/>
+  <line x1="0" y1="392" x2="960" y2="392" stroke="#2f3a4f" stroke-width="4" stroke-dasharray="26 20"/>
+
+  <!-- MINI BLAST LOOP at tower base-left -->
+  <g transform="translate(400, 332)">
+    <circle class="blast-flash" r="44" fill="url(#hBlast)"/>
+    <circle class="shock" r="26" fill="none" stroke="#fde047" stroke-width="4"/>
+    <circle class="smoke" cx="-14" cy="-6" r="13" fill="#94a3b8"/>
+    <circle class="smoke" cx="16" cy="-12" r="11" fill="#cbd5e1"/>
+    <circle class="smoke" cx="2" cy="-24" r="10" fill="#64748b"/>
+    <g class="deb" style="--dx:-58px;--dy:-52px;--rot:-240deg"><rect x="-6" y="-5" width="13" height="10" fill="#94a3b8"/></g>
+    <g class="deb" style="--dx:-84px;--dy:-18px;--rot:-160deg"><rect x="-5" y="-4" width="10" height="8" fill="#fbbf24"/></g>
+    <g class="deb" style="--dx:-34px;--dy:-88px;--rot:200deg"><rect x="-7" y="-4" width="14" height="9" fill="#cbd5e1"/></g>
+    <g class="deb" style="--dx:18px;--dy:-84px;--rot:260deg"><rect x="-5" y="-4" width="11" height="8" fill="#64748b"/></g>
+    <g class="deb" style="--dx:-108px;--dy:-62px;--rot:-300deg"><rect x="-4" y="-4" width="9" height="8" fill="#fde047"/></g>
+    <g class="deb" style="--dx:-16px;--dy:-64px;--rot:180deg"><rect x="-6" y="-3" width="12" height="7" fill="#f97316"/></g>
+    <g class="deb" style="--dx:52px;--dy:-46px;--rot:230deg"><rect x="-5" y="-4" width="10" height="9" fill="#94a3b8"/></g>
+  </g>
+
+  <!-- drifting dust particles -->
+  <g fill="#fde68a">
+    <circle class="dust" cx="150" cy="320" r="2.4" style="animation-duration:7.5s;animation-delay:-1s"/>
+    <circle class="dust" cx="238" cy="280" r="1.8" style="animation-duration:6.4s;animation-delay:-3.2s"/>
+    <circle class="dust" cx="322" cy="330" r="2.8" style="animation-duration:8.6s;animation-delay:-5.1s"/>
+    <circle class="dust" cx="436" cy="250" r="2" style="animation-duration:7.1s;animation-delay:-2.4s"/>
+    <circle class="dust" cx="520" cy="310" r="2.6" style="animation-duration:9s;animation-delay:-6.2s"/>
+    <circle class="dust" cx="604" cy="264" r="1.9" style="animation-duration:6.8s;animation-delay:-0.6s"/>
+    <circle class="dust" cx="688" cy="326" r="2.4" style="animation-duration:8.2s;animation-delay:-4.4s"/>
+    <circle class="dust" cx="778" cy="286" r="2" style="animation-duration:7.7s;animation-delay:-2.9s"/>
+    <circle class="dust" cx="850" cy="318" r="1.7" style="animation-duration:6.2s;animation-delay:-1.8s"/>
+    <circle class="dust" cx="276" cy="210" r="1.6" style="animation-duration:8.9s;animation-delay:-7.2s"/>
+    <circle class="dust" cx="566" cy="196" r="1.7" style="animation-duration:9.4s;animation-delay:-3.7s"/>
+    <circle class="dust" cx="712" cy="228" r="1.5" style="animation-duration:7.3s;animation-delay:-5.6s"/>
+  </g>
+
+  <rect width="960" height="420" fill="url(#hVig)"/>
+</svg>
+      <div class="hero-live"><span class="live-dot"></span>LIVE 철거 현장</div>
+    </div>
+
+    <div class="title-badge">🏗️ 10-STAGE PHYSICS PUZZLE</div>
+
+    <div class="title-logo-row">
+      <h1 class="title-logo">원샷 철거반</h1>
+      <span class="v5-pill">v5</span>
+    </div>
+
+    <p class="title-tag">한 방에 무너뜨리는 쾌감! 최소 발사로 100% 철거!</p>
+
+    <div class="title-stats">
+      <span class="stat-pill">⭐ 총 별 <b id="tStars">0</b> / 30</span>
+      <span class="stat-pill">🏁 클리어 <b id="tCleared">0</b> / 10</span>
+    </div>
+
+    <div class="title-actions">
+      <button class="btn-cta" id="btnCta" type="button">
+        <span class="cta-main" id="ctaMain">💥 출동! (게임 시작)</span>
+        <span class="cta-sub" id="ctaSub">▶ Stage 1 · 4컷 시네마틱 오프닝 재생</span>
+      </button>
+      <div class="title-secondary">
+        <button class="btn-sec" id="btnStages" type="button">🎯 스테이지 선택</button>
+        <button class="btn-sec" id="btnReplayOpening" type="button">🎬 오프닝 보기</button>
+      </div>
+    </div>
+
+    <div class="title-howto">👆 탭: 폭탄 설치 · 드래그: 위치 이동 · 💥 기폭!</div>
+  </section>
+
+  <!-- ================= 2. 4-CUT CINEMATIC OPENING (v5) ================= -->
+  <section id="screenCinema" class="screen" aria-label="4컷 시네마틱 오프닝">
+    <div class="cinema-shell" id="cinemaShell">
+      <div class="cinema-viewport" id="cinemaViewport">
+        <div class="letterbox-top">
+          <span class="ep-tag" id="cutTag">CUT 1 / 4 · 해 질 녘 · 철거 현장</span>
+          <button class="skip-btn" id="btnSkip" type="button">건너뛰기 ▸</button>
+        </div>
+        <div class="flash-white" id="cinemaFlash"></div>
+
+        <div class="scene-layer" id="cutScene-1">
+<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="컷 1: 해 질 녘, 금이 간 낡은 고층 빌딩과 철거 크레인">
+  <defs>
+    <linearGradient id="c1Sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#120d2c"/>
+      <stop offset="34%" stop-color="#3a1650"/>
+      <stop offset="60%" stop-color="#9a3412"/>
+      <stop offset="82%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <radialGradient id="c1Sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff7cc" stop-opacity=".95"/>
+      <stop offset="34%" stop-color="#fde047" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c1Tower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#243047"/>
+      <stop offset="55%" stop-color="#3d4d6b"/>
+      <stop offset="100%" stop-color="#1c2638"/>
+    </linearGradient>
+    <linearGradient id="c1Win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="c1Haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity=".45"/>
+    </linearGradient>
+    <pattern id="c1Hazard" width="24" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+      <rect width="24" height="13" fill="#0b0e14"/>
+      <rect width="12" height="13" fill="#f59e0b"/>
+    </pattern>
+    <radialGradient id="c1Vig" cx="50%" cy="50%" r="72%">
+      <stop offset="0%" stop-color="#05060a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#05060a" stop-opacity=".55"/>
+    </radialGradient>
+  </defs>
+
+  <g class="zoom-slow">
+    <rect width="960" height="540" fill="url(#c1Sky)"/>
+    <g fill="#fef3c7" opacity=".6">
+      <circle cx="80" cy="34" r="1.6"/><circle cx="180" cy="62" r="1.2"/><circle cx="290" cy="28" r="1.5"/>
+      <circle cx="560" cy="40" r="1.4"/><circle cx="660" cy="70" r="1.1"/><circle cx="790" cy="30" r="1.5"/>
+      <circle cx="880" cy="64" r="1.2"/><circle cx="470" cy="62" r="1"/><circle cx="900" cy="120" r="1.1"/>
+    </g>
+    <!-- sun -->
+    <circle cx="690" cy="352" r="190" fill="url(#c1Sun)"/>
+    <circle cx="690" cy="352" r="52" fill="#fde68a"/>
+    <circle cx="690" cy="352" r="52" fill="none" stroke="#fff7cc" stroke-opacity=".55" stroke-width="3"/>
+    <!-- clouds -->
+    <g opacity=".72">
+      <ellipse cx="200" cy="120" rx="150" ry="15" fill="#1b1030"/>
+      <ellipse cx="560" cy="96" rx="170" ry="13" fill="#1b1030"/>
+      <ellipse cx="850" cy="150" rx="120" ry="13" fill="#1b1030"/>
+      <ellipse cx="140" cy="190" rx="100" ry="10" fill="#3b1c46" opacity=".8"/>
+      <ellipse cx="780" cy="220" rx="120" ry="10" fill="#3b1c46" opacity=".8"/>
+    </g>
+    <!-- far skyline -->
+    <path d="M0 452 L0 372 L46 372 L46 340 L100 340 L100 400 L150 400 L150 356 L204 356 L204 414 L262 414 L262 384 L306 384 L306 432 L640 432 L640 392 L700 392 L700 424 L800 424 L800 380 L856 380 L856 410 L912 410 L912 388 L960 388 L960 452 Z" fill="#2a1738" opacity=".9"/>
+    <g fill="#fbbf24" opacity=".5">
+      <rect x="60" y="356" width="5" height="7"/><rect x="72" y="372" width="5" height="7"/>
+      <rect x="162" y="372" width="5" height="7"/><rect x="176" y="388" width="5" height="7"/>
+      <rect x="814" y="396" width="5" height="7"/><rect x="828" y="410" width="5" height="7"/>
+    </g>
+    <!-- near skyline -->
+    <path d="M0 452 L0 416 L70 416 L70 392 L126 392 L126 428 L214 428 L214 406 L262 406 L262 444 L690 444 L690 418 L748 418 L748 438 L838 438 L838 408 L896 408 L896 430 L960 430 L960 452 Z" fill="#150d23"/>
+    <rect x="0" y="360" width="960" height="100" fill="url(#c1Haze)"/>
+
+    <!-- OLD CRACKED TOWER (center x=420) -->
+    <g transform="translate(420, 0)">
+      <rect x="-94" y="84" width="188" height="368" fill="url(#c1Tower)" stroke="#0a1020" stroke-width="3.5"/>
+      <path d="M-94 84 L-94 70 L-58 70 L-58 54 L-22 54 L-22 78 L14 78 L14 60 L48 60 L48 84 Z" fill="#334155" stroke="#0a1020" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- dangling rebar -->
+      <path d="M-60 54 Q-68 36 -56 26" stroke="#64748b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M48 60 Q58 42 48 32" stroke="#64748b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- ledges -->
+      <g fill="#1a2436">
+        <rect x="-102" y="142" width="204" height="8"/><rect x="-102" y="200" width="204" height="8"/>
+        <rect x="-102" y="258" width="204" height="8"/><rect x="-102" y="316" width="204" height="8"/>
+        <rect x="-102" y="374" width="204" height="8"/><rect x="-102" y="432" width="204" height="8"/>
+      </g>
+      <g fill="#55688a" opacity=".7">
+        <rect x="-102" y="142" width="204" height="1.8"/><rect x="-102" y="200" width="204" height="1.8"/>
+        <rect x="-102" y="258" width="204" height="1.8"/><rect x="-102" y="316" width="204" height="1.8"/>
+        <rect x="-102" y="374" width="204" height="1.8"/><rect x="-102" y="432" width="204" height="1.8"/>
+      </g>
+      <!-- windows 6 rows x 4 cols -->
+      <g>
+        <rect x="-80" y="108" width="30" height="22" fill="url(#c1Win)" opacity=".9"/>
+        <rect x="-38" y="108" width="30" height="22" fill="#0f172a" opacity=".85"/>
+        <rect x="4" y="108" width="30" height="22" fill="#b45309" opacity=".55"/>
+        <rect x="46" y="108" width="30" height="22" fill="url(#c1Win)" opacity=".8"/>
+
+        <rect x="-80" y="162" width="30" height="22" fill="#0f172a" opacity=".85"/>
+        <rect x="-38" y="162" width="30" height="22" fill="url(#c1Win)" opacity=".85"/>
+        <rect x="4" y="162" width="30" height="22" fill="#0f172a" opacity=".85"/>
+        <rect x="46" y="162" width="30" height="22" fill="url(#c1Win)" opacity=".7"/>
+
+        <rect x="-80" y="220" width="30" height="22" fill="url(#c1Win)" opacity=".85"/>
+        <rect x="-38" y="220" width="30" height="22" fill="#b45309" opacity=".5"/>
+        <rect x="4" y="220" width="30" height="22" fill="url(#c1Win)" opacity=".75"/>
+        <rect x="46" y="220" width="30" height="22" fill="#0f172a" opacity=".85"/>
+
+        <rect x="-80" y="278" width="30" height="22" fill="#0f172a" opacity=".85"/>
+        <rect x="-38" y="278" width="30" height="22" fill="url(#c1Win)" opacity=".8"/>
+        <rect x="4" y="278" width="30" height="22" fill="#0f172a" opacity=".85"/>
+        <rect x="46" y="278" width="30" height="22" fill="url(#c1Win)" opacity=".85"/>
+
+        <rect x="-80" y="336" width="30" height="22" fill="url(#c1Win)" opacity=".8"/>
+        <rect x="-38" y="336" width="30" height="22" fill="#0f172a" opacity=".85"/>
+        <rect x="4" y="336" width="30" height="22" fill="#b45309" opacity=".5"/>
+        <rect x="46" y="336" width="30" height="22" fill="#0f172a" opacity=".85"/>
+
+        <rect x="-80" y="394" width="30" height="22" fill="#0f172a" opacity=".85"/>
+        <rect x="-38" y="394" width="30" height="22" fill="#b45309" opacity=".5"/>
+        <rect x="4" y="394" width="30" height="22" fill="url(#c1Win)" opacity=".75"/>
+        <rect x="46" y="394" width="30" height="22" fill="#0f172a" opacity=".85"/>
+      </g>
+      <!-- broken hole -->
+      <path d="M28 224 L60 208 L74 246 L52 280 L22 264 Z" fill="#070a12" stroke="#0a1020" stroke-width="2.5"/>
+      <!-- cracks -->
+      <path d="M-44 92 L-18 130 L-38 164 L-8 204 L-32 246 L-4 288 L-26 328 L-6 364" stroke="#070a12" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-42 94 L-16 132 L-36 166 L-6 206" stroke="#fbbf24" stroke-width="1.8" fill="none" opacity=".7" stroke-linecap="round"/>
+      <path d="M38 178 L14 214 L34 252 L8 292 L30 332 L10 368" stroke="#070a12" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-54 360 L-30 392 L-50 426" stroke="#070a12" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M62 316 L46 344 L64 372" stroke="#070a12" stroke-width="4.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+
+    <!-- 철거 예정 stamp -->
+    <g transform="translate(672, 162) rotate(-9)">
+      <g class="stamp-in">
+        <rect x="-102" y="-34" width="204" height="68" rx="10" fill="rgba(239,68,68,.16)" stroke="#ef4444" stroke-width="5.5"/>
+        <rect x="-92" y="-24" width="184" height="48" rx="6" fill="none" stroke="#ef4444" stroke-width="2" opacity=".7"/>
+        <text x="0" y="12" text-anchor="middle" font-size="35" font-weight="900" fill="#fecaca" letter-spacing="3">철거 예정</text>
+      </g>
+    </g>
+
+    <!-- CRANE (right) -->
+    <g>
+      <rect x="812" y="120" width="18" height="332" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+      <path d="M812 152 L830 176 M830 152 L812 176 M812 204 L830 228 M830 204 L812 228 M812 256 L830 280 M830 256 L812 280 M812 308 L830 332 M830 308 L812 332 M812 360 L830 384 M830 360 L812 384 M812 412 L830 436 M830 412 L812 436" stroke="#334155" stroke-width="2"/>
+      <rect x="698" y="112" width="144" height="11" fill="#334155"/>
+      <path d="M820 120 L596 96" stroke="#475569" stroke-width="9" stroke-linecap="round"/>
+      <rect x="834" y="120" width="40" height="30" rx="3" fill="#334155"/>
+      <line x1="612" y1="100" x2="612" y2="210" stroke="#94a3b8" stroke-width="2.5"/>
+      <g transform="translate(612, 210)">
+        <g class="ball-sway">
+          <line x1="0" y1="0" x2="0" y2="34" stroke="#94a3b8" stroke-width="2.5"/>
+          <circle cx="0" cy="56" r="22" fill="#0f172a" stroke="#475569" stroke-width="3"/>
+          <path d="M-10 48 Q-4 40 6 42" stroke="#64748b" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+      <circle cx="821" cy="108" r="17" fill="#ef4444" opacity=".45" class="beacon-glow"/>
+      <circle cx="821" cy="108" r="6" fill="#fecaca" class="beacon"/>
+    </g>
+
+    <!-- barricade (left) -->
+    <g>
+      <rect x="74" y="392" width="8" height="60" fill="#334155"/>
+      <rect x="134" y="392" width="8" height="60" fill="#334155"/>
+      <rect x="66" y="396" width="100" height="34" rx="4" fill="#fbbf24" stroke="#0b0e14" stroke-width="3"/>
+      <text x="116" y="420" text-anchor="middle" font-size="17" font-weight="900" fill="#0b0e14">공사중</text>
+      <polygon points="120,452 140,452 133,428 127,428" fill="#f97316" stroke="#0b0e14" stroke-width="2"/>
+      <rect x="125" y="438" width="10" height="4" fill="#fff7ed"/>
+    </g>
+
+    <!-- ground -->
+    <rect x="0" y="452" width="960" height="88" fill="#0a0d16"/>
+    <rect x="0" y="452" width="960" height="12" fill="url(#c1Hazard)"/>
+    <line x1="0" y1="506" x2="960" y2="506" stroke="#2f3a4f" stroke-width="5" stroke-dasharray="30 24"/>
+
+    <!-- drifting dust -->
+    <g fill="#fde68a">
+      <circle class="dust" cx="240" cy="360" r="2.2" style="animation-duration:8s;animation-delay:-1s"/>
+      <circle class="dust" cx="330" cy="300" r="1.6" style="animation-duration:7s;animation-delay:-3s"/>
+      <circle class="dust" cx="540" cy="330" r="2" style="animation-duration:9s;animation-delay:-5s"/>
+      <circle class="dust" cx="640" cy="380" r="2.4" style="animation-duration:7.6s;animation-delay:-2s"/>
+      <circle class="dust" cx="760" cy="320" r="1.7" style="animation-duration:8.4s;animation-delay:-4.4s"/>
+      <circle class="dust" cx="160" cy="280" r="1.6" style="animation-duration:7.2s;animation-delay:-6s"/>
+    </g>
+    <rect width="960" height="540" fill="url(#c1Vig)"/>
+  </g>
+</svg>
+        </div>
+        <div class="scene-layer" id="cutScene-2">
+<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="컷 2: 헬멧을 쓴 원샷 철거반 캐릭터와 폭탄 카트가 출동한다">
+  <defs>
+    <linearGradient id="c2Sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#241038"/>
+      <stop offset="38%" stop-color="#7c2d12"/>
+      <stop offset="70%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="c2Helmet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="c2Vest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <radialGradient id="c2Glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="c2Hazard" width="24" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+      <rect width="24" height="13" fill="#0b0e14"/>
+      <rect width="12" height="13" fill="#f59e0b"/>
+    </pattern>
+    <radialGradient id="c2Vig" cx="50%" cy="50%" r="72%">
+      <stop offset="0%" stop-color="#05060a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#05060a" stop-opacity=".5"/>
+    </radialGradient>
+  </defs>
+
+  <g class="zoom-slow">
+    <rect width="960" height="540" fill="url(#c2Sky)"/>
+    <circle cx="480" cy="300" r="250" fill="url(#c2Glow)"/>
+    <!-- far city -->
+    <path d="M0 432 L0 390 L52 390 L52 366 L104 366 L104 404 L170 404 L170 380 L222 380 L222 414 L760 414 L760 384 L820 384 L820 400 L880 400 L880 372 L930 372 L930 396 L960 396 L960 432 Z" fill="#2a1738" opacity=".85"/>
+    <g fill="#fbbf24" opacity=".5">
+      <rect x="64" y="378" width="5" height="7"/><rect x="76" y="392" width="5" height="7"/>
+      <rect x="892" y="384" width="5" height="7"/>
+    </g>
+    <!-- ground / road (behind actors) -->
+    <rect x="0" y="432" width="960" height="108" fill="#0a0d16"/>
+    <rect x="0" y="432" width="960" height="12" fill="url(#c2Hazard)"/>
+    <g class="road-dash" fill="#2f3a4f">
+      <rect x="-120" y="498" width="64" height="9" rx="4.5"/><rect x="0" y="498" width="64" height="9" rx="4.5"/>
+      <rect x="120" y="498" width="64" height="9" rx="4.5"/><rect x="240" y="498" width="64" height="9" rx="4.5"/>
+      <rect x="360" y="498" width="64" height="9" rx="4.5"/><rect x="480" y="498" width="64" height="9" rx="4.5"/>
+      <rect x="600" y="498" width="64" height="9" rx="4.5"/><rect x="720" y="498" width="64" height="9" rx="4.5"/>
+      <rect x="840" y="498" width="64" height="9" rx="4.5"/><rect x="960" y="498" width="64" height="9" rx="4.5"/>
+    </g>
+    <!-- speed streaks -->
+    <g fill="#fde68a">
+      <rect class="streak" x="620" y="120" width="170" height="5" rx="2.5" style="animation-delay:-.1s"/>
+      <rect class="streak" x="760" y="190" width="220" height="7" rx="3.5" style="animation-delay:-.5s"/>
+      <rect class="streak" x="580" y="252" width="140" height="4" rx="2" style="animation-delay:-.8s"/>
+      <rect class="streak" x="680" y="330" width="240" height="6" rx="3" style="animation-delay:-.3s"/>
+      <rect class="streak" x="820" y="86" width="150" height="4" rx="2" style="animation-delay:-.65s"/>
+      <rect class="streak" x="700" y="410" width="190" height="5" rx="2.5" style="animation-delay:-.95s"/>
+    </g>
+
+    <!-- ===== CHARACTER: chibi demolition crew ===== -->
+    <g>
+      <ellipse cx="308" cy="432" rx="128" ry="15" fill="rgba(0,0,0,.5)"/>
+    </g>
+    <g class="slide-in">
+      <!-- legs / boots -->
+      <rect x="256" y="394" width="46" height="40" rx="11" fill="#0f172a" stroke="#020617" stroke-width="2.5"/>
+      <rect x="322" y="394" width="46" height="40" rx="11" fill="#0f172a" stroke="#020617" stroke-width="2.5"/>
+      <rect x="256" y="394" width="46" height="9" rx="4" fill="#f97316"/>
+      <rect x="322" y="394" width="46" height="9" rx="4" fill="#f97316"/>
+      <!-- torso -->
+      <path d="M240 404 Q234 314 308 304 Q382 314 376 404 Z" fill="#1e293b" stroke="#020617" stroke-width="3.5"/>
+      <!-- vest -->
+      <path d="M254 400 Q252 330 308 320 Q364 330 362 400 Z" fill="url(#c2Vest)" stroke="#9a3412" stroke-width="2.5"/>
+      <!-- reflective stripes -->
+      <line x1="282" y1="330" x2="282" y2="398" stroke="#fff7cc" stroke-width="8" opacity=".9"/>
+      <line x1="334" y1="330" x2="334" y2="398" stroke="#fff7cc" stroke-width="8" opacity=".9"/>
+      <rect x="256" y="366" width="104" height="9" fill="#fff7cc" opacity=".85"/>
+      <!-- right arm (on hip) -->
+      <path d="M360 342 Q392 358 388 394" stroke="#f97316" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <circle cx="388" cy="398" r="14" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+      <!-- left arm raised with dynamite -->
+      <path d="M254 342 Q226 318 214 288" stroke="#f97316" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <g transform="translate(212, 282) rotate(-28)">
+        <rect x="-11" y="-54" width="22" height="54" rx="6" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>
+        <rect x="-11" y="-32" width="22" height="8" fill="#fde047"/>
+        <path d="M0 -54 Q7 -66 0 -74" stroke="#fef08a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g class="spark" transform="translate(0, -78)">
+          <circle r="6" fill="#fffbe6"/>
+          <polygon points="0,-15 4,-5 15,0 4,5 0,15 -4,5 -15,0 -4,-5" fill="#fde047"/>
+        </g>
+      </g>
+      <circle cx="212" cy="284" r="15" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+      <!-- head -->
+      <circle cx="308" cy="250" r="66" fill="#fed7aa" stroke="#b45309" stroke-width="3.5"/>
+      <ellipse cx="266" cy="274" rx="11" ry="6" fill="#fb7185" opacity=".55"/>
+      <ellipse cx="350" cy="274" rx="11" ry="6" fill="#fb7185" opacity=".55"/>
+      <!-- eyes -->
+      <ellipse cx="286" cy="250" rx="13" ry="15" fill="#fff"/>
+      <ellipse cx="332" cy="250" rx="13" ry="15" fill="#fff"/>
+      <circle cx="289" cy="253" r="7.5" fill="#1c1917"/>
+      <circle cx="335" cy="253" r="7.5" fill="#1c1917"/>
+      <circle cx="292" cy="249" r="2.6" fill="#fff"/>
+      <circle cx="338" cy="249" r="2.6" fill="#fff"/>
+      <!-- eyebrows (determined) -->
+      <path d="M270 230 L298 239" stroke="#78350f" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M346 230 L318 239" stroke="#78350f" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- big smile -->
+      <path d="M288 282 Q308 306 328 282 Z" fill="#7f1d1d" stroke="#9a3412" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M296 296 Q308 288 320 296 Q308 304 296 296 Z" fill="#fb7185"/>
+      <!-- hard hat -->
+      <path d="M240 234 Q244 152 308 150 Q372 152 376 234 Z" fill="url(#c2Helmet)" stroke="#b45309" stroke-width="4"/>
+      <path d="M300 154 Q290 190 293 230" stroke="#fef08a" stroke-width="12" fill="none" opacity=".9" stroke-linecap="round"/>
+      <rect x="224" y="222" width="168" height="20" rx="10" fill="#f59e0b" stroke="#b45309" stroke-width="4"/>
+      <circle cx="308" cy="190" r="17" fill="#fff7cc" stroke="#b45309" stroke-width="3"/>
+      <text x="308" y="198" text-anchor="middle" font-size="20" font-weight="900" fill="#b91c1c">1</text>
+    </g>
+
+    <!-- 출동!! comic burst -->
+    <g transform="translate(126, 124) rotate(-7)">
+      <g class="pop-in">
+        <polygon points="0,-92 26,-50 74,-66 56,-24 104,-8 62,20 86,62 40,52 12,92 -14,50 -62,66 -46,24 -96,6 -54,-22 -78,-64 -32,-52" fill="#fde047" stroke="#7f1d1d" stroke-width="6" stroke-linejoin="round"/>
+        <text x="0" y="15" text-anchor="middle" font-size="50" font-weight="900" fill="#b91c1c" stroke="#fff7cc" stroke-width="2" paint-order="stroke" letter-spacing="-2">출동!!</text>
+      </g>
+    </g>
+
+    <!-- ===== BOMB CART ===== -->
+    <g>
+      <ellipse cx="724" cy="432" rx="196" ry="16" fill="rgba(0,0,0,.5)"/>
+    </g>
+    <!-- wheels (spin) -->
+    <g>
+      <g class="wheel">
+        <circle cx="640" cy="396" r="36" fill="#0f172a" stroke="#64748b" stroke-width="7"/>
+        <line x1="612" y1="396" x2="668" y2="396" stroke="#64748b" stroke-width="6"/>
+        <line x1="640" y1="368" x2="640" y2="424" stroke="#64748b" stroke-width="6"/>
+      </g>
+      <circle cx="640" cy="396" r="11" fill="#94a3b8" stroke="#0f172a" stroke-width="2.5"/>
+      <g class="wheel">
+        <circle cx="838" cy="396" r="32" fill="#0f172a" stroke="#64748b" stroke-width="7"/>
+        <line x1="814" y1="396" x2="862" y2="396" stroke="#64748b" stroke-width="6"/>
+        <line x1="838" y1="372" x2="838" y2="420" stroke="#64748b" stroke-width="6"/>
+      </g>
+      <circle cx="838" cy="396" r="10" fill="#94a3b8" stroke="#0f172a" stroke-width="2.5"/>
+    </g>
+    <!-- cart body -->
+    <path d="M556 330 L604 392 L856 392 L902 330 Z" fill="#334155" stroke="#020617" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="548" y="322" width="362" height="16" rx="8" fill="#475569" stroke="#020617" stroke-width="3"/>
+    <rect x="606" y="376" width="250" height="8" rx="3" fill="#f59e0b" opacity=".9"/>
+    <text x="730" y="364" text-anchor="middle" font-size="21" font-weight="900" fill="#fde68a" stroke="#0b0e14" stroke-width="4" paint-order="stroke" letter-spacing="1">폭탄 카트</text>
+    <!-- bombs in the cart -->
+    <g>
+      <circle cx="630" cy="292" r="44" fill="#111827" stroke="#475569" stroke-width="4"/>
+      <path d="M604 274 Q616 256 640 258" stroke="#94a3b8" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <circle cx="724" cy="274" r="50" fill="#111827" stroke="#475569" stroke-width="4"/>
+      <path d="M694 254 Q708 232 736 234" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="818" cy="294" r="42" fill="#111827" stroke="#475569" stroke-width="4"/>
+      <path d="M794 278 Q804 262 824 262" stroke="#94a3b8" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- star emblem on middle bomb -->
+      <text x="724" y="292" text-anchor="middle" font-size="30" font-weight="900" fill="#f59e0b">💥</text>
+      <!-- fuse + spark on cart -->
+      <path d="M742 228 Q752 212 766 216" stroke="#fde68a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <g class="spark" transform="translate(768, 214)">
+        <circle r="6" fill="#fffbe6"/>
+        <polygon points="0,-15 4,-5 15,0 4,5 0,15 -4,5 -15,0 -4,-5" fill="#fde047"/>
+      </g>
+      <!-- dynamite bundle at the rim -->
+      <g transform="translate(868, 330) rotate(14)">
+        <rect x="-9" y="-34" width="18" height="40" rx="5" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+        <rect x="5" y="-30" width="18" height="40" rx="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+        <rect x="-9" y="-18" width="32" height="7" fill="#fde047" opacity=".9"/>
+      </g>
+      <!-- pennant flag -->
+      <line x1="884" y1="322" x2="884" y2="188" stroke="#94a3b8" stroke-width="5"/>
+      <polygon points="884,188 952,204 884,224" fill="#f97316" stroke="#7c2d12" stroke-width="3" stroke-linejoin="round"/>
+      <text x="908" y="211" text-anchor="middle" font-size="14" font-weight="900" fill="#fff7cc">원샷</text>
+    </g>
+    <!-- dust puffs behind -->
+    <g class="smoke-cloud" opacity=".55">
+      <circle cx="522" cy="414" r="26" fill="#cbd5e1"/>
+      <circle cx="486" cy="428" r="18" fill="#e2e8f0"/>
+      <circle cx="556" cy="430" r="14" fill="#94a3b8"/>
+    </g>
+
+    <!-- foreground cone -->
+    <polygon points="66,432 86,432 79,392 73,392" fill="#f97316" stroke="#0b0e14" stroke-width="2.5"/>
+    <rect x="71" y="410" width="11" height="5" fill="#fff7ed"/>
+    <rect width="960" height="540" fill="url(#c2Vig)"/>
+  </g>
+</svg>
+        </div>
+        <div class="scene-layer" id="cutScene-3">
+<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="컷 3: 붉은 약점 기둥을 스캔하고 조준하는 장면">
+  <defs>
+    <radialGradient id="c3Bg" cx="62%" cy="52%" r="72%">
+      <stop offset="0%" stop-color="#0f2540"/>
+      <stop offset="55%" stop-color="#081120"/>
+      <stop offset="100%" stop-color="#04070f"/>
+    </radialGradient>
+    <pattern id="c3Grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#1d4ed8" stroke-opacity=".22" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="c3Scan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#7dd3fc" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="c3Red" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity=".85"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="c3Hazard" width="24" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+      <rect width="24" height="13" fill="#0b0e14"/>
+      <rect width="12" height="13" fill="#ef4444"/>
+    </pattern>
+    <radialGradient id="c3Vig" cx="50%" cy="50%" r="72%">
+      <stop offset="0%" stop-color="#02040a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#02040a" stop-opacity=".6"/>
+    </radialGradient>
+  </defs>
+
+  <g class="zoom-punch">
+    <rect width="960" height="540" fill="url(#c3Bg)"/>
+    <rect width="960" height="540" fill="url(#c3Grid)"/>
+    <rect x="0" y="0" width="960" height="10" fill="url(#c3Hazard)" opacity=".85"/>
+    <rect x="0" y="530" width="960" height="10" fill="url(#c3Hazard)" opacity=".85"/>
+    <text x="480" y="62" text-anchor="middle" font-size="24" font-weight="900" fill="#7dd3fc" letter-spacing="6" class="blink">SCANNING…</text>
+
+    <!-- ===== STRUCTURAL SKELETON (right) ===== -->
+    <g>
+      <g fill="#182b45" stroke="#3b5b86" stroke-width="2">
+        <rect x="520" y="152" width="360" height="16" rx="3"/>
+        <rect x="520" y="248" width="360" height="14" rx="3"/>
+        <rect x="520" y="344" width="360" height="14" rx="3"/>
+        <rect x="520" y="426" width="360" height="16" rx="3"/>
+      </g>
+      <!-- normal pillars -->
+      <g fill="#2b3f5c" stroke="#54739c" stroke-width="2.5">
+        <rect x="542" y="160" width="34" height="274"/>
+        <rect x="634" y="160" width="34" height="274"/>
+        <rect x="816" y="160" width="34" height="274"/>
+      </g>
+      <!-- weak pillar glow -->
+      <circle cx="726" cy="300" r="130" fill="url(#c3Red)" opacity=".5" class="pulse-glow"/>
+      <!-- weak pillar (red) -->
+      <rect x="708" y="160" width="36" height="274" fill="#ef4444" stroke="#fecaca" stroke-width="3"/>
+      <rect x="708" y="160" width="12" height="274" fill="#fca5a5" opacity=".55"/>
+      <path d="M716 190 L736 214 L718 236 M734 260 L714 286 L736 310 M718 336 L738 360 L716 384" stroke="#7f1d1d" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- target ping -->
+      <g transform="translate(726, 300)">
+        <circle class="target-ping" r="92" fill="none" stroke="#fde047" stroke-width="4"/>
+      </g>
+      <!-- reticle -->
+      <g transform="translate(726, 300)">
+        <circle class="reticle-spin" r="88" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="16 12"/>
+        <circle r="66" fill="none" stroke="#fde047" stroke-width="2" opacity=".65"/>
+        <line x1="-104" y1="0" x2="-60" y2="0" stroke="#fde047" stroke-width="3.5"/>
+        <line x1="60" y1="0" x2="104" y2="0" stroke="#fde047" stroke-width="3.5"/>
+        <line x1="0" y1="-124" x2="0" y2="-80" stroke="#fde047" stroke-width="3.5"/>
+        <line x1="0" y1="80" x2="0" y2="124" stroke="#fde047" stroke-width="3.5"/>
+      </g>
+      <text x="726" y="204" text-anchor="middle" font-size="18" font-weight="900" fill="#fde047" letter-spacing="4" class="blink">LOCK ON</text>
+
+      <!-- callout -->
+      <g transform="translate(534, 84)">
+        <rect x="0" y="0" width="276" height="58" rx="10" fill="rgba(12,18,32,.94)" stroke="#ef4444" stroke-width="3"/>
+        <text x="14" y="24" font-size="17" font-weight="900" fill="#fca5a5">⚠ 약점 기둥 포착!</text>
+        <text x="14" y="45" font-size="12" font-weight="800" fill="#cbd5e1">집중 공격 1곳 · 여기만 무너뜨려라</text>
+        <path d="M276 32 L304 34 L322 30" stroke="#ef4444" stroke-width="3" fill="none"/>
+      </g>
+
+      <!-- scan sweep -->
+      <g transform="translate(520, 0)">
+        <g class="scan-sweep">
+          <rect x="-26" y="150" width="52" height="296" fill="url(#c3Scan)"/>
+          <line x1="0" y1="150" x2="0" y2="446" stroke="#7dd3fc" stroke-width="2" opacity=".85"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ===== LEFT SCANNER PANEL ===== -->
+    <g transform="translate(68, 96)">
+      <rect x="0" y="0" width="292" height="332" rx="14" fill="rgba(8,16,30,.93)" stroke="#38bdf8" stroke-opacity=".55" stroke-width="2"/>
+      <text x="18" y="34" font-size="17" font-weight="900" fill="#7dd3fc" letter-spacing="1">철거 스캐너 v5</text>
+      <line x1="18" y1="46" x2="274" y2="46" stroke="#1e3a5f" stroke-width="2"/>
+      <text x="18" y="76" font-size="13" font-weight="800" fill="#cbd5e1">대상 · 낡은 고층 빌딩</text>
+      <text x="18" y="104" font-size="13" font-weight="800" fill="#cbd5e1">탄약 · 단 몇 발</text>
+      <g transform="translate(16, 118)">
+        <circle cx="14" cy="14" r="10" fill="#ef4444" stroke="#fecaca" stroke-width="2"/>
+        <line x1="7" y1="21" x2="21" y2="7" stroke="#fecaca" stroke-width="2.5"/>
+        <path d="M14 4 Q18 0 22 3" stroke="#fde047" stroke-width="2.5" fill="none"/>
+        <circle cx="46" cy="14" r="10" fill="#ef4444" stroke="#fecaca" stroke-width="2"/>
+        <line x1="39" y1="21" x2="53" y2="7" stroke="#fecaca" stroke-width="2.5"/>
+        <path d="M46 4 Q50 0 54 3" stroke="#fde047" stroke-width="2.5" fill="none"/>
+        <circle cx="78" cy="14" r="10" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4 3"/>
+      </g>
+      <!-- radar -->
+      <g transform="translate(146, 240)">
+        <circle r="72" fill="#071325" stroke="#38bdf8" stroke-opacity=".6" stroke-width="2"/>
+        <circle r="46" fill="none" stroke="#38bdf8" stroke-opacity=".3" stroke-width="1.5"/>
+        <circle r="20" fill="none" stroke="#38bdf8" stroke-opacity=".3" stroke-width="1.5"/>
+        <line x1="-72" y1="0" x2="72" y2="0" stroke="#38bdf8" stroke-opacity=".3" stroke-width="1.5"/>
+        <line x1="0" y1="-72" x2="0" y2="72" stroke="#38bdf8" stroke-opacity=".3" stroke-width="1.5"/>
+        <g class="radar-sweep">
+          <circle r="72" fill="none" stroke="none"/>
+          <path d="M0 0 L0 -72 A72 72 0 0 1 51 -51 Z" fill="#38bdf8" opacity=".4"/>
+        </g>
+        <circle cx="30" cy="-22" r="5.5" fill="#ef4444" class="blink"/>
+      </g>
+      <text x="18" y="314" font-size="12.5" font-weight="800" fill="#94a3b8">스캔 중… 약점 반응 감지</text>
+    </g>
+
+    <rect width="960" height="540" fill="url(#c3Vig)"/>
+  </g>
+</svg>
+        </div>
+        <div class="scene-layer" id="cutScene-4">
+<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="컷 4: 쾅!! 폭발과 함께 원샷 철거반 타이틀이 등장한다">
+  <defs>
+    <radialGradient id="c4Bg" cx="50%" cy="44%" r="64%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="22%" stop-color="#f97316"/>
+      <stop offset="52%" stop-color="#991b1b"/>
+      <stop offset="100%" stop-color="#12060a"/>
+    </radialGradient>
+    <radialGradient id="c4Core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffdf0"/>
+      <stop offset="45%" stop-color="#fef08a" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="c4Hazard" width="24" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+      <rect width="24" height="13" fill="#0b0e14"/>
+      <rect width="12" height="13" fill="#fbbf24"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="540" fill="#140709"/>
+  <!-- spinning speed lines -->
+  <g class="spin-lines" opacity=".55">
+    <polygon points="480,280 420,-120 540,-120" fill="#dc2626"/>
+    <polygon points="480,280 760,-90 860,-20" fill="#991b1b"/>
+    <polygon points="480,280 1040,120 1040,230" fill="#f97316"/>
+    <polygon points="480,280 1040,360 980,470" fill="#991b1b"/>
+    <polygon points="480,280 720,660 600,660" fill="#dc2626"/>
+    <polygon points="480,280 340,660 220,660" fill="#991b1b"/>
+    <polygon points="480,280 -80,440 -80,320" fill="#f97316"/>
+    <polygon points="480,280 -80,180 -20,70" fill="#991b1b"/>
+    <polygon points="480,280 120,-90 240,-120" fill="#dc2626"/>
+  </g>
+  <rect width="960" height="540" fill="url(#c4Bg)" opacity=".82"/>
+
+  <!-- ground dust clouds -->
+  <g class="smoke-cloud">
+    <ellipse cx="480" cy="464" rx="424" ry="34" fill="#475569" opacity=".7"/>
+    <circle cx="186" cy="448" r="40" fill="#64748b" opacity=".82"/>
+    <circle cx="284" cy="436" r="34" fill="#94a3b8" opacity=".6"/>
+    <circle cx="704" cy="440" r="36" fill="#64748b" opacity=".82"/>
+    <circle cx="794" cy="452" r="34" fill="#94a3b8" opacity=".6"/>
+    <circle cx="480" cy="436" r="38" fill="#94a3b8" opacity=".42"/>
+  </g>
+
+  <!-- explosion star -->
+  <g transform="translate(480, 214) scale(.9)">
+    <g class="pop-in">
+      <polygon points="0,-186 44,-96 140,-140 100,-48 200,-10 110,44 156,128 60,96 14,178 -30,92 -128,132 -90,42 -196,4 -104,-46 -150,-132 -56,-100" fill="#f97316" stroke="#7f1d1d" stroke-width="7" stroke-linejoin="round"/>
+      <polygon points="0,-140 34,-74 104,-104 76,-36 148,-8 82,34 116,96 46,72 10,132 -22,68 -94,98 -66,30 -144,2 -78,-34 -110,-98 -42,-74" fill="#fde047" stroke="#b45309" stroke-width="4" stroke-linejoin="round"/>
+      <circle r="46" fill="url(#c4Core)"/>
+    </g>
+  </g>
+
+  <!-- shock rings -->
+  <g transform="translate(480, 252)">
+    <circle class="ring" r="128" fill="none" stroke="#fde047" stroke-width="8"/>
+    <circle class="ring ring2" r="128" fill="none" stroke="#fff7cc" stroke-width="5"/>
+  </g>
+
+  <!-- flying debris -->
+  <g transform="translate(480, 240)">
+    <g class="deb-fly" style="--dx:-270px;--dy:-140px;--rot:-300deg"><rect x="-20" y="-14" width="40" height="28" fill="#94a3b8" stroke="#0b0e14" stroke-width="2.5"/></g>
+    <g class="deb-fly" style="--dx:-340px;--dy:-24px;--rot:-220deg"><rect x="-17" y="-12" width="34" height="24" fill="#fbbf24" stroke="#0b0e14" stroke-width="2.5"/></g>
+    <g class="deb-fly" style="--dx:-190px;--dy:-226px;--rot:-260deg"><rect x="-14" y="-14" width="30" height="28" fill="#cbd5e1" stroke="#0b0e14" stroke-width="2.5"/></g>
+    <g class="deb-fly" style="--dx:238px;--dy:-188px;--rot:280deg"><rect x="-19" y="-12" width="38" height="26" fill="#94a3b8" stroke="#0b0e14" stroke-width="2.5"/></g>
+    <g class="deb-fly" style="--dx:350px;--dy:-54px;--rot:240deg"><rect x="-15" y="-14" width="31" height="27" fill="#f97316" stroke="#0b0e14" stroke-width="2.5"/></g>
+    <g class="deb-fly" style="--dx:300px;--dy:56px;--rot:200deg"><rect x="-18" y="-11" width="35" height="23" fill="#64748b" stroke="#0b0e14" stroke-width="2.5"/></g>
+    <g class="deb-fly" style="--dx:-310px;--dy:64px;--rot:-180deg"><rect x="-15" y="-12" width="31" height="24" fill="#cbd5e1" stroke="#0b0e14" stroke-width="2.5"/></g>
+    <g class="deb-fly" style="--dx:110px;--dy:-256px;--rot:320deg"><rect x="-13" y="-13" width="26" height="26" fill="#fde047" stroke="#0b0e14" stroke-width="2.5"/></g>
+    <g class="deb-fly" style="--dx:-120px;--dy:120px;--rot:-240deg"><rect x="-16" y="-11" width="32" height="22" fill="#94a3b8" stroke="#0b0e14" stroke-width="2.5"/></g>
+    <g class="deb-fly" style="--dx:70px;--dy:130px;--rot:260deg"><rect x="-14" y="-11" width="28" height="22" fill="#475569" stroke="#0b0e14" stroke-width="2.5"/></g>
+  </g>
+
+  <!-- 쾅!! comic text -->
+  <g transform="translate(160, 148) rotate(-9)">
+    <g class="slam-in">
+      <text x="0" y="0" text-anchor="middle" font-size="118" font-weight="900" fill="#ef4444" stroke="#1b0f08" stroke-width="26" paint-order="stroke" letter-spacing="-4">쾅!!</text>
+      <text x="0" y="0" text-anchor="middle" font-size="118" font-weight="900" fill="#fde047" stroke="#7f1d1d" stroke-width="6" paint-order="stroke" letter-spacing="-4">쾅!!</text>
+    </g>
+  </g>
+
+  <!-- Title slam -->
+  <g transform="translate(480, 344)">
+    <g class="slam-in">
+      <rect x="-322" y="-72" width="644" height="92" rx="18" fill="rgba(10,7,16,.85)" stroke="#fbbf24" stroke-width="4"/>
+      <text x="-22" y="6" text-anchor="middle" font-size="70" font-weight="900" fill="#fde047" stroke="#1b0f08" stroke-width="12" paint-order="stroke" letter-spacing="-2">원샷 철거반!</text>
+      <g transform="translate(270, -40) rotate(6)">
+        <rect x="-30" y="-21" width="60" height="42" rx="10" fill="#f59e0b" stroke="#1b0f08" stroke-width="3"/>
+        <text x="0" y="8" text-anchor="middle" font-size="22" font-weight="900" fill="#1b0f08">v5</text>
+      </g>
+      <rect x="-176" y="30" width="352" height="36" rx="18" fill="rgba(10,7,16,.84)" stroke="#f59e0b" stroke-width="2"/>
+      <text x="0" y="55" text-anchor="middle" font-size="20" font-weight="900" fill="#fef3c7">한 방에 무너뜨리는 쾌감!</text>
+    </g>
+  </g>
+
+  <!-- corner hazard tapes -->
+  <polygon points="0,0 120,0 0,70" fill="url(#c4Hazard)" opacity=".85"/>
+  <polygon points="960,540 840,540 960,470" fill="url(#c4Hazard)" opacity=".85"/>
+</svg>
+        </div>
+
+        <div class="subtitle-box" id="cinemaSubtitle"><span class="subtitle-speaker">반장</span>"오늘 철거할 건물은… 바로 저거다! 금이 간 낡은 고층 빌딩, 한 방이면 끝난다!"</div>
+
+        <div class="letterbox-bot">
+          <span class="cinema-hint">화면 탭: 다음 컷 · 자동 재생</span>
+          <span class="cinema-hint" id="cutDots">● ○ ○ ○</span>
+          <span class="cinema-hint" id="cutProgressText">1 / 4</span>
+        </div>
+        <div class="timeline-bar"><div class="timeline-fill" id="timelineFill"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GAME SCREEN ================= -->
+  <section id="screenGame" class="screen">
   <div class="top">
     <div class="top-left">
-      <span style="color:var(--orange);font-size:16px;">🧨 원샷 철거반 v4</span>
+      <span style="color:var(--orange);font-size:16px;">🧨 원샷 철거반 v5</span>
       <span id="hStage" style="color:#e2e8f0;">Stage 1</span>
     </div>
     <div class="top-right">
       <span>남은 폭탄: <b id="hBombs" style="color:#fbbf24;font-size:16px;">2</b></span>
       <span>붕괴율: <b id="hPct" style="font-size:16px;">0%</b> <small style="color:var(--muted);">(목표 75%)</small></span>
       <span id="hProt" style="color:#4ade80;">🛡️ 보호 건물: 안전</span>
+      <span class="hud-btns"><button class="btn-hud" id="btnSoundHud" type="button" aria-label="소리 끄기" title="🔊 소리 켜짐">🔊</button><button class="btn-hud" id="btnHome" type="button">🏠 타이틀</button></span>
     </div>
   </div>
 
@@ -168,6 +1339,22 @@
     <div class="action-group" style="display:flex;gap:8px;">
       <button class="btn" id="btnClear">초기화 (R)</button>
       <button class="btn det" id="btnDet">💥 기폭 스위치! (Space)</button>
+    </div>
+  </div>
+  </section>
+</div>
+
+<!-- ================= 3. STAGE SELECT MODAL (v5) ================= -->
+<div class="modal" id="stageModal" role="dialog" aria-modal="true" aria-label="스테이지 선택">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 class="modal-title">🎯 스테이지 선택</h2>
+      <button class="modal-x" id="btnModalClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="stage-grid" id="stageGrid"></div>
+    <div class="modal-foot">
+      <span>⭐ 총 별 <b id="modalStars">0</b> / 30</span>
+      <span>🏁 클리어 <b id="modalCleared">0</b> / 10</span>
     </div>
   </div>
 </div>
@@ -415,6 +1602,187 @@
   let curScaleX = 1, curScaleY = 1, curBlastRadius = 285;
   let drag = null, hudCache = null, toastTimer = null;
 
+  // ===== v5: 별/진행도 helpers =====
+  function totalStars(){ let s = 0; for(let i = 0; i < STAGES.length; i++) s += (starSave[i] || 0); return s; }
+  function clearedCount(){ let c = 0; for(let i = 0; i < STAGES.length; i++) if((starSave[i] || 0) > 0) c++; return c; }
+  function firstUncleared(){ for(let i = 0; i < STAGES.length; i++) if(!((starSave[i] || 0) > 0)) return i; return 0; }
+  function shortStageName(i){ return STAGES[i].name.replace(/^Stage\s*\d+\s*:\s*/, ''); }
+
+  // ===== v5: 화면 전환 (타이틀 · 오프닝 · 게임) =====
+  let screenName = 'title';
+  let cutIdx = 0, cutTimer = null, pendingStage = 0;
+  function showScreen(name){
+    screenName = name;
+    const map = { title: 'screenTitle', cinema: 'screenCinema', game: 'screenGame' };
+    Object.keys(map).forEach(k => {
+      const el = document.getElementById(map[k]);
+      if(el) el.classList.toggle('active', k === name);
+    });
+  }
+  function syncTitleUI(){
+    const tot = totalStars(), clr = clearedCount();
+    const ts = document.getElementById('tStars'); if(ts) ts.textContent = tot;
+    const tc = document.getElementById('tCleared'); if(tc) tc.textContent = clr;
+    const main = document.getElementById('ctaMain'), sub = document.getElementById('ctaSub');
+    if(!main || !sub) return;
+    main.textContent = '💥 출동! (게임 시작)';
+    if(tot === 0 && clr === 0){
+      sub.textContent = '▶ Stage 1 · 4컷 시네마틱 오프닝 재생';
+    }else{
+      const t = firstUncleared();
+      sub.textContent = `▶ Stage ${t + 1}부터 이어하기 · 현재 ⭐ ${tot} / 30`;
+    }
+  }
+  function syncSoundUI(){
+    const on = soundOn ? '🔊 소리 켜짐' : '🔇 소리 끔';
+    const bt = document.getElementById('btnSoundTitle');
+    if(bt){ bt.textContent = on; bt.classList.toggle('on', soundOn); }
+    const bh = document.getElementById('btnSoundHud');
+    if(bh){ bh.textContent = soundOn ? '🔊' : '🔇'; bh.setAttribute('aria-label', soundOn ? '소리 끄기' : '소리 켜기'); bh.title = on; }
+  }
+
+  function openStageModal(){
+    unlockAudio(); SFX.click();
+    renderStageGrid();
+    document.getElementById('stageModal').classList.add('show');
+  }
+  function closeStageModal(){
+    const m = document.getElementById('stageModal');
+    if(m) m.classList.remove('show');
+  }
+  function renderStageGrid(){
+    const grid = document.getElementById('stageGrid');
+    if(!grid) return;
+    grid.innerHTML = '';
+    STAGES.forEach((s, i) => {
+      const st = starSave[i] || 0;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'stage-card' + (st > 0 ? ' cleared' : '');
+      btn.setAttribute('aria-label', `Stage ${i + 1} ${shortStageName(i)} 별 ${st}개`);
+      const starsHtml = [1, 2, 3].map(k => `<span class="${k <= st ? '' : 'off'}">★</span>`).join('');
+      btn.innerHTML = `<span class="sc-top"><span class="sc-num">Stage ${String(i + 1).padStart(2, '0')}</span><span class="sc-stars">${starsHtml}</span></span><span class="sc-name">${shortStageName(i)}</span>`;
+      btn.onclick = () => { unlockAudio(); SFX.select(); closeStageModal(); enterGame(i); };
+      grid.appendChild(btn);
+    });
+    const ms = document.getElementById('modalStars'); if(ms) ms.textContent = totalStars();
+    const mc = document.getElementById('modalCleared'); if(mc) mc.textContent = clearedCount();
+  }
+
+  function enterGame(stageIdx){
+    clearTimeout(cutTimer);
+    const shell = document.getElementById('cinemaShell'); if(shell) shell.classList.remove('shake-hard');
+    const fl = document.getElementById('cinemaFlash'); if(fl) fl.classList.remove('fire');
+    closeStageModal();
+    showScreen('game');
+    resize();
+    loadStage(stageIdx);
+  }
+  function goTitle(){
+    clearTimeout(cutTimer);
+    clearTimeout(toastTimer);
+    const tt = document.getElementById('toast'); if(tt) tt.classList.remove('show');
+    const shell = document.getElementById('cinemaShell'); if(shell) shell.classList.remove('shake-hard');
+    const fl = document.getElementById('cinemaFlash'); if(fl) fl.classList.remove('fire');
+    document.querySelectorAll('#screenCinema .scene-layer').forEach(el => el.classList.remove('active'));
+    closeStageModal();
+    // 진행 중인 물리/폭발/결과 오버레이를 모두 정리해 타이틀에 누수가 없게 합니다.
+    detonated = false; simTime = 0; settled = true; shake = 0;
+    drag = null; hoverPos = null;
+    blocks = []; bombs = []; particles = []; shockwaves = [];
+    const ov = document.getElementById('resOv'); if(ov) ov.classList.remove('show');
+    showScreen('title');
+    syncTitleUI();
+  }
+  function startFromTitle(){
+    unlockAudio(); SFX.start();
+    const target = firstUncleared();
+    if(totalStars() === 0){
+      openCinema(target);   // 첫 플레이: 4컷 시네마틱 오프닝 → Stage 1
+    }else{
+      enterGame(target);    // 이어서 하기
+    }
+  }
+  function replayOpening(){
+    unlockAudio(); SFX.start();
+    openCinema(firstUncleared());
+  }
+
+  // ===== v5: 4컷 시네마틱 오프닝 =====
+  const CUTS = {
+    1: { tag: 'CUT 1 / 4 · 해 질 녘 · 철거 현장', speaker: '반장',
+         text: '"오늘 철거할 건물은… 바로 저거다! 금이 간 낡은 고층 빌딩, 한 방이면 끝난다!"', dur: 4300,
+         onEnter: () => { SFX.wind(); } },
+    2: { tag: 'CUT 2 / 4 · 출동! · 원샷 철거반', speaker: '원샷',
+         text: '"헬멧 단단히! 폭탄 카트도 준비 완료! 원샷 철거반, 출동이다!!"', dur: 4000,
+         onEnter: () => { SFX.roll(); } },
+    3: { tag: 'CUT 3 / 4 · 약점 스캔 · 붉은 기둥 포착', speaker: '반장',
+         text: '"탄약은 단 몇 발… 기둥을 노려라! 급소만 맞히면 건물이 스스로 무너진다!"', dur: 4300,
+         onEnter: () => { SFX.scan(); } },
+    4: { tag: 'CUT 4 / 4 · 쾅!! · 첫 목표 개시', speaker: '전원',
+         text: '"쾅—!! 한 방에 무너뜨리는 쾌감! 자, 이제 네 차례다!"', dur: 4900,
+         onEnter: () => {
+           SFX.cutBoom();
+           triggerCinemaFlash();
+           const shell = document.getElementById('cinemaShell');
+           if(shell){ shell.classList.remove('shake-hard'); void shell.offsetWidth; shell.classList.add('shake-hard'); }
+         } }
+  };
+  function triggerCinemaFlash(){
+    const fl = document.getElementById('cinemaFlash');
+    if(!fl) return;
+    fl.classList.remove('fire'); void fl.offsetWidth; fl.classList.add('fire');
+  }
+  function openCinema(targetStage){
+    pendingStage = targetStage;
+    showScreen('cinema');
+    cutIdx = 0;
+    playCut(1);
+  }
+  function playCut(n){
+    clearTimeout(cutTimer);
+    if(n > 4){ finishCinema(); return; }
+    cutIdx = n;
+    const c = CUTS[n];
+    document.querySelectorAll('#screenCinema .scene-layer').forEach(el => el.classList.remove('active'));
+    const layer = document.getElementById('cutScene-' + n);
+    if(layer){
+      // 같은 컷을 다시 볼 때도 CSS 애니메이션이 처음부터 재생되도록 (transform 속성은 건드리지 않음)
+      layer.querySelectorAll('*').forEach(el => { el.style.animation = 'none'; });
+      void layer.offsetWidth;
+      layer.querySelectorAll('*').forEach(el => { el.style.animation = ''; });
+      layer.classList.add('active');
+    }
+    const tag = document.getElementById('cutTag'); if(tag) tag.textContent = c.tag;
+    const sub = document.getElementById('cinemaSubtitle');
+    if(sub) sub.innerHTML = `<span class="subtitle-speaker">${c.speaker}</span>${c.text}`;
+    const prog = document.getElementById('cutProgressText'); if(prog) prog.textContent = `${n} / 4`;
+    const fill = document.getElementById('timelineFill'); if(fill) fill.style.width = `${n * 25}%`;
+    const dots = document.getElementById('cutDots'); if(dots) dots.textContent = [1, 2, 3, 4].map(k => k === n ? '●' : '○').join(' ');
+    if(c.onEnter) c.onEnter();
+    cutTimer = setTimeout(() => playCut(n + 1), c.dur);
+  }
+  function nextCut(){
+    if(screenName !== 'cinema') return;
+    if(cutIdx >= 4){ finishCinema(); return; }
+    SFX.click();
+    playCut(cutIdx + 1);
+  }
+  function skipCinema(){
+    if(screenName !== 'cinema') return;
+    clearTimeout(cutTimer);
+    SFX.click();
+    finishCinema();
+  }
+  function finishCinema(){
+    clearTimeout(cutTimer);
+    const shell = document.getElementById('cinemaShell'); if(shell) shell.classList.remove('shake-hard');
+    const fl = document.getElementById('cinemaFlash'); if(fl) fl.classList.remove('fire');
+    document.querySelectorAll('#screenCinema .scene-layer').forEach(el => el.classList.remove('active'));
+    enterGame(pendingStage);
+  }
+
+
   const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
   let W = 0, H = 0, groundY = 0, dpr = 1;
   let hoverPos = null;
@@ -429,6 +1797,8 @@
   // 창 크기/모바일 주소창 변화 시에는 스테이지를 초기화하지 않고 현재 배치를 비율에 맞춰 다시 배치합니다.
   function resize(){
     const r = cv.getBoundingClientRect();
+    // v5: 게임 화면이 숨겨져 있을 때(타이틀·오프닝)는 캔버스 크기를 건드리지 않습니다.
+    if(!(r.width > 0) || !(r.height > 0)) return;
     const newW = Math.max(200, Math.round(r.width) || 960);
     const newH = Math.max(160, Math.round(r.height) || 520);
     if(newW === W && newH === H) return;
@@ -457,6 +1827,11 @@
     toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
   }
 
+  // ---- v5: 사운드 설정 (타이틀/HUD 토글) ----
+  const SOUND_KEY = 'demolition_v5_sound';
+  let soundOn = true;
+  try{ if(window.localStorage.getItem(SOUND_KEY) === '0') soundOn = false; }catch(e){}
+
   let ac = null;
   // 첫 사용자 입력(탭/클릭/키) 때 AudioContext를 미리 만들고 풀어 둡니다.
   function unlockAudio(){
@@ -470,8 +1845,65 @@
       }
     }catch(e){ ac = null; }
   }
+  function tone(freq, dur = 0.12, type = 'sine', vol = 0.14, delay = 0, slideTo = null){
+    try{
+      if(!soundOn) return;
+      if(!ac) unlockAudio();
+      if(!ac) return;
+      if(ac.state === 'suspended'){ const pr = ac.resume(); if(pr && pr.catch) pr.catch(() => {}); }
+      const t = ac.currentTime + delay;
+      const osc = ac.createOscillator(), g = ac.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      if(slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(g); g.connect(ac.destination);
+      osc.start(t); osc.stop(t + dur + 0.03);
+    }catch(e){}
+  }
+  function noise(dur = 0.25, vol = 0.18, delay = 0, cutoff = 0){
+    try{
+      if(!soundOn) return;
+      if(!ac) unlockAudio();
+      if(!ac) return;
+      if(ac.state === 'suspended'){ const pr = ac.resume(); if(pr && pr.catch) pr.catch(() => {}); }
+      const n = Math.max(1, Math.floor(ac.sampleRate * dur));
+      const buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
+      for(let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+      const src = ac.createBufferSource(); src.buffer = buf;
+      const g = ac.createGain();
+      const t = ac.currentTime + delay;
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      if(cutoff){
+        const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cutoff;
+        src.connect(f); f.connect(g);
+      }else{ src.connect(g); }
+      g.connect(ac.destination);
+      src.start(t);
+    }catch(e){}
+  }
+  const SFX = {
+    click(){ tone(480, 0.07, 'triangle', 0.12, 0, 620); },
+    start(){ tone(392, 0.1, 'triangle', 0.14); tone(523, 0.1, 'triangle', 0.14, 0.09); tone(784, 0.22, 'triangle', 0.16, 0.18); noise(0.18, 0.08, 0.18, 2000); },
+    select(){ tone(523, 0.08, 'triangle', 0.12, 0, 660); tone(784, 0.16, 'triangle', 0.12, 0.07); },
+    wind(){ tone(86, 1.5, 'sine', 0.09, 0, 58); noise(1.3, 0.05, 0, 500); },
+    roll(){ tone(147, 0.12, 'square', 0.1, 0); tone(147, 0.12, 'square', 0.1, 0.2); tone(392, 0.12, 'square', 0.12, 0.42); tone(523, 0.2, 'square', 0.12, 0.54); noise(0.5, 0.06, 0.2, 700); },
+    scan(){ tone(880, 0.12, 'sine', 0.12, 0); tone(1320, 0.12, 'sine', 0.1, 0.22); tone(880, 0.12, 'sine', 0.1, 0.44); tone(1568, 0.3, 'triangle', 0.12, 0.95); },
+    cutBoom(){ noise(0.65, 0.32, 0, 900); tone(110, 0.5, 'sine', 0.3, 0, 32); tone(160, 0.4, 'square', 0.1, 0.02, 45); noise(0.3, 0.18, 0.12); tone(620, 0.16, 'triangle', 0.12, 0.5, 880); }
+  };
+  function toggleSound(){
+    soundOn = !soundOn;
+    try{ window.localStorage.setItem(SOUND_KEY, soundOn ? '1' : '0'); }catch(e){}
+    syncSoundUI();
+    if(soundOn){ unlockAudio(); SFX.click(); }
+  }
+
   function boomSfx(){
     try{
+      if(!soundOn) return;
       if(!ac) unlockAudio();
       if(!ac) return;
       if(ac.state === 'suspended'){
@@ -640,6 +2072,25 @@
   document.getElementById('btnRetry').onclick = (e) => { unlockAudio(); loadStage(stIdx); if(e && e.currentTarget) e.currentTarget.blur(); };
   document.getElementById('btnNext').onclick = (e) => { unlockAudio(); loadStage(stIdx + 1); if(e && e.currentTarget) e.currentTarget.blur(); };
 
+  // ---- v5: 타이틀 · 스테이지 선택 · 시네마틱 바인딩 ----
+  const bindClick = (id, fn) => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener('click', (e) => { fn(e); if(el.blur) el.blur(); });
+  };
+  bindClick('btnCta', () => startFromTitle());
+  bindClick('btnStages', () => openStageModal());
+  bindClick('btnReplayOpening', () => replayOpening());
+  bindClick('btnModalClose', () => { SFX.click(); closeStageModal(); });
+  bindClick('btnSoundTitle', () => toggleSound());
+  bindClick('btnSoundHud', () => toggleSound());
+  bindClick('btnHome', () => { unlockAudio(); SFX.click(); goTitle(); });
+  bindClick('btnSkip', (e) => { e.stopPropagation(); skipCinema(); });
+  const cvpEl = document.getElementById('cinemaViewport');
+  if(cvpEl) cvpEl.addEventListener('click', () => nextCut());
+  const modalEl = document.getElementById('stageModal');
+  if(modalEl) modalEl.addEventListener('click', (e) => { if(e.target === modalEl) closeStageModal(); });
+
   function detonate(){
     unlockAudio();
     if(detonated) return;
@@ -653,8 +2104,15 @@
   document.getElementById('btnDet').onclick = (e) => { detonate(); if(e && e.currentTarget) e.currentTarget.blur(); };
   window.addEventListener('keydown', e => {
     if(e.repeat) return;
+    if(screenName === 'cinema'){
+      if(e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowRight'){ e.preventDefault(); nextCut(); }
+      else if(e.code === 'Escape'){ e.preventDefault(); skipCinema(); }
+      return;
+    }
+    if(screenName !== 'game') return;
     if(e.code === 'Space'){ e.preventDefault(); detonate(); }
     else if(e.code === 'KeyR'){ loadStage(stIdx); }
+    else if(e.code === 'Escape'){ goTitle(); }
   });
   window.addEventListener('pointerdown', unlockAudio, {passive: true, capture: true});
   window.addEventListener('keydown', unlockAudio, true);
@@ -811,6 +2269,7 @@
         starSave[stIdx] = stars;
         saveStarData(starSave);
         renderStageBar();
+        syncTitleUI();
       }
       document.getElementById('rTitle').textContent = win ? '🎉 철거 작전 성공!' : (protDamaged ? '⚠️ 보호 건물 파편 충돌!' : '💥 붕괴율 부족!');
       document.getElementById('rStars').textContent = win ? '⭐'.repeat(stars) : '❌';
@@ -976,6 +2435,9 @@
   });
   window.addEventListener('orientationchange', () => setTimeout(resize, 250));
   window.addEventListener('load', () => resize());
+  syncSoundUI();
+  syncTitleUI();
+  showScreen('title');
   resize();
   loadStage(0);
   loop();
