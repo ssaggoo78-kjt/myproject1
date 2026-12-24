@@ -4,7 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#161221" />
-<meta name="description" content="정태네 미니 게임방 — 설치 없이 바로 플레이하는 가족 추리 게임과 물리 파괴 퍼즐." />
+<meta name="description" content="정태네 미니 게임방 — 설치 없이 바로 플레이하는 일러스트 가족 추리 게임과 물리 파괴 퍼즐." />
+<link rel="icon" href="data:," />
 <title>정태네 미니 게임방 🎮</title>
 <style>
   :root {
@@ -74,6 +75,7 @@
     font-size: 14px;
     line-height: 1.6;
     color: var(--muted);
+    word-break: keep-all;
   }
 
   .cards { display: grid; gap: 16px; }
@@ -84,7 +86,7 @@
     position: relative;
     display: flex; flex-direction: column;
     gap: 10px;
-    padding: 22px 20px 20px;
+    padding: 16px 16px 18px;
     min-height: 178px;
     border-radius: 22px;
     text-decoration: none;
@@ -107,6 +109,7 @@
     -webkit-mask-composite: xor; mask-composite: exclude;
     pointer-events: none;
     opacity: 0.85;
+    z-index: 2;
   }
   .card::after {
     content: "";
@@ -124,18 +127,41 @@
   .card.pudding { --glow-a: rgba(251, 191, 36, 0.9); --glow-b: rgba(244, 114, 182, 0.7); }
   .card.demolition { --glow-a: rgba(249, 115, 22, 0.95); --glow-b: rgba(56, 189, 248, 0.6); }
 
+  .thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #120e1c;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+    z-index: 1;
+  }
+  .thumb img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .35s ease;
+  }
+  .thumb::after {
+    content: "";
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(10, 8, 18, 0) 58%, rgba(10, 8, 18, 0.5) 100%);
+  }
+  .card:hover .thumb img { transform: scale(1.05); }
+
   .icon {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 58px; height: 58px;
-    font-size: 32px; line-height: 1;
-    border-radius: 16px;
+    width: 52px; height: 52px;
+    font-size: 28px; line-height: 1;
+    border-radius: 15px;
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid rgba(255, 255, 255, 0.12);
     flex: 0 0 auto;
   }
-  .card-top { display: flex; align-items: center; gap: 14px; }
-  .card-title { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.25; }
-  .card-sub { margin: 3px 0 0; font-size: 13px; color: var(--muted); font-weight: 600; line-height: 1.4; }
+  .card-top { display: flex; align-items: center; gap: 12px; }
+  .card-title { margin: 0; font-size: clamp(17px, 4.6vw, 20px); font-weight: 900; letter-spacing: -0.01em; line-height: 1.28; word-break: keep-all; }
+  .card-sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); font-weight: 600; line-height: 1.42; word-break: keep-all; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
   .tag {
     font-size: 11px; font-weight: 800;
@@ -148,8 +174,8 @@
   .play {
     margin-top: auto;
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    align-self: flex-start;
-    min-height: 44px;
+    align-self: stretch;
+    min-height: 46px;
     padding: 10px 18px;
     border-radius: 14px;
     font-size: 15px; font-weight: 900;
@@ -168,6 +194,7 @@
     font-size: 13px;
     color: var(--muted);
     line-height: 1.6;
+    word-break: keep-all;
     padding: 14px 16px;
     border-radius: 16px;
     background: rgba(255, 255, 255, 0.04);
@@ -182,31 +209,34 @@
     padding-top: 4px;
   }
   @media (prefers-reduced-motion: reduce) {
-    .card { transition: none; }
+    .card, .thumb img { transition: none; }
   }
 </style>
 </head>
 <body>
   <main class="wrap">
     <header>
-      <div class="badge">🎮 MINI GAME ROOM</div>
+      <div class="badge">🎨 MINI GAME ROOM · ILLUST EDITION</div>
       <h1>정태네 미니 게임방</h1>
-      <p class="lede">설치 없이 바로 플레이 · 오프라인 단일 파일 · 모바일 터치 지원</p>
+      <p class="lede">설치 없이 바로 플레이 · 일러스트 에디션 2종 · 모바일 터치 지원</p>
     </header>
 
     <section class="cards" aria-label="게임 목록">
-      <a class="card pudding" href="./pudding.html" aria-label="누가 내 푸딩 먹었어? v3 플레이">
+      <a class="card pudding" href="./pudding.html" aria-label="누가 내 푸딩 먹었어? v4 일러스트 에디션 플레이">
+        <div class="thumb">
+          <img src="./assets/pudding/cut4_title_bg.webp" width="960" height="540" alt="무대 위에서 빛나는 카라멜 푸딩과 돋보기 일러스트" draggable="false" />
+        </div>
         <div class="card-top">
           <span class="icon" aria-hidden="true">🍮</span>
           <div>
-            <h2 class="card-title">누가 내 푸딩 먹었어? v3</h2>
-            <p class="card-sub">가족·어린이 추리 게임 · 숨은 증거 역전 · 가족 이름 입력 · 판결문 공유</p>
+            <h2 class="card-title">누가 내 푸딩 먹었어? v4 일러스트 에디션</h2>
+            <p class="card-sub">일러스트 4컷 가족 추리 · 숨은 증거 역전 · 가족 이름 입력 · 판결문 공유</p>
           </div>
         </div>
         <div class="tags">
           <span class="tag">추리</span>
+          <span class="tag">일러스트</span>
           <span class="tag">온 가족</span>
-          <span class="tag">어린이</span>
           <span class="tag">숨은 증거 역전</span>
           <span class="tag">가족 이름 입력</span>
           <span class="tag">판결문 공유</span>
@@ -214,16 +244,20 @@
         <span class="play">▶ 플레이 하기</span>
       </a>
 
-      <a class="card demolition" href="./demolition.html" aria-label="원샷 철거반 v5 플레이">
+      <a class="card demolition" href="./demolition.html" aria-label="원샷 철거반 v6 일러스트 에디션 플레이">
+        <div class="thumb">
+          <img src="./assets/demolition/cut4_hero.webp" width="960" height="540" alt="해 질 녘 철거 현장에서 기폭 장치를 누리는 꼬마 철거반 캐릭터 일러스트" draggable="false" />
+        </div>
         <div class="card-top">
           <span class="icon" aria-hidden="true">💣</span>
           <div>
-            <h2 class="card-title">원샷 철거반 v5</h2>
-            <p class="card-sub">4컷 시네마틱 오프닝 · 스테이지 선택 · 10스테이지 물리 파괴 퍼즐</p>
+            <h2 class="card-title">원샷 철거반 v6 일러스트 에디션</h2>
+            <p class="card-sub">일러스트 4컷 시네마틱 오프닝 · 스테이지 선택 · 10스테이지 물리 파괴 퍼즐</p>
           </div>
         </div>
         <div class="tags">
           <span class="tag">퍼즐</span>
+          <span class="tag">일러스트</span>
           <span class="tag">물리</span>
           <span class="tag">10 스테이지</span>
           <span class="tag">시네마틱 오프닝</span>
@@ -234,7 +268,7 @@
     </section>
 
     <div class="note">
-      <strong>설치 없이 바로 플레이</strong> · 오프라인 단일 파일 · 모바일 터치 지원<br />
+      <strong>설치 없이 바로 플레이</strong> · 일러스트 에디션 2종 · 모바일 터치 지원<br />
       게임 화면에서 브라우저 <strong>뒤로 가기</strong>를 누르면 이 메뉴로 돌아옵니다.
     </div>
 

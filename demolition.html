@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>원샷 철거반 (Demolition Crew) v5 — 10스테이지 시네마틱 인트로</title>
+<meta name="theme-color" content="#0b0e14" />
+<meta name="description" content="원샷 철거반 v6 일러스트 에디션 — 4컷 시네마틱 오프닝과 10스테이지 물리 파괴 퍼즐." />
+<link rel="icon" href="data:," />
+<title>원샷 철거반 (Demolition Crew) v6 일러스트 에디션 — 10스테이지 시네마틱 인트로</title>
 <style>
   :root{
     --bg:#0b0e14; --panel:#161b26; --border:#2d3648;
@@ -432,218 +435,194 @@
     .scene-layer *{transition:none !important;}
   }
 
+
+  /* ================= v6: ILLUSTRATED EDITION ================= */
+  /* -- 타이틀 히어로 일러스트 -- */
+  .hero-frame{aspect-ratio:16/9;max-width:600px;max-height:min(36dvh,360px);background:#140d20;}
+  .hero-art{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 44%;display:block;
+    pointer-events:none;user-select:none;-webkit-user-drag:none;z-index:0;transform-origin:56% 46%;will-change:transform;
+    animation:heroKen 22s ease-in-out infinite alternate;
+  }
+  @keyframes heroKen{from{transform:scale(1.02)}to{transform:scale(1.085) translate3d(-1.2%,-0.7%,0)}}
+  .hero-warm{
+    position:absolute;inset:0;pointer-events:none;z-index:1;mix-blend-mode:screen;
+    background:radial-gradient(ellipse at 36% 60%,rgba(255,176,64,.24) 0%,rgba(255,120,32,.08) 34%,rgba(0,0,0,0) 60%);
+  }
+  .hero-siren{
+    position:absolute;inset:0;pointer-events:none;z-index:1;mix-blend-mode:screen;opacity:.1;
+    background:radial-gradient(ellipse at 22% 6%,rgba(255,64,64,.55) 0%,rgba(239,68,68,.16) 26%,rgba(0,0,0,0) 52%),
+               radial-gradient(ellipse at 80% 8%,rgba(255,170,60,.42) 0%,rgba(249,115,22,.12) 24%,rgba(0,0,0,0) 50%);
+    animation:sirenSweep 1.7s ease-in-out infinite;
+  }
+  @keyframes sirenSweep{0%,100%{opacity:.08}45%{opacity:.85}55%{opacity:.7}}
+  .hero-embers{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;}
+  .hero-ember{
+    position:absolute;bottom:-6%;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;
+    background:radial-gradient(circle,#fff6d0 0%,#fbbf24 36%,rgba(249,115,22,.75) 62%,rgba(249,115,22,0) 100%);
+    opacity:0;animation:emberRise var(--d,6s) linear infinite;animation-delay:var(--dl,0s);
+  }
+  @keyframes emberRise{
+    0%{opacity:0;transform:translate3d(0,0,0) scale(.6)}
+    10%{opacity:.95}68%{opacity:.6}
+    100%{opacity:0;transform:translate3d(var(--dx,14px),-120px,0) scale(1.05)}
+  }
+  .hero-dust{
+    position:absolute;bottom:2%;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;
+    background:rgba(253,230,138,.6);filter:blur(1px);opacity:0;
+    animation:dustFloat var(--d,9s) linear infinite;animation-delay:var(--dl,0s);
+  }
+  @keyframes dustFloat{
+    0%{opacity:0;transform:translate(0,0)}
+    14%{opacity:.55}80%{opacity:.28}
+    100%{opacity:0;transform:translate(24px,-72px)}
+  }
+  .hero-live{z-index:4;}
+
+  /* -- 4컷 시네마틱 일러스트 -- */
+  .scene-layer{overflow:hidden;background:#07070e;}
+  .cut-art{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;
+    pointer-events:none;user-select:none;-webkit-user-drag:none;
+  }
+  .kb-a{transform-origin:50% 48%;animation:kbCutA 6.6s ease-out forwards;}
+  @keyframes kbCutA{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+  .kb-b{transform-origin:60% 50%;animation:kbCutB 6.4s ease-out forwards;}
+  @keyframes kbCutB{from{transform:scale(1.11) translate3d(1%,0,0)}to{transform:scale(1.02)}}
+  .kb-c{transform-origin:50% 58%;animation:kbCutC 6.6s ease-out forwards;}
+  @keyframes kbCutC{from{transform:scale(1.02)}to{transform:scale(1.13)}}
+  .kb-d{transform-origin:54% 48%;animation:kbCutD 7s ease-out forwards;}
+  @keyframes kbCutD{from{transform:scale(1.03)}to{transform:scale(1.1)}}
+
+  .cut-grade{position:absolute;inset:0;pointer-events:none;}
+  .grade-1{
+    background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 50%,rgba(10,6,20,.5) 100%),
+               linear-gradient(180deg,rgba(10,6,22,.24) 0%,rgba(10,6,22,0) 22%,rgba(10,6,22,.26) 76%,rgba(10,6,22,.58) 100%);
+  }
+  .grade-2{
+    background:linear-gradient(180deg,rgba(10,6,22,.2) 0%,rgba(10,6,22,0) 22%,rgba(10,6,22,.24) 74%,rgba(10,6,22,.56) 100%);
+  }
+  .grade-3{
+    background:radial-gradient(circle at 50% 48%,rgba(255,255,255,0) 36%,rgba(220,38,38,.40) 100%),
+               linear-gradient(180deg,rgba(30,4,8,.28) 0%,rgba(30,4,8,0) 22%,rgba(20,2,6,.32) 100%);
+    animation:alertPulse .9s ease-in-out infinite alternate;
+  }
+  @keyframes alertPulse{from{opacity:.55}to{opacity:1}}
+  .grade-4{
+    background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 40%,rgba(22,4,4,.55) 100%),
+               linear-gradient(180deg,rgba(16,4,6,.14) 0%,rgba(16,4,6,0) 26%,rgba(12,3,6,.42) 100%);
+  }
+
+  /* 컷 3: 붉은 스캔라인 HUD 오버레이 */
+  .hud-scanlines{
+    position:absolute;inset:0;pointer-events:none;opacity:.55;
+    background:repeating-linear-gradient(180deg,rgba(248,113,113,0) 0px,rgba(248,113,113,0) 3px,rgba(248,113,113,.22) 4px);
+  }
+  .hud-sweep{
+    position:absolute;top:0;bottom:0;left:-26%;width:22%;pointer-events:none;mix-blend-mode:screen;
+    background:linear-gradient(90deg,rgba(239,68,68,0) 0%,rgba(248,113,113,.3) 46%,rgba(254,202,202,.62) 50%,rgba(239,68,68,0) 100%);
+    animation:hudSweep 2.7s cubic-bezier(.45,0,.55,1) infinite;
+  }
+  @keyframes hudSweep{0%{left:-26%;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:104%;opacity:0}}
+  .hud-corners{position:absolute;inset:15% 7% 16% 7%;pointer-events:none;}
+  .hud-corners .c{
+    position:absolute;width:clamp(18px,4.2vw,34px);height:clamp(18px,4.2vw,34px);
+    border:3px solid rgba(248,113,113,.9);filter:drop-shadow(0 0 6px rgba(239,68,68,.85));
+  }
+  .hud-corners .tl{left:0;top:0;border-right:none;border-bottom:none;}
+  .hud-corners .tr{right:0;top:0;border-left:none;border-bottom:none;}
+  .hud-corners .bl{left:0;bottom:0;border-right:none;border-top:none;}
+  .hud-corners .br{right:0;bottom:0;border-left:none;border-top:none;}
+  .hud-lock{
+    position:absolute;right:7%;top:14%;display:inline-flex;align-items:center;gap:6px;pointer-events:none;
+    background:rgba(20,4,8,.78);border:1.5px solid rgba(248,113,113,.85);border-radius:999px;
+    padding:4px 10px;font-size:clamp(9px,2.1vw,12.5px);font-weight:900;letter-spacing:.06em;color:#fecaca;
+    text-shadow:0 1px 4px rgba(0,0,0,.8);animation:lockBlink 1.05s ease-in-out infinite;
+  }
+  @keyframes lockBlink{0%,100%{opacity:1}50%{opacity:.42}}
+  .hud-dot{width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 9px #ef4444;}
+
+  /* 컷 4: 쾅!! + 타이틀 슬램 (HTML 오버레이) */
+  .slam-bang{position:absolute;left:5%;top:12%;pointer-events:none;transform:rotate(-9deg);animation:slamIn .48s cubic-bezier(.17,.89,.32,1.28) both;}
+  .slam-bang span{
+    display:block;font-size:clamp(62px,15vw,136px);font-weight:900;line-height:1;letter-spacing:-.04em;color:#fde047;
+    -webkit-text-stroke:clamp(5px,1.15vw,12px) #7f1d1d;paint-order:stroke fill;
+    text-shadow:4px 5px 0 #1b0f08,-3px -3px 0 #1b0f08,0 10px 22px rgba(0,0,0,.65),0 0 34px rgba(249,115,22,.85);
+  }
+  .slam-title{
+    position:absolute;left:0;right:0;bottom:24%;display:flex;justify-content:center;pointer-events:none;padding:0 3%;
+  }
+  .slam-title-in{max-width:100%;text-align:center;animation:slamIn .52s .1s cubic-bezier(.17,.89,.32,1.28) both;}
+  .slam-title-bar{
+    position:relative;display:flex;width:fit-content;margin:0 auto;align-items:center;justify-content:center;gap:8px;max-width:100%;
+    padding:7px 14px;border-radius:16px;background:rgba(10,7,16,.82);border:3px solid #fbbf24;
+    box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 26px rgba(249,115,22,.35),inset 0 1px 0 rgba(255,255,255,.15);
+  }
+  .st-name{
+    font-size:clamp(26px,7.4vw,66px);font-weight:900;letter-spacing:-.03em;line-height:1.08;color:#fde047;white-space:nowrap;
+    text-shadow:0 3px 0 #1b0f08,-2px -2px 0 #1b0f08,2px -2px 0 #1b0f08,-2px 2px 0 #1b0f08,2px 2px 0 #1b0f08,0 0 20px rgba(249,115,22,.75);
+  }
+  .st-ver{
+    display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+    font-size:clamp(13px,3vw,24px);font-weight:900;color:#1b0f08;line-height:1;
+    padding:4px 8px 5px;border-radius:10px;border:2.5px solid #1b0f08;transform:rotate(6deg);
+    background:linear-gradient(180deg,#fde047,#f59e0b);box-shadow:0 3px 0 #7c2d12;
+  }
+  .slam-tag{
+    display:inline-block;margin:9px auto 0;font-size:clamp(11.5px,2.7vw,19px);font-weight:900;color:#fef3c7;white-space:nowrap;
+    background:rgba(10,7,16,.86);border:2px solid #f59e0b;border-radius:999px;padding:4px 16px;
+    text-shadow:0 2px 6px rgba(0,0,0,.8);
+  }
+
+  @media (max-aspect-ratio: 1/1){
+    #cutScene-2 .cut-art{object-position:70% 52%;}
+    #cutScene-4 .cut-art{object-position:62% 50%;}
+    .hero-art{object-position:60% 46%;}
+    .slam-title{bottom:25%;}
+    .slam-bang{top:12.5%;left:4%;}
+  }
+  @media (max-height:520px){
+    .hero-frame{max-height:150px;aspect-ratio:auto;}
+  }
+
 </style>
 </head>
 <body>
 <div id="app">
   <!-- ================= 1. TITLE SCREEN (v5) ================= -->
-  <section id="screenTitle" class="screen active" aria-label="원샷 철거반 v5 타이틀">
+  <section id="screenTitle" class="screen active" aria-label="원샷 철거반 v6 일러스트 에디션 타이틀">
     <div class="title-top">
-      <div class="title-brand">🧨 원샷 철거반 <small>v5 · 10스테이지</small></div>
+      <div class="title-brand">🧨 원샷 철거반 <small>v6 · 일러스트 에디션 · 10스테이지</small></div>
       <button class="btn-util on" id="btnSoundTitle" type="button">🔊 소리 켜짐</button>
     </div>
 
     <div class="hero-frame hero">
-      <svg viewBox="0 0 960 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="해 질 녘 철거 현장: 경고등이 깜빡이는 철거 타워, 흩날리는 먼지, 작은 폭발 미리보기">
-  <defs>
-    <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0c0a1e"/>
-      <stop offset="32%" stop-color="#2b1240"/>
-      <stop offset="58%" stop-color="#7c2d12"/>
-      <stop offset="80%" stop-color="#ea580c"/>
-      <stop offset="100%" stop-color="#fbbf24"/>
-    </linearGradient>
-    <radialGradient id="hSun" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fff7cc" stop-opacity=".95"/>
-      <stop offset="32%" stop-color="#fde047" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="hTower" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#243047"/>
-      <stop offset="55%" stop-color="#3d4d6b"/>
-      <stop offset="100%" stop-color="#1c2638"/>
-    </linearGradient>
-    <linearGradient id="hWin" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fef08a"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
-    </linearGradient>
-    <linearGradient id="hHaze" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#f97316" stop-opacity=".42"/>
-    </linearGradient>
-    <radialGradient id="hBlast" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fffbe6"/>
-      <stop offset="35%" stop-color="#fde047"/>
-      <stop offset="72%" stop-color="#f97316"/>
-      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="hVig" cx="50%" cy="52%" r="72%">
-      <stop offset="0%" stop-color="#05060a" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#05060a" stop-opacity=".55"/>
-    </radialGradient>
-    <pattern id="hHazard" width="22" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
-      <rect width="22" height="12" fill="#0b0e14"/>
-      <rect width="11" height="12" fill="#f59e0b"/>
-    </pattern>
-    <filter id="hGlow" x="-90%" y="-90%" width="280%" height="280%">
-      <feGaussianBlur stdDeviation="4" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
-
-  <!-- SKY -->
-  <rect width="960" height="420" fill="url(#hSky)"/>
-  <g fill="#fef3c7" opacity=".6">
-    <circle cx="92" cy="34" r="1.5"/><circle cx="188" cy="58" r="1.1"/><circle cx="286" cy="26" r="1.4"/>
-    <circle cx="392" cy="46" r="1.1"/><circle cx="520" cy="24" r="1.5"/><circle cx="612" cy="56" r="1.1"/>
-    <circle cx="704" cy="30" r="1.4"/><circle cx="802" cy="48" r="1.1"/><circle cx="884" cy="24" r="1.4"/>
-  </g>
-  <!-- SUN -->
-  <circle cx="722" cy="268" r="150" fill="url(#hSun)"/>
-  <circle cx="722" cy="268" r="42" fill="#fde68a"/>
-  <circle cx="722" cy="268" r="42" fill="none" stroke="#fff7cc" stroke-opacity=".55" stroke-width="3"/>
-  <!-- clouds -->
-  <g opacity=".72">
-    <ellipse cx="180" cy="112" rx="120" ry="14" fill="#1b1030"/>
-    <ellipse cx="520" cy="88" rx="150" ry="12" fill="#1b1030"/>
-    <ellipse cx="810" cy="126" rx="110" ry="12" fill="#1b1030"/>
-    <ellipse cx="330" cy="150" rx="90" ry="9" fill="#3b1c46" opacity=".8"/>
-  </g>
-  <!-- FAR SKYLINE -->
-  <path d="M0 356 L0 292 L44 292 L44 268 L96 268 L96 318 L140 318 L140 276 L190 276 L190 330 L246 330 L246 300 L286 300 L286 342 L666 342 L666 306 L712 306 L712 282 L752 282 L752 326 L836 326 L836 290 L888 290 L888 318 L928 318 L928 302 L960 302 L960 356 Z" fill="#2a1738" opacity=".9"/>
-  <g fill="#fbbf24" opacity=".55">
-    <rect x="58" y="282" width="5" height="7"/><rect x="70" y="296" width="5" height="7"/>
-    <rect x="154" y="290" width="5" height="7"/><rect x="166" y="304" width="5" height="7"/>
-    <rect x="724" y="296" width="5" height="7"/><rect x="736" y="310" width="5" height="7"/>
-    <rect x="852" y="302" width="5" height="7"/>
-  </g>
-  <!-- NEAR SKYLINE -->
-  <path d="M0 356 L0 324 L64 324 L64 304 L118 304 L118 336 L204 336 L204 316 L252 316 L252 350 L670 350 L670 326 L726 326 L726 344 L846 344 L846 316 L902 316 L902 336 L960 336 L960 356 Z" fill="#150d23"/>
-
-  <!-- CRANE (left) -->
-  <g>
-    <rect x="168" y="128" width="16" height="228" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-    <path d="M168 150 L184 170 M184 150 L168 170 M168 196 L184 216 M184 196 L168 216 M168 242 L184 262 M184 242 L168 262 M168 288 L184 308 M184 288 L168 308 M168 334 L184 354 M184 334 L168 354" stroke="#334155" stroke-width="2"/>
-    <rect x="132" y="120" width="150" height="10" fill="#334155"/>
-    <path d="M176 124 L330 108" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
-    <path d="M176 130 L330 114" stroke="#1e293b" stroke-width="2"/>
-    <rect x="118" y="128" width="38" height="26" rx="3" fill="#334155"/>
-    <line x1="322" y1="112" x2="322" y2="212" stroke="#94a3b8" stroke-width="2.5"/>
-    <g transform="translate(322, 212)">
-      <g class="ball-sway">
-        <line x1="0" y1="0" x2="0" y2="34" stroke="#94a3b8" stroke-width="2.5"/>
-        <circle cx="0" cy="54" r="21" fill="#0f172a" stroke="#475569" stroke-width="3"/>
-        <path d="M-10 46 Q-4 38 6 40" stroke="#64748b" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </g>
-    </g>
-    <circle cx="332" cy="106" r="14" fill="#ef4444" opacity=".45" class="beacon-glow"/>
-    <circle cx="332" cy="106" r="5" fill="#fca5a5" class="beacon" filter="url(#hGlow)"/>
-  </g>
-
-  <!-- TOWER (center) -->
-  <g transform="translate(480, 0)">
-    <g class="tower-wob">
-      <rect x="-74" y="96" width="148" height="260" fill="url(#hTower)" stroke="#0a1020" stroke-width="3"/>
-      <path d="M-74 96 L-74 84 L-44 84 L-44 68 L-12 68 L-12 90 L20 90 L20 76 L50 76 L50 96 Z" fill="#334155" stroke="#0a1020" stroke-width="3" stroke-linejoin="round"/>
-      <line x1="34" y1="74" x2="34" y2="38" stroke="#64748b" stroke-width="3.5"/>
-      <circle cx="34" cy="30" r="16" fill="#ef4444" opacity=".42" class="beacon-glow"/>
-      <circle cx="34" cy="30" r="5.5" fill="#fecaca" class="beacon" filter="url(#hGlow)"/>
-      <g fill="#1a2436">
-        <rect x="-80" y="148" width="160" height="7"/><rect x="-80" y="202" width="160" height="7"/>
-        <rect x="-80" y="256" width="160" height="7"/><rect x="-80" y="310" width="160" height="7"/>
-      </g>
-      <g fill="#55688a" opacity=".7">
-        <rect x="-80" y="148" width="160" height="1.6"/><rect x="-80" y="202" width="160" height="1.6"/>
-        <rect x="-80" y="256" width="160" height="1.6"/><rect x="-80" y="310" width="160" height="1.6"/>
-      </g>
-      <!-- windows -->
-      <rect x="-56" y="110" width="26" height="18" fill="url(#hWin)" opacity=".9"/>
-      <rect x="-13" y="110" width="26" height="18" fill="#b45309" opacity=".55"/>
-      <rect x="30" y="110" width="26" height="18" fill="#0f172a" opacity=".85"/>
-      <rect x="-56" y="162" width="26" height="18" fill="#0f172a" opacity=".85"/>
-      <rect x="-13" y="162" width="26" height="18" fill="url(#hWin)" opacity=".85"/>
-      <rect x="30" y="162" width="26" height="18" fill="url(#hWin)" opacity=".7"/>
-      <rect x="-56" y="216" width="26" height="18" fill="url(#hWin)" opacity=".85"/>
-      <rect x="-13" y="216" width="26" height="18" fill="#0f172a" opacity=".85"/>
-      <rect x="-56" y="270" width="26" height="18" fill="#b45309" opacity=".5"/>
-      <rect x="-13" y="270" width="26" height="18" fill="url(#hWin)" opacity=".8"/>
-      <rect x="30" y="270" width="26" height="18" fill="#0f172a" opacity=".85"/>
-      <rect x="-56" y="324" width="26" height="18" fill="#0f172a" opacity=".85"/>
-      <rect x="-13" y="324" width="26" height="18" fill="#0f172a" opacity=".85"/>
-      <rect x="30" y="324" width="26" height="18" fill="url(#hWin)" opacity=".85"/>
-      <!-- hole -->
-      <path d="M22 218 L50 208 L62 240 L46 268 L20 254 Z" fill="#070a12" stroke="#0a1020" stroke-width="2"/>
-      <!-- cracks -->
-      <path d="M-34 104 L-12 136 L-28 164 L-6 196 L-22 230 L-4 262" stroke="#070a12" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M-32 106 L-10 138 L-26 166" stroke="#fbbf24" stroke-width="1.6" fill="none" opacity=".65"/>
-      <path d="M40 252 L18 284 L36 312 L12 344" stroke="#070a12" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M-44 68 Q-50 52 -40 44" stroke="#64748b" stroke-width="2.5" fill="none"/>
-      <path d="M50 76 Q58 60 50 50" stroke="#64748b" stroke-width="2.5" fill="none"/>
-      <!-- warning sign -->
-      <g transform="translate(-104, 168)">
-        <line x1="8" y1="0" x2="22" y2="14" stroke="#94a3b8" stroke-width="2"/>
-        <rect x="-30" y="10" width="62" height="26" rx="4" fill="#fbbf24" stroke="#0b0e14" stroke-width="2.5"/>
-        <text x="1" y="29" text-anchor="middle" font-size="14" font-weight="900" fill="#0b0e14">철거</text>
-      </g>
-    </g>
-  </g>
-
-  <!-- warning cones (right) -->
-  <g>
-    <polygon points="806,356 820,318 834,356" fill="#f97316" stroke="#0b0e14" stroke-width="2"/>
-    <rect x="812" y="336" width="16" height="5" fill="#fff7ed"/>
-    <polygon points="848,356 858,328 868,356" fill="#f97316" stroke="#0b0e14" stroke-width="2"/>
-    <rect x="853" y="341" width="11" height="4" fill="#fff7ed"/>
-  </g>
-
-  <!-- haze, ground, hazard line -->
-  <rect x="0" y="286" width="960" height="70" fill="url(#hHaze)"/>
-  <rect x="0" y="356" width="960" height="64" fill="#0a0d16"/>
-  <rect x="0" y="356" width="960" height="10" fill="url(#hHazard)"/>
-  <line x1="0" y1="392" x2="960" y2="392" stroke="#2f3a4f" stroke-width="4" stroke-dasharray="26 20"/>
-
-  <!-- MINI BLAST LOOP at tower base-left -->
-  <g transform="translate(400, 332)">
-    <circle class="blast-flash" r="44" fill="url(#hBlast)"/>
-    <circle class="shock" r="26" fill="none" stroke="#fde047" stroke-width="4"/>
-    <circle class="smoke" cx="-14" cy="-6" r="13" fill="#94a3b8"/>
-    <circle class="smoke" cx="16" cy="-12" r="11" fill="#cbd5e1"/>
-    <circle class="smoke" cx="2" cy="-24" r="10" fill="#64748b"/>
-    <g class="deb" style="--dx:-58px;--dy:-52px;--rot:-240deg"><rect x="-6" y="-5" width="13" height="10" fill="#94a3b8"/></g>
-    <g class="deb" style="--dx:-84px;--dy:-18px;--rot:-160deg"><rect x="-5" y="-4" width="10" height="8" fill="#fbbf24"/></g>
-    <g class="deb" style="--dx:-34px;--dy:-88px;--rot:200deg"><rect x="-7" y="-4" width="14" height="9" fill="#cbd5e1"/></g>
-    <g class="deb" style="--dx:18px;--dy:-84px;--rot:260deg"><rect x="-5" y="-4" width="11" height="8" fill="#64748b"/></g>
-    <g class="deb" style="--dx:-108px;--dy:-62px;--rot:-300deg"><rect x="-4" y="-4" width="9" height="8" fill="#fde047"/></g>
-    <g class="deb" style="--dx:-16px;--dy:-64px;--rot:180deg"><rect x="-6" y="-3" width="12" height="7" fill="#f97316"/></g>
-    <g class="deb" style="--dx:52px;--dy:-46px;--rot:230deg"><rect x="-5" y="-4" width="10" height="9" fill="#94a3b8"/></g>
-  </g>
-
-  <!-- drifting dust particles -->
-  <g fill="#fde68a">
-    <circle class="dust" cx="150" cy="320" r="2.4" style="animation-duration:7.5s;animation-delay:-1s"/>
-    <circle class="dust" cx="238" cy="280" r="1.8" style="animation-duration:6.4s;animation-delay:-3.2s"/>
-    <circle class="dust" cx="322" cy="330" r="2.8" style="animation-duration:8.6s;animation-delay:-5.1s"/>
-    <circle class="dust" cx="436" cy="250" r="2" style="animation-duration:7.1s;animation-delay:-2.4s"/>
-    <circle class="dust" cx="520" cy="310" r="2.6" style="animation-duration:9s;animation-delay:-6.2s"/>
-    <circle class="dust" cx="604" cy="264" r="1.9" style="animation-duration:6.8s;animation-delay:-0.6s"/>
-    <circle class="dust" cx="688" cy="326" r="2.4" style="animation-duration:8.2s;animation-delay:-4.4s"/>
-    <circle class="dust" cx="778" cy="286" r="2" style="animation-duration:7.7s;animation-delay:-2.9s"/>
-    <circle class="dust" cx="850" cy="318" r="1.7" style="animation-duration:6.2s;animation-delay:-1.8s"/>
-    <circle class="dust" cx="276" cy="210" r="1.6" style="animation-duration:8.9s;animation-delay:-7.2s"/>
-    <circle class="dust" cx="566" cy="196" r="1.7" style="animation-duration:9.4s;animation-delay:-3.7s"/>
-    <circle class="dust" cx="712" cy="228" r="1.5" style="animation-duration:7.3s;animation-delay:-5.6s"/>
-  </g>
-
-  <rect width="960" height="420" fill="url(#hVig)"/>
-</svg>
+      <img class="hero-art" src="assets/demolition/cut4_hero.webp" width="960" height="540" alt="해 질 녘 철거 현장: 폭발하는 낡은 고층 빌딩과 기폭 장치를 누리는 철거반 캐릭터" draggable="false" />
+      <div class="hero-warm" aria-hidden="true"></div>
+      <div class="hero-siren" aria-hidden="true"></div>
+      <div class="hero-embers" aria-hidden="true">
+        <span class="hero-ember" style="--x:18%;--s:5px;--d:5.8s;--dl:-0.6s;--dx:22px"></span>
+        <span class="hero-ember" style="--x:31%;--s:4px;--d:7.2s;--dl:-2.4s;--dx:-16px"></span>
+        <span class="hero-ember" style="--x:44%;--s:6px;--d:6.4s;--dl:-4.1s;--dx:14px"></span>
+        <span class="hero-ember" style="--x:57%;--s:4px;--d:8.1s;--dl:-1.2s;--dx:-20px"></span>
+        <span class="hero-ember" style="--x:68%;--s:5px;--d:6.9s;--dl:-5.3s;--dx:18px"></span>
+        <span class="hero-ember" style="--x:79%;--s:3.5px;--d:7.6s;--dl:-3s;--dx:-12px"></span>
+        <span class="hero-dust" style="--x:12%;--s:5px;--d:8.4s;--dl:-1.4s"></span>
+        <span class="hero-dust" style="--x:26%;--s:4px;--d:9.6s;--dl:-5.2s"></span>
+        <span class="hero-dust" style="--x:39%;--s:6px;--d:8.8s;--dl:-3.4s"></span>
+        <span class="hero-dust" style="--x:52%;--s:4px;--d:10.2s;--dl:-7.1s"></span>
+        <span class="hero-dust" style="--x:64%;--s:5px;--d:9.1s;--dl:-2.2s"></span>
+        <span class="hero-dust" style="--x:75%;--s:4px;--d:8.2s;--dl:-6.3s"></span>
+        <span class="hero-dust" style="--x:86%;--s:5px;--d:9.9s;--dl:-0.9s"></span>
+      </div>
       <div class="hero-live"><span class="live-dot"></span>LIVE 철거 현장</div>
     </div>
 
-    <div class="title-badge">🏗️ 10-STAGE PHYSICS PUZZLE</div>
+    <div class="title-badge">🎨 일러스트 에디션 · 10-STAGE PHYSICS PUZZLE</div>
 
     <div class="title-logo-row">
       <h1 class="title-logo">원샷 철거반</h1>
-      <span class="v5-pill">v5</span>
+      <span class="v5-pill">v6</span>
     </div>
 
     <p class="title-tag">한 방에 무너뜨리는 쾌감! 최소 발사로 100% 철거!</p>
@@ -678,605 +657,31 @@
         <div class="flash-white" id="cinemaFlash"></div>
 
         <div class="scene-layer" id="cutScene-1">
-<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="컷 1: 해 질 녘, 금이 간 낡은 고층 빌딩과 철거 크레인">
-  <defs>
-    <linearGradient id="c1Sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#120d2c"/>
-      <stop offset="34%" stop-color="#3a1650"/>
-      <stop offset="60%" stop-color="#9a3412"/>
-      <stop offset="82%" stop-color="#ea580c"/>
-      <stop offset="100%" stop-color="#fbbf24"/>
-    </linearGradient>
-    <radialGradient id="c1Sun" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fff7cc" stop-opacity=".95"/>
-      <stop offset="34%" stop-color="#fde047" stop-opacity=".5"/>
-      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="c1Tower" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#243047"/>
-      <stop offset="55%" stop-color="#3d4d6b"/>
-      <stop offset="100%" stop-color="#1c2638"/>
-    </linearGradient>
-    <linearGradient id="c1Win" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fef08a"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
-    </linearGradient>
-    <linearGradient id="c1Haze" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#f97316" stop-opacity=".45"/>
-    </linearGradient>
-    <pattern id="c1Hazard" width="24" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
-      <rect width="24" height="13" fill="#0b0e14"/>
-      <rect width="12" height="13" fill="#f59e0b"/>
-    </pattern>
-    <radialGradient id="c1Vig" cx="50%" cy="50%" r="72%">
-      <stop offset="0%" stop-color="#05060a" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#05060a" stop-opacity=".55"/>
-    </radialGradient>
-  </defs>
-
-  <g class="zoom-slow">
-    <rect width="960" height="540" fill="url(#c1Sky)"/>
-    <g fill="#fef3c7" opacity=".6">
-      <circle cx="80" cy="34" r="1.6"/><circle cx="180" cy="62" r="1.2"/><circle cx="290" cy="28" r="1.5"/>
-      <circle cx="560" cy="40" r="1.4"/><circle cx="660" cy="70" r="1.1"/><circle cx="790" cy="30" r="1.5"/>
-      <circle cx="880" cy="64" r="1.2"/><circle cx="470" cy="62" r="1"/><circle cx="900" cy="120" r="1.1"/>
-    </g>
-    <!-- sun -->
-    <circle cx="690" cy="352" r="190" fill="url(#c1Sun)"/>
-    <circle cx="690" cy="352" r="52" fill="#fde68a"/>
-    <circle cx="690" cy="352" r="52" fill="none" stroke="#fff7cc" stroke-opacity=".55" stroke-width="3"/>
-    <!-- clouds -->
-    <g opacity=".72">
-      <ellipse cx="200" cy="120" rx="150" ry="15" fill="#1b1030"/>
-      <ellipse cx="560" cy="96" rx="170" ry="13" fill="#1b1030"/>
-      <ellipse cx="850" cy="150" rx="120" ry="13" fill="#1b1030"/>
-      <ellipse cx="140" cy="190" rx="100" ry="10" fill="#3b1c46" opacity=".8"/>
-      <ellipse cx="780" cy="220" rx="120" ry="10" fill="#3b1c46" opacity=".8"/>
-    </g>
-    <!-- far skyline -->
-    <path d="M0 452 L0 372 L46 372 L46 340 L100 340 L100 400 L150 400 L150 356 L204 356 L204 414 L262 414 L262 384 L306 384 L306 432 L640 432 L640 392 L700 392 L700 424 L800 424 L800 380 L856 380 L856 410 L912 410 L912 388 L960 388 L960 452 Z" fill="#2a1738" opacity=".9"/>
-    <g fill="#fbbf24" opacity=".5">
-      <rect x="60" y="356" width="5" height="7"/><rect x="72" y="372" width="5" height="7"/>
-      <rect x="162" y="372" width="5" height="7"/><rect x="176" y="388" width="5" height="7"/>
-      <rect x="814" y="396" width="5" height="7"/><rect x="828" y="410" width="5" height="7"/>
-    </g>
-    <!-- near skyline -->
-    <path d="M0 452 L0 416 L70 416 L70 392 L126 392 L126 428 L214 428 L214 406 L262 406 L262 444 L690 444 L690 418 L748 418 L748 438 L838 438 L838 408 L896 408 L896 430 L960 430 L960 452 Z" fill="#150d23"/>
-    <rect x="0" y="360" width="960" height="100" fill="url(#c1Haze)"/>
-
-    <!-- OLD CRACKED TOWER (center x=420) -->
-    <g transform="translate(420, 0)">
-      <rect x="-94" y="84" width="188" height="368" fill="url(#c1Tower)" stroke="#0a1020" stroke-width="3.5"/>
-      <path d="M-94 84 L-94 70 L-58 70 L-58 54 L-22 54 L-22 78 L14 78 L14 60 L48 60 L48 84 Z" fill="#334155" stroke="#0a1020" stroke-width="3.5" stroke-linejoin="round"/>
-      <!-- dangling rebar -->
-      <path d="M-60 54 Q-68 36 -56 26" stroke="#64748b" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M48 60 Q58 42 48 32" stroke="#64748b" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <!-- ledges -->
-      <g fill="#1a2436">
-        <rect x="-102" y="142" width="204" height="8"/><rect x="-102" y="200" width="204" height="8"/>
-        <rect x="-102" y="258" width="204" height="8"/><rect x="-102" y="316" width="204" height="8"/>
-        <rect x="-102" y="374" width="204" height="8"/><rect x="-102" y="432" width="204" height="8"/>
-      </g>
-      <g fill="#55688a" opacity=".7">
-        <rect x="-102" y="142" width="204" height="1.8"/><rect x="-102" y="200" width="204" height="1.8"/>
-        <rect x="-102" y="258" width="204" height="1.8"/><rect x="-102" y="316" width="204" height="1.8"/>
-        <rect x="-102" y="374" width="204" height="1.8"/><rect x="-102" y="432" width="204" height="1.8"/>
-      </g>
-      <!-- windows 6 rows x 4 cols -->
-      <g>
-        <rect x="-80" y="108" width="30" height="22" fill="url(#c1Win)" opacity=".9"/>
-        <rect x="-38" y="108" width="30" height="22" fill="#0f172a" opacity=".85"/>
-        <rect x="4" y="108" width="30" height="22" fill="#b45309" opacity=".55"/>
-        <rect x="46" y="108" width="30" height="22" fill="url(#c1Win)" opacity=".8"/>
-
-        <rect x="-80" y="162" width="30" height="22" fill="#0f172a" opacity=".85"/>
-        <rect x="-38" y="162" width="30" height="22" fill="url(#c1Win)" opacity=".85"/>
-        <rect x="4" y="162" width="30" height="22" fill="#0f172a" opacity=".85"/>
-        <rect x="46" y="162" width="30" height="22" fill="url(#c1Win)" opacity=".7"/>
-
-        <rect x="-80" y="220" width="30" height="22" fill="url(#c1Win)" opacity=".85"/>
-        <rect x="-38" y="220" width="30" height="22" fill="#b45309" opacity=".5"/>
-        <rect x="4" y="220" width="30" height="22" fill="url(#c1Win)" opacity=".75"/>
-        <rect x="46" y="220" width="30" height="22" fill="#0f172a" opacity=".85"/>
-
-        <rect x="-80" y="278" width="30" height="22" fill="#0f172a" opacity=".85"/>
-        <rect x="-38" y="278" width="30" height="22" fill="url(#c1Win)" opacity=".8"/>
-        <rect x="4" y="278" width="30" height="22" fill="#0f172a" opacity=".85"/>
-        <rect x="46" y="278" width="30" height="22" fill="url(#c1Win)" opacity=".85"/>
-
-        <rect x="-80" y="336" width="30" height="22" fill="url(#c1Win)" opacity=".8"/>
-        <rect x="-38" y="336" width="30" height="22" fill="#0f172a" opacity=".85"/>
-        <rect x="4" y="336" width="30" height="22" fill="#b45309" opacity=".5"/>
-        <rect x="46" y="336" width="30" height="22" fill="#0f172a" opacity=".85"/>
-
-        <rect x="-80" y="394" width="30" height="22" fill="#0f172a" opacity=".85"/>
-        <rect x="-38" y="394" width="30" height="22" fill="#b45309" opacity=".5"/>
-        <rect x="4" y="394" width="30" height="22" fill="url(#c1Win)" opacity=".75"/>
-        <rect x="46" y="394" width="30" height="22" fill="#0f172a" opacity=".85"/>
-      </g>
-      <!-- broken hole -->
-      <path d="M28 224 L60 208 L74 246 L52 280 L22 264 Z" fill="#070a12" stroke="#0a1020" stroke-width="2.5"/>
-      <!-- cracks -->
-      <path d="M-44 92 L-18 130 L-38 164 L-8 204 L-32 246 L-4 288 L-26 328 L-6 364" stroke="#070a12" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M-42 94 L-16 132 L-36 166 L-6 206" stroke="#fbbf24" stroke-width="1.8" fill="none" opacity=".7" stroke-linecap="round"/>
-      <path d="M38 178 L14 214 L34 252 L8 292 L30 332 L10 368" stroke="#070a12" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M-54 360 L-30 392 L-50 426" stroke="#070a12" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M62 316 L46 344 L64 372" stroke="#070a12" stroke-width="4.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-    </g>
-
-    <!-- 철거 예정 stamp -->
-    <g transform="translate(672, 162) rotate(-9)">
-      <g class="stamp-in">
-        <rect x="-102" y="-34" width="204" height="68" rx="10" fill="rgba(239,68,68,.16)" stroke="#ef4444" stroke-width="5.5"/>
-        <rect x="-92" y="-24" width="184" height="48" rx="6" fill="none" stroke="#ef4444" stroke-width="2" opacity=".7"/>
-        <text x="0" y="12" text-anchor="middle" font-size="35" font-weight="900" fill="#fecaca" letter-spacing="3">철거 예정</text>
-      </g>
-    </g>
-
-    <!-- CRANE (right) -->
-    <g>
-      <rect x="812" y="120" width="18" height="332" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-      <path d="M812 152 L830 176 M830 152 L812 176 M812 204 L830 228 M830 204 L812 228 M812 256 L830 280 M830 256 L812 280 M812 308 L830 332 M830 308 L812 332 M812 360 L830 384 M830 360 L812 384 M812 412 L830 436 M830 412 L812 436" stroke="#334155" stroke-width="2"/>
-      <rect x="698" y="112" width="144" height="11" fill="#334155"/>
-      <path d="M820 120 L596 96" stroke="#475569" stroke-width="9" stroke-linecap="round"/>
-      <rect x="834" y="120" width="40" height="30" rx="3" fill="#334155"/>
-      <line x1="612" y1="100" x2="612" y2="210" stroke="#94a3b8" stroke-width="2.5"/>
-      <g transform="translate(612, 210)">
-        <g class="ball-sway">
-          <line x1="0" y1="0" x2="0" y2="34" stroke="#94a3b8" stroke-width="2.5"/>
-          <circle cx="0" cy="56" r="22" fill="#0f172a" stroke="#475569" stroke-width="3"/>
-          <path d="M-10 48 Q-4 40 6 42" stroke="#64748b" stroke-width="3" fill="none" stroke-linecap="round"/>
-        </g>
-      </g>
-      <circle cx="821" cy="108" r="17" fill="#ef4444" opacity=".45" class="beacon-glow"/>
-      <circle cx="821" cy="108" r="6" fill="#fecaca" class="beacon"/>
-    </g>
-
-    <!-- barricade (left) -->
-    <g>
-      <rect x="74" y="392" width="8" height="60" fill="#334155"/>
-      <rect x="134" y="392" width="8" height="60" fill="#334155"/>
-      <rect x="66" y="396" width="100" height="34" rx="4" fill="#fbbf24" stroke="#0b0e14" stroke-width="3"/>
-      <text x="116" y="420" text-anchor="middle" font-size="17" font-weight="900" fill="#0b0e14">공사중</text>
-      <polygon points="120,452 140,452 133,428 127,428" fill="#f97316" stroke="#0b0e14" stroke-width="2"/>
-      <rect x="125" y="438" width="10" height="4" fill="#fff7ed"/>
-    </g>
-
-    <!-- ground -->
-    <rect x="0" y="452" width="960" height="88" fill="#0a0d16"/>
-    <rect x="0" y="452" width="960" height="12" fill="url(#c1Hazard)"/>
-    <line x1="0" y1="506" x2="960" y2="506" stroke="#2f3a4f" stroke-width="5" stroke-dasharray="30 24"/>
-
-    <!-- drifting dust -->
-    <g fill="#fde68a">
-      <circle class="dust" cx="240" cy="360" r="2.2" style="animation-duration:8s;animation-delay:-1s"/>
-      <circle class="dust" cx="330" cy="300" r="1.6" style="animation-duration:7s;animation-delay:-3s"/>
-      <circle class="dust" cx="540" cy="330" r="2" style="animation-duration:9s;animation-delay:-5s"/>
-      <circle class="dust" cx="640" cy="380" r="2.4" style="animation-duration:7.6s;animation-delay:-2s"/>
-      <circle class="dust" cx="760" cy="320" r="1.7" style="animation-duration:8.4s;animation-delay:-4.4s"/>
-      <circle class="dust" cx="160" cy="280" r="1.6" style="animation-duration:7.2s;animation-delay:-6s"/>
-    </g>
-    <rect width="960" height="540" fill="url(#c1Vig)"/>
-  </g>
-</svg>
+          <img class="cut-art kb-a" src="assets/demolition/cut1_building.webp" width="960" height="540" alt="컷 1: 해 질 녘, 금이 간 낡은 고층 빌딩과 거대한 황금 크레인" draggable="false" />
+          <div class="cut-grade grade-1" aria-hidden="true"></div>
         </div>
         <div class="scene-layer" id="cutScene-2">
-<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="컷 2: 헬멧을 쓴 원샷 철거반 캐릭터와 폭탄 카트가 출동한다">
-  <defs>
-    <linearGradient id="c2Sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#241038"/>
-      <stop offset="38%" stop-color="#7c2d12"/>
-      <stop offset="70%" stop-color="#ea580c"/>
-      <stop offset="100%" stop-color="#fbbf24"/>
-    </linearGradient>
-    <linearGradient id="c2Helmet" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fde047"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
-    </linearGradient>
-    <linearGradient id="c2Vest" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fb923c"/>
-      <stop offset="100%" stop-color="#ea580c"/>
-    </linearGradient>
-    <radialGradient id="c2Glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fde047" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="c2Hazard" width="24" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
-      <rect width="24" height="13" fill="#0b0e14"/>
-      <rect width="12" height="13" fill="#f59e0b"/>
-    </pattern>
-    <radialGradient id="c2Vig" cx="50%" cy="50%" r="72%">
-      <stop offset="0%" stop-color="#05060a" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#05060a" stop-opacity=".5"/>
-    </radialGradient>
-  </defs>
-
-  <g class="zoom-slow">
-    <rect width="960" height="540" fill="url(#c2Sky)"/>
-    <circle cx="480" cy="300" r="250" fill="url(#c2Glow)"/>
-    <!-- far city -->
-    <path d="M0 432 L0 390 L52 390 L52 366 L104 366 L104 404 L170 404 L170 380 L222 380 L222 414 L760 414 L760 384 L820 384 L820 400 L880 400 L880 372 L930 372 L930 396 L960 396 L960 432 Z" fill="#2a1738" opacity=".85"/>
-    <g fill="#fbbf24" opacity=".5">
-      <rect x="64" y="378" width="5" height="7"/><rect x="76" y="392" width="5" height="7"/>
-      <rect x="892" y="384" width="5" height="7"/>
-    </g>
-    <!-- ground / road (behind actors) -->
-    <rect x="0" y="432" width="960" height="108" fill="#0a0d16"/>
-    <rect x="0" y="432" width="960" height="12" fill="url(#c2Hazard)"/>
-    <g class="road-dash" fill="#2f3a4f">
-      <rect x="-120" y="498" width="64" height="9" rx="4.5"/><rect x="0" y="498" width="64" height="9" rx="4.5"/>
-      <rect x="120" y="498" width="64" height="9" rx="4.5"/><rect x="240" y="498" width="64" height="9" rx="4.5"/>
-      <rect x="360" y="498" width="64" height="9" rx="4.5"/><rect x="480" y="498" width="64" height="9" rx="4.5"/>
-      <rect x="600" y="498" width="64" height="9" rx="4.5"/><rect x="720" y="498" width="64" height="9" rx="4.5"/>
-      <rect x="840" y="498" width="64" height="9" rx="4.5"/><rect x="960" y="498" width="64" height="9" rx="4.5"/>
-    </g>
-    <!-- speed streaks -->
-    <g fill="#fde68a">
-      <rect class="streak" x="620" y="120" width="170" height="5" rx="2.5" style="animation-delay:-.1s"/>
-      <rect class="streak" x="760" y="190" width="220" height="7" rx="3.5" style="animation-delay:-.5s"/>
-      <rect class="streak" x="580" y="252" width="140" height="4" rx="2" style="animation-delay:-.8s"/>
-      <rect class="streak" x="680" y="330" width="240" height="6" rx="3" style="animation-delay:-.3s"/>
-      <rect class="streak" x="820" y="86" width="150" height="4" rx="2" style="animation-delay:-.65s"/>
-      <rect class="streak" x="700" y="410" width="190" height="5" rx="2.5" style="animation-delay:-.95s"/>
-    </g>
-
-    <!-- ===== CHARACTER: chibi demolition crew ===== -->
-    <g>
-      <ellipse cx="308" cy="432" rx="128" ry="15" fill="rgba(0,0,0,.5)"/>
-    </g>
-    <g class="slide-in">
-      <!-- legs / boots -->
-      <rect x="256" y="394" width="46" height="40" rx="11" fill="#0f172a" stroke="#020617" stroke-width="2.5"/>
-      <rect x="322" y="394" width="46" height="40" rx="11" fill="#0f172a" stroke="#020617" stroke-width="2.5"/>
-      <rect x="256" y="394" width="46" height="9" rx="4" fill="#f97316"/>
-      <rect x="322" y="394" width="46" height="9" rx="4" fill="#f97316"/>
-      <!-- torso -->
-      <path d="M240 404 Q234 314 308 304 Q382 314 376 404 Z" fill="#1e293b" stroke="#020617" stroke-width="3.5"/>
-      <!-- vest -->
-      <path d="M254 400 Q252 330 308 320 Q364 330 362 400 Z" fill="url(#c2Vest)" stroke="#9a3412" stroke-width="2.5"/>
-      <!-- reflective stripes -->
-      <line x1="282" y1="330" x2="282" y2="398" stroke="#fff7cc" stroke-width="8" opacity=".9"/>
-      <line x1="334" y1="330" x2="334" y2="398" stroke="#fff7cc" stroke-width="8" opacity=".9"/>
-      <rect x="256" y="366" width="104" height="9" fill="#fff7cc" opacity=".85"/>
-      <!-- right arm (on hip) -->
-      <path d="M360 342 Q392 358 388 394" stroke="#f97316" stroke-width="22" fill="none" stroke-linecap="round"/>
-      <circle cx="388" cy="398" r="14" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
-      <!-- left arm raised with dynamite -->
-      <path d="M254 342 Q226 318 214 288" stroke="#f97316" stroke-width="22" fill="none" stroke-linecap="round"/>
-      <g transform="translate(212, 282) rotate(-28)">
-        <rect x="-11" y="-54" width="22" height="54" rx="6" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>
-        <rect x="-11" y="-32" width="22" height="8" fill="#fde047"/>
-        <path d="M0 -54 Q7 -66 0 -74" stroke="#fef08a" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <g class="spark" transform="translate(0, -78)">
-          <circle r="6" fill="#fffbe6"/>
-          <polygon points="0,-15 4,-5 15,0 4,5 0,15 -4,5 -15,0 -4,-5" fill="#fde047"/>
-        </g>
-      </g>
-      <circle cx="212" cy="284" r="15" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
-      <!-- head -->
-      <circle cx="308" cy="250" r="66" fill="#fed7aa" stroke="#b45309" stroke-width="3.5"/>
-      <ellipse cx="266" cy="274" rx="11" ry="6" fill="#fb7185" opacity=".55"/>
-      <ellipse cx="350" cy="274" rx="11" ry="6" fill="#fb7185" opacity=".55"/>
-      <!-- eyes -->
-      <ellipse cx="286" cy="250" rx="13" ry="15" fill="#fff"/>
-      <ellipse cx="332" cy="250" rx="13" ry="15" fill="#fff"/>
-      <circle cx="289" cy="253" r="7.5" fill="#1c1917"/>
-      <circle cx="335" cy="253" r="7.5" fill="#1c1917"/>
-      <circle cx="292" cy="249" r="2.6" fill="#fff"/>
-      <circle cx="338" cy="249" r="2.6" fill="#fff"/>
-      <!-- eyebrows (determined) -->
-      <path d="M270 230 L298 239" stroke="#78350f" stroke-width="5.5" stroke-linecap="round"/>
-      <path d="M346 230 L318 239" stroke="#78350f" stroke-width="5.5" stroke-linecap="round"/>
-      <!-- big smile -->
-      <path d="M288 282 Q308 306 328 282 Z" fill="#7f1d1d" stroke="#9a3412" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M296 296 Q308 288 320 296 Q308 304 296 296 Z" fill="#fb7185"/>
-      <!-- hard hat -->
-      <path d="M240 234 Q244 152 308 150 Q372 152 376 234 Z" fill="url(#c2Helmet)" stroke="#b45309" stroke-width="4"/>
-      <path d="M300 154 Q290 190 293 230" stroke="#fef08a" stroke-width="12" fill="none" opacity=".9" stroke-linecap="round"/>
-      <rect x="224" y="222" width="168" height="20" rx="10" fill="#f59e0b" stroke="#b45309" stroke-width="4"/>
-      <circle cx="308" cy="190" r="17" fill="#fff7cc" stroke="#b45309" stroke-width="3"/>
-      <text x="308" y="198" text-anchor="middle" font-size="20" font-weight="900" fill="#b91c1c">1</text>
-    </g>
-
-    <!-- 출동!! comic burst -->
-    <g transform="translate(126, 124) rotate(-7)">
-      <g class="pop-in">
-        <polygon points="0,-92 26,-50 74,-66 56,-24 104,-8 62,20 86,62 40,52 12,92 -14,50 -62,66 -46,24 -96,6 -54,-22 -78,-64 -32,-52" fill="#fde047" stroke="#7f1d1d" stroke-width="6" stroke-linejoin="round"/>
-        <text x="0" y="15" text-anchor="middle" font-size="50" font-weight="900" fill="#b91c1c" stroke="#fff7cc" stroke-width="2" paint-order="stroke" letter-spacing="-2">출동!!</text>
-      </g>
-    </g>
-
-    <!-- ===== BOMB CART ===== -->
-    <g>
-      <ellipse cx="724" cy="432" rx="196" ry="16" fill="rgba(0,0,0,.5)"/>
-    </g>
-    <!-- wheels (spin) -->
-    <g>
-      <g class="wheel">
-        <circle cx="640" cy="396" r="36" fill="#0f172a" stroke="#64748b" stroke-width="7"/>
-        <line x1="612" y1="396" x2="668" y2="396" stroke="#64748b" stroke-width="6"/>
-        <line x1="640" y1="368" x2="640" y2="424" stroke="#64748b" stroke-width="6"/>
-      </g>
-      <circle cx="640" cy="396" r="11" fill="#94a3b8" stroke="#0f172a" stroke-width="2.5"/>
-      <g class="wheel">
-        <circle cx="838" cy="396" r="32" fill="#0f172a" stroke="#64748b" stroke-width="7"/>
-        <line x1="814" y1="396" x2="862" y2="396" stroke="#64748b" stroke-width="6"/>
-        <line x1="838" y1="372" x2="838" y2="420" stroke="#64748b" stroke-width="6"/>
-      </g>
-      <circle cx="838" cy="396" r="10" fill="#94a3b8" stroke="#0f172a" stroke-width="2.5"/>
-    </g>
-    <!-- cart body -->
-    <path d="M556 330 L604 392 L856 392 L902 330 Z" fill="#334155" stroke="#020617" stroke-width="4" stroke-linejoin="round"/>
-    <rect x="548" y="322" width="362" height="16" rx="8" fill="#475569" stroke="#020617" stroke-width="3"/>
-    <rect x="606" y="376" width="250" height="8" rx="3" fill="#f59e0b" opacity=".9"/>
-    <text x="730" y="364" text-anchor="middle" font-size="21" font-weight="900" fill="#fde68a" stroke="#0b0e14" stroke-width="4" paint-order="stroke" letter-spacing="1">폭탄 카트</text>
-    <!-- bombs in the cart -->
-    <g>
-      <circle cx="630" cy="292" r="44" fill="#111827" stroke="#475569" stroke-width="4"/>
-      <path d="M604 274 Q616 256 640 258" stroke="#94a3b8" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-      <circle cx="724" cy="274" r="50" fill="#111827" stroke="#475569" stroke-width="4"/>
-      <path d="M694 254 Q708 232 736 234" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <circle cx="818" cy="294" r="42" fill="#111827" stroke="#475569" stroke-width="4"/>
-      <path d="M794 278 Q804 262 824 262" stroke="#94a3b8" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <!-- star emblem on middle bomb -->
-      <text x="724" y="292" text-anchor="middle" font-size="30" font-weight="900" fill="#f59e0b">💥</text>
-      <!-- fuse + spark on cart -->
-      <path d="M742 228 Q752 212 766 216" stroke="#fde68a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <g class="spark" transform="translate(768, 214)">
-        <circle r="6" fill="#fffbe6"/>
-        <polygon points="0,-15 4,-5 15,0 4,5 0,15 -4,5 -15,0 -4,-5" fill="#fde047"/>
-      </g>
-      <!-- dynamite bundle at the rim -->
-      <g transform="translate(868, 330) rotate(14)">
-        <rect x="-9" y="-34" width="18" height="40" rx="5" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
-        <rect x="5" y="-30" width="18" height="40" rx="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
-        <rect x="-9" y="-18" width="32" height="7" fill="#fde047" opacity=".9"/>
-      </g>
-      <!-- pennant flag -->
-      <line x1="884" y1="322" x2="884" y2="188" stroke="#94a3b8" stroke-width="5"/>
-      <polygon points="884,188 952,204 884,224" fill="#f97316" stroke="#7c2d12" stroke-width="3" stroke-linejoin="round"/>
-      <text x="908" y="211" text-anchor="middle" font-size="14" font-weight="900" fill="#fff7cc">원샷</text>
-    </g>
-    <!-- dust puffs behind -->
-    <g class="smoke-cloud" opacity=".55">
-      <circle cx="522" cy="414" r="26" fill="#cbd5e1"/>
-      <circle cx="486" cy="428" r="18" fill="#e2e8f0"/>
-      <circle cx="556" cy="430" r="14" fill="#94a3b8"/>
-    </g>
-
-    <!-- foreground cone -->
-    <polygon points="66,432 86,432 79,392 73,392" fill="#f97316" stroke="#0b0e14" stroke-width="2.5"/>
-    <rect x="71" y="410" width="11" height="5" fill="#fff7ed"/>
-    <rect width="960" height="540" fill="url(#c2Vig)"/>
-  </g>
-</svg>
+          <img class="cut-art kb-b" src="assets/demolition/cut2_crew.webp" width="960" height="540" alt="컷 2: 폭탄 카트를 밀고 달려가는 꼬마 철거반 대원" draggable="false" />
+          <div class="cut-grade grade-2" aria-hidden="true"></div>
         </div>
         <div class="scene-layer" id="cutScene-3">
-<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="컷 3: 붉은 약점 기둥을 스캔하고 조준하는 장면">
-  <defs>
-    <radialGradient id="c3Bg" cx="62%" cy="52%" r="72%">
-      <stop offset="0%" stop-color="#0f2540"/>
-      <stop offset="55%" stop-color="#081120"/>
-      <stop offset="100%" stop-color="#04070f"/>
-    </radialGradient>
-    <pattern id="c3Grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0 H0 V40" fill="none" stroke="#1d4ed8" stroke-opacity=".22" stroke-width="1"/>
-    </pattern>
-    <linearGradient id="c3Scan" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#7dd3fc" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="c3Red" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ef4444" stop-opacity=".85"/>
-      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="c3Hazard" width="24" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
-      <rect width="24" height="13" fill="#0b0e14"/>
-      <rect width="12" height="13" fill="#ef4444"/>
-    </pattern>
-    <radialGradient id="c3Vig" cx="50%" cy="50%" r="72%">
-      <stop offset="0%" stop-color="#02040a" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#02040a" stop-opacity=".6"/>
-    </radialGradient>
-  </defs>
-
-  <g class="zoom-punch">
-    <rect width="960" height="540" fill="url(#c3Bg)"/>
-    <rect width="960" height="540" fill="url(#c3Grid)"/>
-    <rect x="0" y="0" width="960" height="10" fill="url(#c3Hazard)" opacity=".85"/>
-    <rect x="0" y="530" width="960" height="10" fill="url(#c3Hazard)" opacity=".85"/>
-    <text x="480" y="62" text-anchor="middle" font-size="24" font-weight="900" fill="#7dd3fc" letter-spacing="6" class="blink">SCANNING…</text>
-
-    <!-- ===== STRUCTURAL SKELETON (right) ===== -->
-    <g>
-      <g fill="#182b45" stroke="#3b5b86" stroke-width="2">
-        <rect x="520" y="152" width="360" height="16" rx="3"/>
-        <rect x="520" y="248" width="360" height="14" rx="3"/>
-        <rect x="520" y="344" width="360" height="14" rx="3"/>
-        <rect x="520" y="426" width="360" height="16" rx="3"/>
-      </g>
-      <!-- normal pillars -->
-      <g fill="#2b3f5c" stroke="#54739c" stroke-width="2.5">
-        <rect x="542" y="160" width="34" height="274"/>
-        <rect x="634" y="160" width="34" height="274"/>
-        <rect x="816" y="160" width="34" height="274"/>
-      </g>
-      <!-- weak pillar glow -->
-      <circle cx="726" cy="300" r="130" fill="url(#c3Red)" opacity=".5" class="pulse-glow"/>
-      <!-- weak pillar (red) -->
-      <rect x="708" y="160" width="36" height="274" fill="#ef4444" stroke="#fecaca" stroke-width="3"/>
-      <rect x="708" y="160" width="12" height="274" fill="#fca5a5" opacity=".55"/>
-      <path d="M716 190 L736 214 L718 236 M734 260 L714 286 L736 310 M718 336 L738 360 L716 384" stroke="#7f1d1d" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <!-- target ping -->
-      <g transform="translate(726, 300)">
-        <circle class="target-ping" r="92" fill="none" stroke="#fde047" stroke-width="4"/>
-      </g>
-      <!-- reticle -->
-      <g transform="translate(726, 300)">
-        <circle class="reticle-spin" r="88" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="16 12"/>
-        <circle r="66" fill="none" stroke="#fde047" stroke-width="2" opacity=".65"/>
-        <line x1="-104" y1="0" x2="-60" y2="0" stroke="#fde047" stroke-width="3.5"/>
-        <line x1="60" y1="0" x2="104" y2="0" stroke="#fde047" stroke-width="3.5"/>
-        <line x1="0" y1="-124" x2="0" y2="-80" stroke="#fde047" stroke-width="3.5"/>
-        <line x1="0" y1="80" x2="0" y2="124" stroke="#fde047" stroke-width="3.5"/>
-      </g>
-      <text x="726" y="204" text-anchor="middle" font-size="18" font-weight="900" fill="#fde047" letter-spacing="4" class="blink">LOCK ON</text>
-
-      <!-- callout -->
-      <g transform="translate(534, 84)">
-        <rect x="0" y="0" width="276" height="58" rx="10" fill="rgba(12,18,32,.94)" stroke="#ef4444" stroke-width="3"/>
-        <text x="14" y="24" font-size="17" font-weight="900" fill="#fca5a5">⚠ 약점 기둥 포착!</text>
-        <text x="14" y="45" font-size="12" font-weight="800" fill="#cbd5e1">집중 공격 1곳 · 여기만 무너뜨려라</text>
-        <path d="M276 32 L304 34 L322 30" stroke="#ef4444" stroke-width="3" fill="none"/>
-      </g>
-
-      <!-- scan sweep -->
-      <g transform="translate(520, 0)">
-        <g class="scan-sweep">
-          <rect x="-26" y="150" width="52" height="296" fill="url(#c3Scan)"/>
-          <line x1="0" y1="150" x2="0" y2="446" stroke="#7dd3fc" stroke-width="2" opacity=".85"/>
-        </g>
-      </g>
-    </g>
-
-    <!-- ===== LEFT SCANNER PANEL ===== -->
-    <g transform="translate(68, 96)">
-      <rect x="0" y="0" width="292" height="332" rx="14" fill="rgba(8,16,30,.93)" stroke="#38bdf8" stroke-opacity=".55" stroke-width="2"/>
-      <text x="18" y="34" font-size="17" font-weight="900" fill="#7dd3fc" letter-spacing="1">철거 스캐너 v5</text>
-      <line x1="18" y1="46" x2="274" y2="46" stroke="#1e3a5f" stroke-width="2"/>
-      <text x="18" y="76" font-size="13" font-weight="800" fill="#cbd5e1">대상 · 낡은 고층 빌딩</text>
-      <text x="18" y="104" font-size="13" font-weight="800" fill="#cbd5e1">탄약 · 단 몇 발</text>
-      <g transform="translate(16, 118)">
-        <circle cx="14" cy="14" r="10" fill="#ef4444" stroke="#fecaca" stroke-width="2"/>
-        <line x1="7" y1="21" x2="21" y2="7" stroke="#fecaca" stroke-width="2.5"/>
-        <path d="M14 4 Q18 0 22 3" stroke="#fde047" stroke-width="2.5" fill="none"/>
-        <circle cx="46" cy="14" r="10" fill="#ef4444" stroke="#fecaca" stroke-width="2"/>
-        <line x1="39" y1="21" x2="53" y2="7" stroke="#fecaca" stroke-width="2.5"/>
-        <path d="M46 4 Q50 0 54 3" stroke="#fde047" stroke-width="2.5" fill="none"/>
-        <circle cx="78" cy="14" r="10" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4 3"/>
-      </g>
-      <!-- radar -->
-      <g transform="translate(146, 240)">
-        <circle r="72" fill="#071325" stroke="#38bdf8" stroke-opacity=".6" stroke-width="2"/>
-        <circle r="46" fill="none" stroke="#38bdf8" stroke-opacity=".3" stroke-width="1.5"/>
-        <circle r="20" fill="none" stroke="#38bdf8" stroke-opacity=".3" stroke-width="1.5"/>
-        <line x1="-72" y1="0" x2="72" y2="0" stroke="#38bdf8" stroke-opacity=".3" stroke-width="1.5"/>
-        <line x1="0" y1="-72" x2="0" y2="72" stroke="#38bdf8" stroke-opacity=".3" stroke-width="1.5"/>
-        <g class="radar-sweep">
-          <circle r="72" fill="none" stroke="none"/>
-          <path d="M0 0 L0 -72 A72 72 0 0 1 51 -51 Z" fill="#38bdf8" opacity=".4"/>
-        </g>
-        <circle cx="30" cy="-22" r="5.5" fill="#ef4444" class="blink"/>
-      </g>
-      <text x="18" y="314" font-size="12.5" font-weight="800" fill="#94a3b8">스캔 중… 약점 반응 감지</text>
-    </g>
-
-    <rect width="960" height="540" fill="url(#c3Vig)"/>
-  </g>
-</svg>
+          <img class="cut-art kb-c" src="assets/demolition/cut3_target.webp" width="960" height="540" alt="컷 3: 붉은 약점 조준선이 비치는 건물의 콘크리트 기둥" draggable="false" />
+          <div class="cut-grade grade-3" aria-hidden="true"></div>
+          <div class="hud-scanlines" aria-hidden="true"></div>
+          <div class="hud-sweep" aria-hidden="true"></div>
+          <div class="hud-corners" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+          <div class="hud-lock" aria-hidden="true"><span class="hud-dot"></span>WEAK POINT · LOCK ON</div>
         </div>
         <div class="scene-layer" id="cutScene-4">
-<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="컷 4: 쾅!! 폭발과 함께 원샷 철거반 타이틀이 등장한다">
-  <defs>
-    <radialGradient id="c4Bg" cx="50%" cy="44%" r="64%">
-      <stop offset="0%" stop-color="#fde047"/>
-      <stop offset="22%" stop-color="#f97316"/>
-      <stop offset="52%" stop-color="#991b1b"/>
-      <stop offset="100%" stop-color="#12060a"/>
-    </radialGradient>
-    <radialGradient id="c4Core" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fffdf0"/>
-      <stop offset="45%" stop-color="#fef08a" stop-opacity=".9"/>
-      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="c4Hazard" width="24" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
-      <rect width="24" height="13" fill="#0b0e14"/>
-      <rect width="12" height="13" fill="#fbbf24"/>
-    </pattern>
-  </defs>
-
-  <rect width="960" height="540" fill="#140709"/>
-  <!-- spinning speed lines -->
-  <g class="spin-lines" opacity=".55">
-    <polygon points="480,280 420,-120 540,-120" fill="#dc2626"/>
-    <polygon points="480,280 760,-90 860,-20" fill="#991b1b"/>
-    <polygon points="480,280 1040,120 1040,230" fill="#f97316"/>
-    <polygon points="480,280 1040,360 980,470" fill="#991b1b"/>
-    <polygon points="480,280 720,660 600,660" fill="#dc2626"/>
-    <polygon points="480,280 340,660 220,660" fill="#991b1b"/>
-    <polygon points="480,280 -80,440 -80,320" fill="#f97316"/>
-    <polygon points="480,280 -80,180 -20,70" fill="#991b1b"/>
-    <polygon points="480,280 120,-90 240,-120" fill="#dc2626"/>
-  </g>
-  <rect width="960" height="540" fill="url(#c4Bg)" opacity=".82"/>
-
-  <!-- ground dust clouds -->
-  <g class="smoke-cloud">
-    <ellipse cx="480" cy="464" rx="424" ry="34" fill="#475569" opacity=".7"/>
-    <circle cx="186" cy="448" r="40" fill="#64748b" opacity=".82"/>
-    <circle cx="284" cy="436" r="34" fill="#94a3b8" opacity=".6"/>
-    <circle cx="704" cy="440" r="36" fill="#64748b" opacity=".82"/>
-    <circle cx="794" cy="452" r="34" fill="#94a3b8" opacity=".6"/>
-    <circle cx="480" cy="436" r="38" fill="#94a3b8" opacity=".42"/>
-  </g>
-
-  <!-- explosion star -->
-  <g transform="translate(480, 214) scale(.9)">
-    <g class="pop-in">
-      <polygon points="0,-186 44,-96 140,-140 100,-48 200,-10 110,44 156,128 60,96 14,178 -30,92 -128,132 -90,42 -196,4 -104,-46 -150,-132 -56,-100" fill="#f97316" stroke="#7f1d1d" stroke-width="7" stroke-linejoin="round"/>
-      <polygon points="0,-140 34,-74 104,-104 76,-36 148,-8 82,34 116,96 46,72 10,132 -22,68 -94,98 -66,30 -144,2 -78,-34 -110,-98 -42,-74" fill="#fde047" stroke="#b45309" stroke-width="4" stroke-linejoin="round"/>
-      <circle r="46" fill="url(#c4Core)"/>
-    </g>
-  </g>
-
-  <!-- shock rings -->
-  <g transform="translate(480, 252)">
-    <circle class="ring" r="128" fill="none" stroke="#fde047" stroke-width="8"/>
-    <circle class="ring ring2" r="128" fill="none" stroke="#fff7cc" stroke-width="5"/>
-  </g>
-
-  <!-- flying debris -->
-  <g transform="translate(480, 240)">
-    <g class="deb-fly" style="--dx:-270px;--dy:-140px;--rot:-300deg"><rect x="-20" y="-14" width="40" height="28" fill="#94a3b8" stroke="#0b0e14" stroke-width="2.5"/></g>
-    <g class="deb-fly" style="--dx:-340px;--dy:-24px;--rot:-220deg"><rect x="-17" y="-12" width="34" height="24" fill="#fbbf24" stroke="#0b0e14" stroke-width="2.5"/></g>
-    <g class="deb-fly" style="--dx:-190px;--dy:-226px;--rot:-260deg"><rect x="-14" y="-14" width="30" height="28" fill="#cbd5e1" stroke="#0b0e14" stroke-width="2.5"/></g>
-    <g class="deb-fly" style="--dx:238px;--dy:-188px;--rot:280deg"><rect x="-19" y="-12" width="38" height="26" fill="#94a3b8" stroke="#0b0e14" stroke-width="2.5"/></g>
-    <g class="deb-fly" style="--dx:350px;--dy:-54px;--rot:240deg"><rect x="-15" y="-14" width="31" height="27" fill="#f97316" stroke="#0b0e14" stroke-width="2.5"/></g>
-    <g class="deb-fly" style="--dx:300px;--dy:56px;--rot:200deg"><rect x="-18" y="-11" width="35" height="23" fill="#64748b" stroke="#0b0e14" stroke-width="2.5"/></g>
-    <g class="deb-fly" style="--dx:-310px;--dy:64px;--rot:-180deg"><rect x="-15" y="-12" width="31" height="24" fill="#cbd5e1" stroke="#0b0e14" stroke-width="2.5"/></g>
-    <g class="deb-fly" style="--dx:110px;--dy:-256px;--rot:320deg"><rect x="-13" y="-13" width="26" height="26" fill="#fde047" stroke="#0b0e14" stroke-width="2.5"/></g>
-    <g class="deb-fly" style="--dx:-120px;--dy:120px;--rot:-240deg"><rect x="-16" y="-11" width="32" height="22" fill="#94a3b8" stroke="#0b0e14" stroke-width="2.5"/></g>
-    <g class="deb-fly" style="--dx:70px;--dy:130px;--rot:260deg"><rect x="-14" y="-11" width="28" height="22" fill="#475569" stroke="#0b0e14" stroke-width="2.5"/></g>
-  </g>
-
-  <!-- 쾅!! comic text -->
-  <g transform="translate(160, 148) rotate(-9)">
-    <g class="slam-in">
-      <text x="0" y="0" text-anchor="middle" font-size="118" font-weight="900" fill="#ef4444" stroke="#1b0f08" stroke-width="26" paint-order="stroke" letter-spacing="-4">쾅!!</text>
-      <text x="0" y="0" text-anchor="middle" font-size="118" font-weight="900" fill="#fde047" stroke="#7f1d1d" stroke-width="6" paint-order="stroke" letter-spacing="-4">쾅!!</text>
-    </g>
-  </g>
-
-  <!-- Title slam -->
-  <g transform="translate(480, 344)">
-    <g class="slam-in">
-      <rect x="-322" y="-72" width="644" height="92" rx="18" fill="rgba(10,7,16,.85)" stroke="#fbbf24" stroke-width="4"/>
-      <text x="-22" y="6" text-anchor="middle" font-size="70" font-weight="900" fill="#fde047" stroke="#1b0f08" stroke-width="12" paint-order="stroke" letter-spacing="-2">원샷 철거반!</text>
-      <g transform="translate(270, -40) rotate(6)">
-        <rect x="-30" y="-21" width="60" height="42" rx="10" fill="#f59e0b" stroke="#1b0f08" stroke-width="3"/>
-        <text x="0" y="8" text-anchor="middle" font-size="22" font-weight="900" fill="#1b0f08">v5</text>
-      </g>
-      <rect x="-176" y="30" width="352" height="36" rx="18" fill="rgba(10,7,16,.84)" stroke="#f59e0b" stroke-width="2"/>
-      <text x="0" y="55" text-anchor="middle" font-size="20" font-weight="900" fill="#fef3c7">한 방에 무너뜨리는 쾌감!</text>
-    </g>
-  </g>
-
-  <!-- corner hazard tapes -->
-  <polygon points="0,0 120,0 0,70" fill="url(#c4Hazard)" opacity=".85"/>
-  <polygon points="960,540 840,540 960,470" fill="url(#c4Hazard)" opacity=".85"/>
-</svg>
+          <img class="cut-art kb-d" src="assets/demolition/cut4_hero.webp" width="960" height="540" alt="컷 4: 폭발과 함께 등장하는 원샷 철거반 v6" draggable="false" />
+          <div class="cut-grade grade-4" aria-hidden="true"></div>
+          <div class="slam-bang" aria-hidden="true"><span>쾅!!</span></div>
+          <div class="slam-title">
+            <div class="slam-title-in">
+              <div class="slam-title-bar"><span class="st-name">원샷 철거반!</span><span class="st-ver">v6</span></div>
+              <div class="slam-tag">한 방에 무너뜨리는 쾌감!</div>
+            </div>
+          </div>
         </div>
 
         <div class="subtitle-box" id="cinemaSubtitle"><span class="subtitle-speaker">반장</span>"오늘 철거할 건물은… 바로 저거다! 금이 간 낡은 고층 빌딩, 한 방이면 끝난다!"</div>
@@ -1295,7 +700,7 @@
   <section id="screenGame" class="screen">
   <div class="top">
     <div class="top-left">
-      <span style="color:var(--orange);font-size:16px;">🧨 원샷 철거반 v5</span>
+      <span style="color:var(--orange);font-size:16px;">🧨 원샷 철거반 v6</span>
       <span id="hStage" style="color:#e2e8f0;">Stage 1</span>
     </div>
     <div class="top-right">
@@ -1782,6 +1187,12 @@
     enterGame(pendingStage);
   }
 
+
+  // v6: 스테이지 배경 일러스트 (로드 실패 시 기존 실루엣으로 자연 폴백)
+  const bgImg = new Image();
+  let bgReady = false;
+  bgImg.onload = () => { bgReady = true; };
+  bgImg.src = 'assets/demolition/stage_bg.webp';
 
   const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
   let W = 0, H = 0, groundY = 0, dpr = 1;
@@ -2346,11 +1757,28 @@
       shake *= 0.85;
       ctx.save(); ctx.translate(sx, sy);
 
-      ctx.fillStyle = 'rgba(15,23,42,0.45)';
-      for(let i = 0; i < 12; i++){
-        const bx = i * (W / 11);
-        const bh = 60 + ((i * 53) % 110);
-        ctx.fillRect(bx, groundY - bh, W / 12, bh);
+      if(bgReady && bgImg.naturalWidth > 0){
+        // v6: 해 질 녘 도시 스카이라인 배경 (cover-fit, 지평선을 바닥 가까이에 두고 위쪽 하늘을 잘라냄)
+        const iw = bgImg.naturalWidth, ih = bgImg.naturalHeight;
+        const sc = Math.max(W / iw, H / ih);
+        const dw = iw * sc, dh = ih * sc;
+        const dx = (W - dw) * 0.5;
+        const dy = H - dh - Math.min(26, H * 0.045);
+        ctx.drawImage(bgImg, dx, dy, dw, dh);
+        // 어두운 대기 틴트로 보호 건물·약점 기둥·폭탄이 또렷하게 보이도록 대비를 확보합니다.
+        const bgG = ctx.createLinearGradient(0, 0, 0, H);
+        bgG.addColorStop(0, 'rgba(7,9,22,0.46)');
+        bgG.addColorStop(0.5, 'rgba(10,10,24,0.20)');
+        bgG.addColorStop(1, 'rgba(8,7,18,0.42)');
+        ctx.fillStyle = bgG;
+        ctx.fillRect(0, 0, W, H);
+      } else {
+        ctx.fillStyle = 'rgba(15,23,42,0.45)';
+        for(let i = 0; i < 12; i++){
+          const bx = i * (W / 11);
+          const bh = 60 + ((i * 53) % 110);
+          ctx.fillRect(bx, groundY - bh, W / 12, bh);
+        }
       }
 
       const lineY = groundY - (H * 0.23);

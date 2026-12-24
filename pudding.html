@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>누가 내 푸딩 먹었어? v3 — 시네마틱 에디션</title>
+<title>누가 내 푸딩 먹었어? v4 — 일러스트 에디션</title>
+<link rel="icon" href="data:," />
 <style>
   :root {
     --bg: #12101a;
@@ -729,13 +730,153 @@
     .btn-share { min-height: 54px; font-size: 15.5px; }
     .clue-toast { padding: 8px 12px; }
   }
+  /* ===================== V4: 일러스트 에디션 ===================== */
+  /* -- 타이틀 히어로 아트 -- */
+  .title-art {
+    position: relative; width: 100%; max-width: 560px; margin: 0 auto 12px;
+    aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden;
+    border: 2px solid rgba(251, 191, 36, 0.6); background: #1b1430;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.6), 0 0 30px rgba(251,191,36,0.18);
+  }
+  .title-art-img { width: 100%; height: 100%; object-fit: cover; display: block; animation: titlePan 9s ease-in-out infinite alternate; }
+  @keyframes titlePan { from { transform: scale(1.03); } to { transform: scale(1.12) translate3d(-1.5%, -1%, 0); } }
+  .title-art-shade { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(15,10,30,0.30) 0%, rgba(15,10,30,0) 32%, rgba(15,10,30,0.55) 62%, rgba(13,9,26,0.95) 100%); }
+  .title-art-badge { position: absolute; left: 10px; top: 10px; background: rgba(15,10,30,0.72); border: 1px solid rgba(251,191,36,0.65); color: #fde68a;
+    padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.2px; backdrop-filter: blur(3px); }
+  .title-art-text { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }
+  .title-art-text .hero-title { margin: 0; font-size: clamp(23px, 6vw, 42px); filter: drop-shadow(0 4px 10px rgba(0,0,0,0.85)); }
+  .title-art-ver { font-size: 11px; font-weight: 900; color: #fef08a; background: rgba(124,45,18,0.82); border: 1px solid rgba(254,240,138,0.55); padding: 2px 10px; border-radius: 999px; letter-spacing: 0.3px; }
+
+  .title-lineup { display: flex; justify-content: center; gap: clamp(10px, 3.6vw, 28px); margin: 2px 0 16px; }
+  .lineup-item { display: flex; flex-direction: column; align-items: center; gap: 5px; width: clamp(54px, 17vw, 78px); font-size: 11.5px; font-weight: 800; color: #e4e4e7; }
+  .lineup-face { width: clamp(50px, 15.5vw, 70px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #1b162b;
+    border: 2.5px solid rgba(251, 191, 36, 0.7); box-shadow: 0 6px 16px rgba(0,0,0,0.45); }
+  .lineup-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lineup-item span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* -- 시네마틱 컷: 일러스트 레이어 (cover-fit 16:9 프레임 + 핫스팟 %) -- */
+  .cinema-viewport { container-type: size; }
+  .art-frame {
+    position: absolute; left: 50%; top: 50%; width: 100%; aspect-ratio: 16 / 9;
+    transform: translate(-50%, -50%); overflow: hidden; background: #0a0a12;
+  }
+  @supports (width: 100cqw) {
+    .art-frame { width: max(100cqw, calc(100cqh * 16 / 9)); }
+  }
+  .cut-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+  .kb-a { transform-origin: 65% 42%; animation: kbA 6.4s ease-out forwards; }
+  @keyframes kbA { from { transform: scale(1.02); } to { transform: scale(1.13); } }
+  .kb-b { transform-origin: 68% 36%; animation: kbB 6.8s ease-out forwards; }
+  @keyframes kbB { from { transform: scale(1.11); } to { transform: scale(1.02); } }
+  .kb-c { transform-origin: 50% 58%; animation: kbC 6s ease-out forwards; }
+  @keyframes kbC { from { transform: scale(1.02); } to { transform: scale(1.12); } }
+  .kb-d { transform-origin: 50% 46%; animation: kbD 6.6s ease-out forwards; }
+  @keyframes kbD { from { transform: scale(1.02); } to { transform: scale(1.11); } }
+  .cut-grade { position: absolute; inset: 0; pointer-events: none; }
+  .grade-warm { background: radial-gradient(ellipse at 65% 42%, rgba(255,214,102,0.26) 0%, rgba(255,190,80,0.06) 30%, rgba(0,0,0,0) 58%), linear-gradient(180deg, rgba(12,8,24,0.22) 0%, rgba(12,8,24,0) 24%, rgba(12,8,24,0.42) 100%); animation: gradeGlow 2.4s ease-in-out infinite alternate; }
+  @keyframes gradeGlow { from { opacity: 0.6; } to { opacity: 1; } }
+  .grade-cold { background: radial-gradient(ellipse at 68% 35%, rgba(103,232,249,0.20) 0%, rgba(8,145,178,0.05) 34%, rgba(2,6,23,0) 62%), linear-gradient(180deg, rgba(2,6,23,0.30) 0%, rgba(2,6,23,0) 30%, rgba(2,6,23,0.5) 100%); }
+  .grade-alert { background: radial-gradient(circle at 50% 44%, rgba(255,255,255,0) 34%, rgba(220,38,38,0.42) 100%); animation: alertPulse 0.8s ease-in-out infinite alternate; }
+  @keyframes alertPulse { from { opacity: 0.45; } to { opacity: 1; } }
+  .grade-role { background: radial-gradient(ellipse at 50% 46%, rgba(9,7,18,0.22) 0%, rgba(9,7,18,0.66) 68%, rgba(9,7,18,0.86) 100%); }
+  .cut-overlays { position: absolute; inset: 0; }
+
+  /* -- 숨은 증거 핫스팟 (HTML 오버레이, 터치 영역 >= 48px) -- */
+  .clue-hotspot {
+    position: absolute; left: var(--x); top: var(--y);
+    width: clamp(48px, 10%, 96px); aspect-ratio: 1; min-width: 48px;
+    transform: translate(-50%, -50%); padding: 0; border: none; background: transparent;
+    pointer-events: none; cursor: pointer; z-index: 8; -webkit-tap-highlight-color: transparent;
+  }
+  .scene-layer.active .clue-hotspot { pointer-events: auto; }
+  .clue-ring { position: absolute; inset: 4%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(253,224,71,0.55) 0%, rgba(253,224,71,0.28) 45%, rgba(253,224,71,0) 72%);
+    border: 2px solid rgba(254,240,138,0.85); box-shadow: 0 0 18px rgba(253,224,71,0.65);
+    animation: clueRing 1.15s ease-in-out infinite alternate; }
+  @keyframes clueRing { from { opacity: 0.35; transform: scale(0.84); } to { opacity: 1; transform: scale(1.12); } }
+  .clue-art { position: absolute; inset: 12%; display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.65)); }
+  .clue-art svg { width: 100%; height: 100%; display: block; }
+  .clue-spark { position: absolute; color: #fef08a; text-shadow: 0 0 8px #f59e0b, 0 0 16px #fde047; font-size: clamp(14px, 2.8vw, 24px); line-height: 1; pointer-events: none;
+    animation: clueSpark 0.8s ease-in-out infinite alternate; }
+  .clue-spark.sp1 { right: -4%; top: -12%; }
+  .clue-spark.sp2 { left: -8%; bottom: 2%; font-size: clamp(10px, 2vw, 17px); animation-delay: 0.25s; }
+  @keyframes clueSpark { from { opacity: 0.55; transform: scale(0.8) rotate(-10deg); } to { opacity: 1; transform: scale(1.25) rotate(10deg); } }
+  .clue-check { position: absolute; inset: 18%; display: none; pointer-events: none; }
+  .clue-check svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.6)); }
+  .clue-hotspot.collected, .scene-layer.active .clue-hotspot.collected { pointer-events: none; cursor: default; }
+  .clue-hotspot.collected .clue-ring, .clue-hotspot.collected .clue-spark { animation: none; opacity: 0; }
+  .clue-hotspot.collected .clue-art { opacity: 0.25; }
+  .clue-hotspot.collected .clue-check { display: block; }
+
+  /* -- 2컷: 떨어진 범인 단서 오버레이 -- */
+  .drop-clue { position: absolute; left: var(--x); top: var(--y); width: clamp(46px, 8.4%, 80px); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; z-index: 5; }
+  .drop-glow { position: absolute; inset: -26%; border-radius: 50%; background: radial-gradient(circle, rgba(254,240,138,0.6) 0%, rgba(251,191,36,0.24) 46%, rgba(251,191,36,0) 72%); animation: glintPulse 0.85s ease-in-out infinite alternate; }
+  .drop-mount { position: absolute; inset: 6%; display: flex; align-items: center; justify-content: center; background: rgba(15,23,42,0.55); border: 2px solid rgba(254,240,138,0.85); border-radius: 50%; box-shadow: 0 0 16px rgba(253,224,71,0.55); }
+  .drop-mount svg { width: 72%; height: 72%; }
+  .drop-label { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); white-space: nowrap;
+    font-size: clamp(11px, 1.6vw, 13px); font-weight: 900; color: #fef08a; text-shadow: 0 2px 4px #000, 0 0 8px rgba(0,0,0,0.9); }
+
+  /* -- 3컷: 쾅 타이틀 (HTML 래퍼 + 내부 slam-in: SVG transform 덮어쓰기 버그 수정) -- */
+  .slam-title { position: absolute; left: 50%; top: 19%; transform: translate(-50%, -50%); z-index: 6; pointer-events: none; white-space: nowrap; max-width: 96%;
+    padding: clamp(3px, 0.9cqw, 9px) clamp(14px, 4cqw, 38px); border-radius: 12px;
+    background: linear-gradient(90deg, rgba(127,29,29,0) 0%, rgba(127,29,29,0.93) 10%, rgba(127,29,29,0.93) 90%, rgba(127,29,29,0) 100%);
+    border-top: 2px solid rgba(254,240,138,0.75); border-bottom: 2px solid rgba(254,240,138,0.75); }
+  .slam-title .slam-in { display: inline-block; font-size: clamp(19px, 5.2cqw, 52px); font-weight: 900; color: #fef08a;
+    text-shadow: 0 3px 0 #7f1d1d, 0 0 14px rgba(0,0,0,0.9); letter-spacing: -0.5px; }
+
+  /* -- 4컷: 역할 공개 오버레이 -- */
+  .role-reveal { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 5; box-sizing: border-box; padding-bottom: 13cqh; }
+  .role-card { display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.8cqw, 14px); width: 88%; margin-top: 3%; }
+  .role-portrait { width: clamp(76px, 20cqw, 186px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #1b162b;
+    border: 4px solid #10b981; box-shadow: 0 0 0 4px rgba(0,0,0,0.4), 0 12px 30px rgba(0,0,0,0.6), 0 0 26px rgba(16,185,129,0.45); }
+  .role-card.culprit .role-portrait { border-color: #ef4444; box-shadow: 0 0 0 4px rgba(0,0,0,0.4), 0 12px 30px rgba(0,0,0,0.6), 0 0 26px rgba(239,68,68,0.55); }
+  .role-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .role-banner { padding: clamp(5px, 1.3cqw, 12px) clamp(12px, 4.2cqw, 40px); border-radius: 14px; border: 3px solid #6ee7b7;
+    background: linear-gradient(135deg, #059669 0%, #065f46 60%, #022c22 100%); box-shadow: 0 10px 26px rgba(0,0,0,0.6); }
+  .role-card.culprit .role-banner { border-color: #fca5a5; background: linear-gradient(135deg, #dc2626 0%, #7f1d1d 60%, #450a0a 100%); }
+  .role-banner .slam-in { display: inline-block; font-size: clamp(15px, 3.5cqw, 32px); font-weight: 900; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.55); white-space: nowrap; }
+  .role-goal { font-size: clamp(10.5px, 1.95cqw, 18px); font-weight: 800; color: #a7f3d0; text-align: center; line-height: 1.35;
+    background: rgba(0,0,0,0.6); padding: 4px 12px; border-radius: 10px; }
+  .role-card.culprit .role-goal { color: #fca5a5; }
+
+  /* -- 초상화 일러스트 적용 -- */
+  .portrait-wrap { overflow: visible; }
+  .portrait-wrap .portrait-img { border-radius: 50%; }
+  .portrait-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mood-face { position: absolute; right: -6px; bottom: -4px; width: 28px; height: 28px; border-radius: 50%; background: #111827;
+    border: 1.5px solid rgba(255,255,255,0.28); display: flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.65); z-index: 2; }
+  .portrait-wrap.mood-panic { border-color: #ef4444; box-shadow: 0 0 16px rgba(239,68,68,0.6); }
+  .portrait-wrap.mood-sweat { border-color: #f59e0b; box-shadow: 0 0 12px rgba(245,158,11,0.45); }
+  .portrait-wrap.mood-cry { border-color: #f472b6; box-shadow: 0 0 12px rgba(244,114,182,0.45); }
+  .portrait-wrap.mood-smug { border-color: #a855f7; }
+  .portrait-wrap.mood-dodge { border-color: #60a5fa; }
+  .portrait-wrap.mood-angry { border-color: #ef4444; }
+
+  /* -- 귓속말 아바타 / 판결 초상화 -- */
+  .whisper-avatar-frame { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; border: 2.5px solid #a855f7; background: #1e1633; box-shadow: 0 0 20px rgba(168,85,247,0.45); }
+  .whisper-avatar-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .verdict-hero { display: flex; justify-content: center; margin: 0 0 8px; }
+  .verdict-portrait { width: 92px; height: 92px; border-radius: 50%; overflow: hidden; border: 3px solid #fbbf24; background: #1b162b;
+    box-shadow: 0 0 0 4px rgba(251,191,36,0.18), 0 10px 24px rgba(0,0,0,0.55); }
+  .verdict-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  @media (max-width: 480px) {
+    .title-art { border-radius: 14px; margin-bottom: 10px; }
+    .title-art-badge { font-size: 9.5px; padding: 2px 7px; left: 7px; top: 7px; }
+    .title-lineup { gap: 10px; margin-bottom: 12px; }
+    .mood-face { width: 24px; height: 24px; font-size: 13px; }
+    .slam-title { top: 14%; }
+  }
+
 </style>
 </head>
 <body>
 <div id="app">
   <!-- TOP BAR -->
   <div class="topbar">
-    <div class="brand">🍮 누가 내 푸딩 먹었어? <span style="font-size:11px;color:#cbd5e1;font-weight:600;">시네마틱 에디션 v3</span></div>
+    <div class="brand">🍮 누가 내 푸딩 먹었어? <span style="font-size:11px;color:#cbd5e1;font-weight:600;">일러스트 에디션 v4</span></div>
     <div class="topbar-btns">
       <button class="btn-sm" id="btnReplayIntro" onclick="replayIntro()" style="display:none;">🎬 오프닝</button>
       <button class="btn-sm" id="btnSound" onclick="toggleSound()">🔊 사운드 ON</button>
@@ -746,47 +887,25 @@
   <!-- 1. TITLE SCREEN -->
   <section id="screen-title" class="screen active">
     <div class="title-card">
-      <div class="title-badge">EPISODE 01 · 거실 식탁 가족 청문회</div>
-      <div class="title-stage">
-        <svg viewBox="0 0 240 150" width="240" height="150" class="pudding-float">
-          <defs>
-            <radialGradient id="tGlow" cx="50%" cy="55%" r="50%">
-              <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="tBody" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#fef08a"/>
-              <stop offset="100%" stop-color="#f59e0b"/>
-            </linearGradient>
-            <linearGradient id="tCaramel" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#7c2d12"/>
-              <stop offset="100%" stop-color="#451a03"/>
-            </linearGradient>
-          </defs>
-          <circle cx="120" cy="82" r="66" fill="url(#tGlow)"/>
-          <!-- Plate -->
-          <ellipse cx="120" cy="118" rx="84" ry="18" fill="#e2e8f0"/>
-          <ellipse cx="120" cy="115" rx="68" ry="12" fill="#ffffff"/>
-          <!-- Pudding body -->
-          <path d="M72 110 L86 48 Q120 38 154 48 L168 110 Q120 124 72 110 Z" fill="url(#tBody)" stroke="#d97706" stroke-width="2"/>
-          <!-- Caramel glaze -->
-          <path d="M84 52 Q120 35 156 52 Q158 68 148 70 Q138 62 132 76 Q124 64 114 75 Q102 63 92 72 Q82 67 84 52 Z" fill="url(#tCaramel)"/>
-          <!-- Gloss -->
-          <ellipse cx="104" cy="54" rx="10" ry="4" fill="#fff" opacity="0.55" transform="rotate(-14 104 54)"/>
-          <!-- Cherry -->
-          <path d="M122 36 Q132 18 144 20" stroke="#15803d" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <circle cx="120" cy="40" r="10" fill="#dc2626"/>
-          <circle cx="117" cy="37" r="3" fill="#fecaca"/>
-          <!-- Sparkles -->
-          <path d="M46 44 L49 52 L57 55 L49 58 L46 66 L43 58 L35 55 L43 52 Z" fill="#fef08a"/>
-          <path d="M192 34 L194 40 L200 42 L194 44 L192 50 L190 44 L184 42 L190 40 Z" fill="#fde047"/>
-        </svg>
+      <div class="title-art">
+        <img class="title-art-img" src="assets/pudding/cut4_title_bg.webp" width="960" height="540" alt="빛나는 무대 위 카라멜 푸딩과 돋보기 일러스트" draggable="false" />
+        <div class="title-art-shade"></div>
+        <div class="title-art-badge">EPISODE 01 · 거실 식탁 가족 청문회</div>
+        <div class="title-art-text">
+          <h1 class="hero-title">누가 내 푸딩 먹었어?!</h1>
+          <div class="title-art-ver">🍮 v4 일러스트 에디션</div>
+        </div>
       </div>
-      <h1 class="hero-title">누가 내 푸딩 먹었어?!</h1>
       <p class="hero-sub">
         엄마의 한정판 로열 카라멜 푸딩이 새벽 2시에 감쪽같이 사라졌다!<br/>
         오프닝 속 <strong>찰나의 단서</strong>를 포착하고, <strong>1클릭 4턴 눈치 싸움</strong>에서 살아남아라!
       </p>
+      <div class="title-lineup" id="titleLineup" aria-label="우리 가족 용의자 라인업">
+        <div class="lineup-item"><div class="lineup-face"><img src="assets/pudding/char_dad.webp" width="384" height="384" alt="아빠" draggable="false" /></div><span data-lineup="dad">아빠</span></div>
+        <div class="lineup-item"><div class="lineup-face"><img src="assets/pudding/char_bro.webp" width="384" height="384" alt="형" draggable="false" /></div><span data-lineup="bro">형</span></div>
+        <div class="lineup-item"><div class="lineup-face"><img src="assets/pudding/char_sis.webp" width="384" height="384" alt="동생" draggable="false" /></div><span data-lineup="sis">동생</span></div>
+        <div class="lineup-item"><div class="lineup-face"><img src="assets/pudding/char_me.webp" width="384" height="384" alt="나 (플레이어)" draggable="false" /></div><span data-lineup="me">나 (플레이어)</span></div>
+      </div>
       <div class="mode-picker" id="modePicker">
         <button class="mode-btn selected" data-mode="random" onclick="selectMode('random')">🎲 역할 랜덤</button>
         <button class="mode-btn" data-mode="innocent" onclick="selectMode('innocent')">🔍 결백 탐정</button>
@@ -831,259 +950,72 @@
 
         <div class="flash-white" id="cinemaFlash"></div>
 
-        <!-- SCENE 1: MOM STORES PUDDING -->
+        <!-- SCENE 1 (v4 일러스트): 황금빛 푸딩이 있는 주방 -->
         <div class="scene-layer" id="scene-1">
-          <svg viewBox="0 0 960 540" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="s1Wall" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#fef3c7"/>
-                <stop offset="100%" stop-color="#fde68a"/>
-              </linearGradient>
-              <linearGradient id="s1Sun" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
-                <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <g class="zoom-slow">
-              <rect width="960" height="540" fill="url(#s1Wall)"/>
-              <!-- Window + Sunbeams -->
-              <rect x="65" y="75" width="175" height="175" rx="8" fill="#bae6fd" stroke="#92400e" stroke-width="8"/>
-              <line x1="152" y1="75" x2="152" y2="250" stroke="#92400e" stroke-width="6"/>
-              <line x1="65" y1="162" x2="240" y2="162" stroke="#92400e" stroke-width="6"/>
-              <polygon points="65,250 240,250 480,540 160,540" fill="url(#s1Sun)"/>
-              <!-- Kitchen Counter -->
-              <rect x="0" y="395" width="960" height="145" fill="#d97706"/>
-              <rect x="0" y="388" width="960" height="16" fill="#fffbeb"/>
-              <!-- Open Fridge on Right -->
-              <rect x="610" y="80" width="230" height="360" rx="16" fill="#e2e8f0" stroke="#94a3b8" stroke-width="5"/>
-              <rect x="628" y="102" width="194" height="316" rx="8" fill="#ecfeff"/>
-              <line x1="628" y1="196" x2="822" y2="196" stroke="#67e8f9" stroke-width="6"/>
-              <line x1="628" y1="294" x2="822" y2="294" stroke="#67e8f9" stroke-width="6"/>
-              <!-- Open Door -->
-              <polygon points="840,80 935,108 935,415 840,440" fill="#cbd5e1" stroke="#94a3b8" stroke-width="4"/>
-              <!-- Pudding glowing on top shelf -->
-              <circle cx="725" cy="156" r="46" fill="#fde047" opacity="0.45"/>
-              <ellipse cx="725" cy="184" rx="40" ry="9" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
-              <path d="M697 180 L705 144 Q725 137 745 144 L753 180 Q725 188 697 180 Z" fill="#facc15" stroke="#d97706" stroke-width="2"/>
-              <path d="M704 146 Q725 135 746 146 Q742 158 732 156 Q725 164 716 155 Q707 159 704 146 Z" fill="#7c2d12"/>
-              <circle cx="725" cy="138" r="6" fill="#dc2626"/>
-              <!-- Milk & Eggs on lower shelf -->
-              <rect x="652" y="232" width="38" height="58" rx="4" fill="#38bdf8"/>
-              <rect x="652" y="250" width="38" height="22" fill="#fff"/>
-              <ellipse cx="755" cy="276" rx="28" ry="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-              <!-- Happy Mom Character -->
-              <g transform="translate(330, 125)">
-                <!-- Hair back -->
-                <circle cx="110" cy="86" r="66" fill="#451a03"/>
-                <circle cx="165" cy="52" r="24" fill="#451a03"/>
-                <!-- Body / Apron -->
-                <path d="M44 265 Q52 162 110 162 Q168 162 176 265 Z" fill="#fb7185"/>
-                <path d="M68 265 L75 180 L145 180 L152 265 Z" fill="#fff1f2"/>
-                <!-- Ribbon Box in hand -->
-                <rect x="135" y="198" width="76" height="54" rx="8" fill="#fef08a" stroke="#d97706" stroke-width="3"/>
-                <line x1="173" y1="198" x2="173" y2="252" stroke="#ef4444" stroke-width="7"/>
-                <line x1="135" y1="225" x2="211" y2="225" stroke="#ef4444" stroke-width="7"/>
-                <!-- Face -->
-                <circle cx="110" cy="100" r="52" fill="#fed7aa"/>
-                <path d="M58 92 Q84 44 162 84 Q142 32 108 34 Q68 36 58 92 Z" fill="#451a03"/>
-                <!-- Happy eyes -->
-                <path d="M84 96 Q94 84 104 96" stroke="#451a03" stroke-width="4" fill="none" stroke-linecap="round"/>
-                <path d="M120 96 Q130 84 140 96" stroke="#451a03" stroke-width="4" fill="none" stroke-linecap="round"/>
-                <!-- Blush & Smile -->
-                <ellipse cx="82" cy="110" rx="9" ry="5" fill="#fb7185" opacity="0.55"/>
-                <ellipse cx="142" cy="110" rx="9" ry="5" fill="#fb7185" opacity="0.55"/>
-                <path d="M98 118 Q112 134 126 118" stroke="#9a3412" stroke-width="4" fill="none" stroke-linecap="round"/>
-              </g>
-              <!-- Dream Speech Bubble -->
-              <g transform="translate(155, 72)">
-                <ellipse cx="120" cy="60" rx="112" ry="44" fill="#ffffff" stroke="#f59e0b" stroke-width="4"/>
-                <circle cx="220" cy="102" r="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
-                <circle cx="242" cy="116" r="6" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
-                <text x="120" y="54" text-anchor="middle" fill="#92400e" font-size="17" font-weight="900">✨ 한정판 로열 푸딩 ✨</text>
-                <text x="120" y="78" text-anchor="middle" fill="#b45309" font-size="14" font-weight="700">오늘 밤 드라마 보며 먹어야지~</text>
-              </g>
-            </g>
-            <!-- V3 숨은 증거 1: 수상한 숟가락 (탭해서 줍기, 터치 영역 r=48) -->
-            <g id="clueSpot-spoon" class="clue-hotspot" transform="translate(288, 356)" onclick="event.stopPropagation(); collectClue('spoon')" role="button" aria-label="숨은 증거 줍기: 수상한 숟가락">
-              <circle class="clue-ring" r="36" fill="#fde047"/>
-              <g class="clue-art">
-                <ellipse cx="0" cy="18" rx="42" ry="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-                <ellipse cx="-6" cy="8" rx="12" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5" transform="rotate(-24 -6 8)"/>
-                <line x1="4" y1="2" x2="28" y2="-12" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
-                <circle cx="-3" cy="6" r="3.5" fill="#d97706"/>
-              </g>
-              <path class="clue-spark" d="M0 -42 L4 -32 L14 -28 L4 -24 L0 -14 L-4 -24 L-14 -28 L-4 -32 Z" fill="#fef08a" stroke="#d97706" stroke-width="1.5"/>
-              <path class="clue-spark" d="M32 -26 L34 -20 L40 -18 L34 -16 L32 -10 L30 -16 L24 -18 L30 -20 Z" fill="#fde047"/>
-              <g class="clue-check"><circle r="19" fill="#10b981" stroke="#ffffff" stroke-width="3"/><path d="M-8 0 L-2 7 L9 -6" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-              <circle class="clue-hit" r="48"/>
-            </g>
-          </svg>
+          <div class="art-frame">
+            <img class="cut-img kb-a" src="assets/pudding/cut1_fridge.webp" width="960" height="540" alt="노을빛 주방, 열린 냉장고 맨 위 칸에 반짝이는 카라멜 푸딩" draggable="false" />
+            <div class="cut-grade grade-warm"></div>
+            <div class="cut-overlays">
+              <button type="button" class="clue-hotspot" id="clueSpot-spoon" style="--x:33.5%; --y:46%;" onclick="event.stopPropagation(); collectClue('spoon')" aria-label="숨은 증거 줍기: 수상한 숟가락">
+                <span class="clue-ring" aria-hidden="true"></span>
+                <span class="clue-art" aria-hidden="true"><svg viewBox="-50 -50 100 100"><ellipse cx="0" cy="30" rx="42" ry="10" fill="#ffffff" fill-opacity="0.8" stroke="#cbd5e1" stroke-width="2.5"/><ellipse cx="-7" cy="14" rx="14" ry="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" transform="rotate(-24 -7 14)"/><line x1="6" y1="4" x2="34" y2="-18" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/><line x1="6" y1="4" x2="34" y2="-18" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/><circle cx="-4" cy="11" r="4.5" fill="#d97706"/></svg></span>
+                <span class="clue-spark sp1" aria-hidden="true">✦</span>
+                <span class="clue-spark sp2" aria-hidden="true">✦</span>
+                <span class="clue-check" aria-hidden="true"><svg viewBox="-24 -24 48 48"><circle r="19" fill="#10b981" stroke="#ffffff" stroke-width="3"/><path d="M-8 0 L-2 7 L9 -6" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <!-- SCENE 2: 02:00 AM SHADOW CULPRIT + CLUE ITEM -->
+        <!-- SCENE 2 (v4 일러스트): 새벽 2시, 텅 빈 냉장고 -->
         <div class="scene-layer" id="scene-2">
-          <svg viewBox="0 0 960 540" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="s2Beam" x1="1" y1="0.4" x2="0" y2="0.7">
-                <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.72"/>
-                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <rect width="960" height="540" fill="#070812"/>
-            <!-- Wall Clock 02:00 AM -->
-            <g transform="translate(135, 118)">
-              <circle cx="0" cy="0" r="46" fill="#1e293b" stroke="#475569" stroke-width="6"/>
-              <line x1="0" y1="0" x2="0" y2="-28" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
-              <line x1="0" y1="0" x2="21" y2="-12" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="0" cy="0" r="4" fill="#fbbf24"/>
-              <text x="0" y="70" text-anchor="middle" fill="#38bdf8" font-size="18" font-weight="900">02:00 AM</text>
-            </g>
-            <!-- Fridge Open Cyan Glow -->
-            <rect x="640" y="90" width="215" height="350" rx="14" fill="#1e293b" stroke="#334155" stroke-width="5"/>
-            <rect x="656" y="110" width="182" height="308" rx="8" fill="#cffafe"/>
-            <line x1="656" y1="204" x2="838" y2="204" stroke="#22d3ee" stroke-width="5"/>
-            <line x1="656" y1="300" x2="838" y2="300" stroke="#22d3ee" stroke-width="5"/>
-            <!-- Volumetric Light Beam -->
-            <polygon points="656,110 656,418 180,520 180,175" fill="url(#s2Beam)"/>
-            <!-- Floor -->
-            <rect x="0" y="425" width="960" height="115" fill="#0f172a"/>
-
-            <!-- Black Conan-style Shadow Culprit -->
-            <g class="shadow-creep" transform="translate(350, 130)">
-              <path d="M62 295 Q70 165 130 158 Q195 165 205 295 Z" fill="#050507"/>
-              <circle cx="132" cy="100" r="54" fill="#050507"/>
-              <!-- Glowing Evil Eyes & Grin -->
-              <polygon points="104,92 126,98 106,104" fill="#fef08a"/>
-              <polygon points="164,92 142,98 162,104" fill="#fef08a"/>
-              <path d="M114 122 Q135 136 156 118" stroke="#f8fafc" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-              <!-- Spoon action -->
-              <line x1="175" y1="190" x2="245" y2="152" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
-              <ellipse cx="250" cy="149" rx="14" ry="8" fill="#cbd5e1" transform="rotate(-24 250 149)"/>
-            </g>
-
-            <!-- Comic Slurp SFX -->
-            <g class="slurp-pop" transform="translate(360, 108)">
-              <text x="0" y="0" fill="#fde047" stroke="#000" stroke-width="6" paint-order="stroke" font-size="42" font-weight="900">후루룩— 촵!!</text>
-            </g>
-
-            <!-- Tossed Empty Cup -->
-            <g class="cup-toss" transform="translate(520, 250)">
-              <path d="M-16 -14 L16 -14 L12 16 L-12 16 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.5"/>
-              <line x1="-18" y1="-14" x2="18" y2="-14" stroke="#f8fafc" stroke-width="4"/>
-            </g>
-
-            <!-- Trash Can on Right-Bottom -->
-            <g transform="translate(740, 358)">
-              <path d="M-36 0 L36 0 L28 78 L-28 78 Z" fill="#334155" stroke="#64748b" stroke-width="4"/>
-              <line x1="-14" y1="12" x2="-10" y2="66" stroke="#1e293b" stroke-width="4"/>
-              <line x1="0" y1="12" x2="0" y2="66" stroke="#1e293b" stroke-width="4"/>
-              <line x1="14" y1="12" x2="10" y2="66" stroke="#1e293b" stroke-width="4"/>
-            </g>
-
-            <!-- GOLDEN SPARKLING CLUE ITEM NEXT TO TRASH CAN (dynamic!) -->
-            <g id="scene2ClueGroup" transform="translate(656, 348)">
-              <circle cx="0" cy="0" r="34" fill="#fde047" opacity="0.22" class="glint-pulse"/>
-              <g id="scene2ClueMount" class="glint-pulse"></g>
-              <text x="0" y="-44" text-anchor="middle" fill="#fef08a" stroke="#0b1220" stroke-width="4" paint-order="stroke" font-size="14" font-weight="900">✨ 툭! 무언가 떨어졌다…!</text>
-            </g>
-            <!-- V3 숨은 증거 2: 찢어진 포장 래퍼 (탭해서 줍기, 터치 영역 r=48) -->
-            <g id="clueSpot-wrapper" class="clue-hotspot" transform="translate(296, 384)" onclick="event.stopPropagation(); collectClue('wrapper')" role="button" aria-label="숨은 증거 줍기: 찢어진 포장 래퍼">
-              <circle class="clue-ring" r="38" fill="#fde047"/>
-              <g class="clue-art">
-                <polygon points="-34,10 -22,-14 6,-20 32,-6 28,18 -6,24" fill="#f472b6" stroke="#be185d" stroke-width="2.5"/>
-                <polygon points="-16,2 4,-10 18,4 0,14" fill="#fbcfe8" opacity="0.9"/>
-                <path d="M8 -12 Q16 -2 10 10" stroke="#be185d" stroke-width="2" fill="none" opacity="0.7"/>
-              </g>
-              <path class="clue-spark" d="M0 -46 L4 -36 L14 -32 L4 -28 L0 -18 L-4 -28 L-14 -32 L-4 -36 Z" fill="#fef08a" stroke="#d97706" stroke-width="1.5"/>
-              <path class="clue-spark" d="M-36 -22 L-34 -16 L-28 -14 L-34 -12 L-36 -6 L-38 -12 L-44 -14 L-38 -16 Z" fill="#fde047"/>
-              <g class="clue-check"><circle r="19" fill="#10b981" stroke="#ffffff" stroke-width="3"/><path d="M-8 0 L-2 7 L9 -6" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-              <circle class="clue-hit" r="48"/>
-            </g>
-          </svg>
+          <div class="art-frame">
+            <img class="cut-img kb-b" src="assets/pudding/cut2_empty.webp" width="960" height="540" alt="밤의 주방, 푸른 빛이 새어 나오는 열린 냉장고 위 텅 빈 접시와 숟가락" draggable="false" />
+            <div class="cut-grade grade-cold"></div>
+            <div class="cut-overlays">
+              <div class="drop-clue" id="scene2ClueGroup" style="--x:60%; --y:66%;" aria-hidden="true">
+                <div class="drop-glow glint-pulse"></div>
+                <div class="drop-mount" id="scene2ClueMount"></div>
+                <div class="drop-label">✨ 툭! 무언가 떨어졌다…!</div>
+              </div>
+              <button type="button" class="clue-hotspot" id="clueSpot-wrapper" style="--x:37%; --y:65%;" onclick="event.stopPropagation(); collectClue('wrapper')" aria-label="숨은 증거 줍기: 찢어진 포장 래퍼">
+                <span class="clue-ring" aria-hidden="true"></span>
+                <span class="clue-art" aria-hidden="true"><svg viewBox="-50 -50 100 100"><polygon points="-36,10 -24,-16 8,-22 36,-8 30,20 -8,26" fill="#f472b6" stroke="#be185d" stroke-width="3"/><polygon points="-18,2 4,-12 20,4 0,16" fill="#fbcfe8" opacity="0.9"/><path d="M8 -14 Q18 -2 10 12" stroke="#be185d" stroke-width="2.4" fill="none" opacity="0.7"/></svg></span>
+                <span class="clue-spark sp1" aria-hidden="true">✦</span>
+                <span class="clue-spark sp2" aria-hidden="true">✦</span>
+                <span class="clue-check" aria-hidden="true"><svg viewBox="-24 -24 48 48"><circle r="19" fill="#10b981" stroke="#ffffff" stroke-width="3"/><path d="M-8 0 L-2 7 L9 -6" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <!-- SCENE 3: DISCOVERY & MOM EXPLOSION + TITLE SLAM -->
+        <!-- SCENE 3 (v4 일러스트): 스포트라이트 가족 청문회 -->
         <div class="scene-layer" id="scene-3">
-          <svg viewBox="0 0 960 540" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
-            <rect width="960" height="540" fill="#450a0a"/>
-            <!-- Rotating Red/Black Speedlines -->
-            <g class="spin-lines" opacity="0.65">
-              <polygon points="480,270 430,-120 530,-120" fill="#dc2626"/>
-              <polygon points="480,270 760,-90 860,-20" fill="#991b1b"/>
-              <polygon points="480,270 1040,120 1040,230" fill="#dc2626"/>
-              <polygon points="480,270 1040,360 980,470" fill="#991b1b"/>
-              <polygon points="480,270 720,660 600,660" fill="#dc2626"/>
-              <polygon points="480,270 340,660 220,660" fill="#991b1b"/>
-              <polygon points="480,270 -80,440 -80,320" fill="#dc2626"/>
-              <polygon points="480,270 -80,180 -20,70" fill="#991b1b"/>
-              <polygon points="480,270 120,-90 240,-120" fill="#dc2626"/>
-            </g>
-            <!-- Left Inset: Empty Shelf + Trash Cup -->
-            <g transform="translate(55, 108)">
-              <rect x="0" y="0" width="210" height="145" rx="12" fill="#0f172a" stroke="#f8fafc" stroke-width="4"/>
-              <rect x="16" y="16" width="178" height="113" rx="6" fill="#cffafe"/>
-              <line x1="16" y1="95" x2="194" y2="95" stroke="#06b6d4" stroke-width="5"/>
-              <text x="105" y="72" text-anchor="middle" fill="#0e7490" font-size="34" font-weight="900">텅…</text>
-              <text x="105" y="122" text-anchor="middle" fill="#475569" font-size="13" font-weight="800">빈 선반 + 쓰레기통 빈 컵!</text>
-            </g>
-            <!-- Furious Mom Center-Right -->
-            <g transform="translate(365, 118)">
-              <circle cx="115" cy="96" r="76" fill="#451a03"/>
-              <circle cx="178" cy="54" r="28" fill="#451a03"/>
-              <circle cx="115" cy="112" r="62" fill="#fca5a5"/>
-              <path d="M53 102 Q86 44 176 92 Q152 34 114 36 Q66 38 53 102 Z" fill="#451a03"/>
-              <!-- Angry Vein -->
-              <path d="M150 74 L158 82 M158 74 L150 82" stroke="#991b1b" stroke-width="4"/>
-              <!-- Furious Eyes -->
-              <line x1="76" y1="92" x2="108" y2="106" stroke="#1c1917" stroke-width="7" stroke-linecap="round"/>
-              <line x1="154" y1="92" x2="122" y2="106" stroke="#1c1917" stroke-width="7" stroke-linecap="round"/>
-              <circle cx="94" cy="112" r="6" fill="#1c1917"/>
-              <circle cx="136" cy="112" r="6" fill="#1c1917"/>
-              <!-- Shouting Mouth -->
-              <ellipse cx="115" cy="144" rx="22" ry="18" fill="#7f1d1d" stroke="#1c1917" stroke-width="4"/>
-            </g>
-            <!-- Lightning Bolts -->
-            <polygon points="735,90 700,170 735,170 695,255 775,155 738,155" fill="#fef08a"/>
-            <!-- Slamming Title Logo -->
-            <g class="slam-in" transform="translate(480, 365)">
-              <text x="0" y="-12" text-anchor="middle" fill="#fef08a" stroke="#7f1d1d" stroke-width="10" paint-order="stroke" font-size="56" font-weight="900">쾅!! 누가 내 푸딩 먹었어?!</text>
-            </g>
-            <!-- V3 숨은 증거 3: 부스러기 흔적 (탭해서 줍기, 터치 영역 r=48) -->
-            <g id="clueSpot-crumbs" class="clue-hotspot" transform="translate(270, 394)" onclick="event.stopPropagation(); collectClue('crumbs')" role="button" aria-label="숨은 증거 줍기: 부스러기 흔적">
-              <circle class="clue-ring" r="38" fill="#fde047"/>
-              <g class="clue-art">
-                <circle cx="-34" cy="10" r="5" fill="#fbbf24"/>
-                <circle cx="-20" cy="2" r="6.5" fill="#f59e0b"/>
-                <circle cx="-5" cy="12" r="5.5" fill="#fde68a"/>
-                <circle cx="9" cy="1" r="7" fill="#fbbf24"/>
-                <circle cx="24" cy="11" r="6" fill="#f59e0b"/>
-                <circle cx="36" cy="2" r="4.5" fill="#fde68a"/>
-                <ellipse cx="0" cy="18" rx="46" ry="6" fill="#fde047" opacity="0.18"/>
-              </g>
-              <path class="clue-spark" d="M0 -44 L4 -34 L14 -30 L4 -26 L0 -16 L-4 -26 L-14 -30 L-4 -34 Z" fill="#fef08a" stroke="#d97706" stroke-width="1.5"/>
-              <path class="clue-spark" d="M40 -26 L42 -20 L48 -18 L42 -16 L40 -10 L38 -16 L32 -18 L38 -20 Z" fill="#fde047"/>
-              <g class="clue-check"><circle r="19" fill="#10b981" stroke="#ffffff" stroke-width="3"/><path d="M-8 0 L-2 7 L9 -6" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-              <circle class="clue-hit" r="48"/>
-            </g>
-          </svg>
+          <div class="art-frame">
+            <img class="cut-img kb-c" src="assets/pudding/cut3_court.webp" width="960" height="540" alt="스포트라이트가 비치는 식탁, 빈 푸딩 그릇과 래퍼 조각을 두고 불안해하는 네 가족" draggable="false" />
+            <div class="cut-grade grade-alert"></div>
+            <div class="cut-overlays">
+              <div class="slam-title"><span class="slam-in">쾅!! 누가 내 푸딩 먹었어?!</span></div>
+              <button type="button" class="clue-hotspot" id="clueSpot-crumbs" style="--x:41.5%; --y:66%;" onclick="event.stopPropagation(); collectClue('crumbs')" aria-label="숨은 증거 줍기: 부스러기 흔적">
+                <span class="clue-ring" aria-hidden="true"></span>
+                <span class="clue-art" aria-hidden="true"><svg viewBox="-50 -50 100 100"><ellipse cx="0" cy="22" rx="46" ry="8" fill="#fde047" opacity="0.22"/><circle cx="-36" cy="12" r="6" fill="#fbbf24"/><circle cx="-21" cy="4" r="7.5" fill="#f59e0b"/><circle cx="-5" cy="15" r="6.5" fill="#fde68a"/><circle cx="10" cy="3" r="8" fill="#fbbf24"/><circle cx="26" cy="14" r="7" fill="#f59e0b"/><circle cx="38" cy="4" r="5.5" fill="#fde68a"/></svg></span>
+                <span class="clue-spark sp1" aria-hidden="true">✦</span>
+                <span class="clue-spark sp2" aria-hidden="true">✦</span>
+                <span class="clue-check" aria-hidden="true"><svg viewBox="-24 -24 48 48"><circle r="19" fill="#10b981" stroke="#ffffff" stroke-width="3"/><path d="M-8 0 L-2 7 L9 -6" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <!-- SCENE 4: ROLE REVEAL -->
+        <!-- SCENE 4 (v4 일러스트): 역할 공개 -->
         <div class="scene-layer" id="scene-4">
-          <svg viewBox="0 0 960 540" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <radialGradient id="s4Spot" cx="50%" cy="42%" r="52%">
-                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.32"/>
-                <stop offset="100%" stop-color="#090712" stop-opacity="0.98"/>
-              </radialGradient>
-            </defs>
-            <rect width="960" height="540" fill="#090712"/>
-            <rect width="960" height="540" fill="url(#s4Spot)"/>
-            <!-- Spotlight Cone -->
-            <polygon points="480,-20 260,540 700,540" fill="#fde047" opacity="0.09"/>
-            <!-- Dynamic Role Content Mounted by JS -->
-            <g id="scene4RoleMount"></g>
-          </svg>
+          <div class="art-frame">
+            <img class="cut-img kb-d" src="assets/pudding/cut4_title_bg.webp" width="960" height="540" alt="푸딩과 돋보기가 빛나는 무대 배경" draggable="false" />
+            <div class="cut-grade grade-role"></div>
+            <div class="cut-overlays">
+              <div class="role-reveal" id="scene4RoleMount"></div>
+            </div>
+          </div>
         </div>
 
         <div class="subtitle-box" id="cinemaSubtitle">
@@ -1177,6 +1109,7 @@
     <!-- 2) 최종 판결 결과 + 판결문 공유 카드 -->
     <div id="verdictResultStage">
       <div class="modal-kicker" id="verdictKicker">🔨 최종 판결 — 탕! 탕! 탕!</div>
+      <div class="verdict-hero"><div class="verdict-portrait"><img id="verdictPortraitImg" alt="진짜 범인 캐릭터" draggable="false" /></div></div>
       <h2 class="modal-title" id="verdictTitle">대성공! 진짜 범인 검거!</h2>
       <p class="modal-body" id="verdictBody"></p>
       <div class="twist-note" id="verdictTwistNote" style="display:none;"></div>
@@ -1437,6 +1370,12 @@ function syncNamesUI() {
   ['dad', 'bro', 'sis', 'me'].forEach(id => {
     const inp = document.getElementById('nameInput-' + id);
     if (inp && document.activeElement !== inp) inp.value = fname(id);
+  });
+  document.querySelectorAll('[data-lineup]').forEach(el => {
+    const id = el.getAttribute('data-lineup');
+    el.textContent = fname(id);
+    const img = el.parentElement ? el.parentElement.querySelector('img') : null;
+    if (img) img.alt = fname(id);
   });
 }
 function toggleNamesDrawer(force) {
@@ -1806,32 +1745,22 @@ function startCinematicIntro(isReplay = false) {
   // Mount dynamic culprit clue SVG in Scene 2
   document.getElementById('scene2ClueMount').innerHTML = renderClueSVG(state.culpritId, 52);
 
-  // Mount Scene 4 role reveal SVG
+  // Mount Scene 4 role reveal (v4: 일러스트 배경 + 캐릭터 초상화 HTML 오버레이)
   const s4 = document.getElementById('scene4RoleMount');
   if (state.playerIsCulprit) {
     s4.innerHTML = `
-      <g transform="translate(380, 92)">
-        <circle cx="100" cy="100" r="90" fill="#1f1122" stroke="#ef4444" stroke-width="5"/>
-        <foreignObject x="20" y="20" width="160" height="160">${renderPortraitSVG('me', 'sweat')}</foreignObject>
-      </g>
-      <g class="slam-in" transform="translate(480, 340)">
-        <rect x="-250" y="-44" width="500" height="72" rx="16" fill="#7f1d1d" stroke="#fca5a5" stroke-width="4"/>
-        <text x="0" y="4" text-anchor="middle" fill="#fff" font-size="30" font-weight="900">😈 진범은 바로 나였다!!</text>
-      </g>
-      <text x="480" y="408" text-anchor="middle" fill="#fca5a5" font-size="18" font-weight="800">목표: 4턴 끝날 때까지 의심 1위만 피해서 누명을 씌워라!</text>
-    `;
+      <div class="role-card culprit">
+        <div class="role-portrait"><img src="assets/pudding/char_me.webp" width="384" height="384" alt="나의 캐릭터" draggable="false" /></div>
+        <div class="role-banner"><span class="slam-in">😈 진범은 바로 나였다!!</span></div>
+        <div class="role-goal">목표: 4턴 끝날 때까지 의심 1위만 피해서 누명을 씌워라!</div>
+      </div>`;
   } else {
     s4.innerHTML = `
-      <g transform="translate(380, 92)">
-        <circle cx="100" cy="100" r="90" fill="#0f2922" stroke="#10b981" stroke-width="5"/>
-        <foreignObject x="20" y="20" width="160" height="160">${renderPortraitSVG('me', 'normal')}</foreignObject>
-      </g>
-      <g class="slam-in" transform="translate(480, 340)">
-        <rect x="-250" y="-44" width="500" height="72" rx="16" fill="#065f46" stroke="#6ee7b7" stroke-width="4"/>
-        <text x="0" y="4" text-anchor="middle" fill="#fff" font-size="30" font-weight="900">🔍 결백한 탐정 모드!</text>
-      </g>
-      <text x="480" y="408" text-anchor="middle" fill="#a7f3d0" font-size="18" font-weight="800">목표: 아까 쓰레기통 옆 단서의 주인을 의심 1위로 몰아넣어라!</text>
-    `;
+      <div class="role-card innocent">
+        <div class="role-portrait"><img src="assets/pudding/char_me.webp" width="384" height="384" alt="나의 캐릭터" draggable="false" /></div>
+        <div class="role-banner"><span class="slam-in">🔍 결백한 탐정 모드!</span></div>
+        <div class="role-goal">목표: 아까 쓰레기통 옆 단서의 주인을 의심 1위로 몰아넣어라!</div>
+      </div>`;
   }
 
   state.seenClue = true;
@@ -2025,6 +1954,8 @@ function computePreviewText(card, targetId) {
   return { text: `의심도 +${dmg}%${selfNote}`, cls: 'good' };
 }
 
+const MOOD_FACE = { panic: '😱', sweat: '😰', cry: '😭', smug: '😏', dodge: '😴', angry: '😤' };
+
 function renderAll() {
   updateEvidenceBadge();
   // Mom HUD
@@ -2072,7 +2003,10 @@ function renderAll() {
       <div class="top-crown">🚨 의심 1위</div>
       ${badge ? `<div class="nunchi-badge ${badge.type}">${badge.label}</div>` : ''}
       ${previewHtml}
-      <div class="portrait-wrap">${renderPortraitSVG(id, mood)}</div>
+      <div class="portrait-wrap mood-${mood}">
+        <img class="portrait-img" src="assets/pudding/char_${id}.webp" width="384" height="384" alt="${fname(id)} 초상화" draggable="false" />
+        ${MOOD_FACE[mood] ? `<span class="mood-face" aria-hidden="true">${MOOD_FACE[mood]}</span>` : ''}
+      </div>
       <div class="suspect-name" style="color:${meta.color}">${fname(id)}</div>
       <div class="sus-row"><span>의심도</span><span>${sus}%</span></div>
       <div class="sus-bar"><div class="sus-fill" style="width:${Math.min(100,sus)}%;background:${barColor}"></div></div>
@@ -2359,7 +2293,7 @@ function openWhisperModal() {
   const ally = FAMILY_META[allyId];
 
   document.getElementById('whisperTitle').textContent = `${fname(allyId)}이(가) 복도 문틈에서 속삭인다…`;
-  document.getElementById('whisperAvatar').innerHTML = `<div style="width:74px;height:74px;border-radius:50%;overflow:hidden;border:2px solid #a855f7;background:#1e1633;">${renderPortraitSVG(allyId, 'smug')}</div>`;
+  document.getElementById('whisperAvatar').innerHTML = `<div class="whisper-avatar-frame"><img src="assets/pudding/char_${allyId}.webp" width="384" height="384" alt="${fname(allyId)}" draggable="false" /></div>`;
   document.getElementById('whisperBody').innerHTML =
     `"야, 잠깐만! 나한테 몰아가지 않겠다고 약속하면,<br/>다음 턴에 쓸 수 있는 <strong>🌟 황금 결정적 증거(+40%)</strong> 넘겨줄게. 어때?"`;
 
@@ -2597,6 +2531,11 @@ function finalizeVerdict(reason, twist) {
   document.getElementById('verdictClueSvg').innerHTML = renderClueSVG(state.culpritId, 52);
   document.getElementById('verdictClueTitle').textContent = `🔍 아하! 진짜 범인: ${fname(state.culpritId)} (${real.clueName})`;
   document.getElementById('verdictClueDesc').textContent = clueDescFor(state.culpritId);
+  const vp = document.getElementById('verdictPortraitImg');
+  if (vp) {
+    vp.src = `assets/pudding/char_${state.culpritId}.webp`;
+    vp.alt = `${fname(state.culpritId)} 캐릭터`;
+  }
 
   const note = document.getElementById('verdictTwistNote');
   if (twist) {
@@ -2626,6 +2565,7 @@ function finalizeVerdict(reason, twist) {
     presentedName: twist ? twist.clueName : '',
     family: `엄마 · ${fname('dad')} · ${fname('bro')} · ${fname('sis')} · ${fname('me')}`,
     dateStr: formatDate(new Date()),
+    culpritId: state.culpritId,
     won
   };
   lastVerdict = info;
@@ -2671,7 +2611,60 @@ function wrapCanvasLines(ctx, text, maxW) {
   return out;
 }
 
+const SHARE_IMG_SRC = {
+  bg: 'assets/pudding/cut4_title_bg.webp',
+  dad: 'assets/pudding/char_dad.webp',
+  bro: 'assets/pudding/char_bro.webp',
+  sis: 'assets/pudding/char_sis.webp',
+  me: 'assets/pudding/char_me.webp'
+};
+const shareImgCache = {};
+let shareImgLoading = false;
+let shareImgReady = false;
+let lastCardInfo = null;
+
+// file:// 로 직접 열었을 때는 외부(상대경로) 이미지를 캔버스에 그리면 taint 로 PNG 저장이 막히므로
+// http(s)(GitHub Pages 등)에서만 일러스트를 얹습니다.
+function shareImagesAllowed() {
+  return location.protocol === 'http:' || location.protocol === 'https:';
+}
+function preloadShareImages(done) {
+  if (!shareImagesAllowed()) { done(false); return; }
+  const keys = Object.keys(SHARE_IMG_SRC).filter(k => !(shareImgCache[k] && shareImgCache[k].naturalWidth > 0));
+  if (!keys.length) { done(true); return; }
+  let pending = keys.length;
+  let failed = false;
+  keys.forEach(k => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => { shareImgCache[k] = img; pending -= 1; if (pending === 0) done(!failed); };
+    img.onerror = () => { failed = true; pending -= 1; if (pending === 0) done(false); };
+    img.src = SHARE_IMG_SRC[k];
+  });
+}
+function drawCoverImage(ctx, img, x, y, w, h, focusY = 0.5) {
+  const ir = img.naturalWidth / img.naturalHeight || 16 / 9;
+  const r = w / h;
+  let sw, sh, sx, sy;
+  if (ir > r) { sh = img.naturalHeight; sw = sh * r; sx = (img.naturalWidth - sw) * 0.5; sy = 0; }
+  else { sw = img.naturalWidth; sh = sw / r; sx = 0; sy = (img.naturalHeight - sh) * focusY; }
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+}
+
 function drawVerdictCard(info) {
+  lastCardInfo = info;
+  paintVerdictCard(info);
+  if (!shareImgReady && !shareImgLoading) {
+    shareImgLoading = true;
+    preloadShareImages(ok => {
+      shareImgLoading = false;
+      shareImgReady = true;
+      if (ok && lastCardInfo) paintVerdictCard(lastCardInfo);
+    });
+  }
+}
+
+function paintVerdictCard(info) {
   const canvas = document.getElementById('shareCardCanvas');
   if (!canvas) return;
   const W = 640, H = 900, SCALE = 2;
@@ -2690,11 +2683,27 @@ function drawVerdictCard(info) {
   bg.addColorStop(1, '#0e0b18');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
-  const glow = ctx.createRadialGradient(W / 2, 60, 10, W / 2, 60, 430);
-  glow.addColorStop(0, 'rgba(251,191,36,0.30)');
+  const glow = ctx.createRadialGradient(W / 2, 430, 10, W / 2, 430, 430);
+  glow.addColorStop(0, 'rgba(251,191,36,0.18)');
   glow.addColorStop(1, 'rgba(251,191,36,0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
+
+  // v4 상단 일러스트 배너
+  const HDR = 200;
+  const bgImg = shareImgCache.bg;
+  if (bgImg) {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, W, HDR); ctx.clip();
+    drawCoverImage(ctx, bgImg, 0, 0, W, HDR, 0.45);
+    const ov = ctx.createLinearGradient(0, 0, 0, HDR);
+    ov.addColorStop(0, 'rgba(16,11,30,0.42)');
+    ov.addColorStop(0.5, 'rgba(16,11,30,0.55)');
+    ov.addColorStop(1, 'rgba(23,18,38,1)');
+    ctx.fillStyle = ov;
+    ctx.fillRect(0, 0, W, HDR);
+    ctx.restore();
+  }
 
   // 테두리
   ctx.strokeStyle = '#fbbf24';
@@ -2706,40 +2715,56 @@ function drawVerdictCard(info) {
   roundRectPath(ctx, 28, 28, W - 56, H - 56, 20);
   ctx.stroke();
 
+  // 헤더 타이틀
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#c4b5fd';
-  ctx.font = `800 16px ${FONT}`;
-  ctx.fillText('정태네 미니 게임방 · EPISODE 01', W / 2, 66);
+  ctx.shadowColor = 'rgba(0,0,0,0.85)';
+  ctx.shadowBlur = 10;
+  ctx.shadowOffsetY = 2;
+  ctx.fillStyle = '#e9d5ff';
+  ctx.font = `800 15px ${FONT}`;
+  ctx.fillText('정태네 미니 게임방 · EPISODE 01 · 일러스트 에디션', W / 2, 58);
+
+  const tg = ctx.createLinearGradient(0, 76, 0, 122);
+  tg.addColorStop(0, '#fff7d6');
+  tg.addColorStop(0.55, '#fbbf24');
+  tg.addColorStop(1, '#f97316');
+  ctx.fillStyle = tg;
+  ctx.font = `900 44px ${FONT}`;
+  ctx.fillText('누가 내 푸딩 먹었어? v4', W / 2, 112);
 
   ctx.fillStyle = '#fde68a';
-  ctx.font = `900 40px ${FONT}`;
-  ctx.fillText('누가 내 푸딩 먹었어? v3', W / 2, 122);
+  ctx.font = `800 16px ${FONT}`;
+  ctx.fillText('🍮 한정판 로열 카라멜 푸딩 실종 사건', W / 2, 144);
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
 
   const div = ctx.createLinearGradient(80, 0, W - 80, 0);
   div.addColorStop(0, 'rgba(251,191,36,0)');
   div.addColorStop(0.5, 'rgba(251,191,36,0.85)');
   div.addColorStop(1, 'rgba(251,191,36,0)');
   ctx.fillStyle = div;
-  ctx.fillRect(80, 144, W - 160, 2);
+  ctx.fillRect(80, 164, W - 160, 2);
 
   // 결과 도장(스탬프)
-  const sw = 480, sh = 94, sx = (W - sw) / 2, sy = 168;
+  const sw = 480, sh = 88, sx = (W - sw) / 2, sy = 186;
   const st = ctx.createLinearGradient(sx, sy, sx + sw, sy + sh);
   if (info.stampTone === 'win') { st.addColorStop(0, '#f59e0b'); st.addColorStop(1, '#dc2626'); }
   else { st.addColorStop(0, '#475569'); st.addColorStop(1, '#1e293b'); }
   ctx.fillStyle = st;
-  roundRectPath(ctx, sx, sy, sw, sh, 24);
+  roundRectPath(ctx, sx, sy, sw, sh, 22);
   ctx.fill();
   ctx.strokeStyle = info.stampTone === 'win' ? '#fef08a' : '#94a3b8';
   ctx.lineWidth = 3;
-  roundRectPath(ctx, sx, sy, sw, sh, 24);
+  roundRectPath(ctx, sx, sy, sw, sh, 22);
   ctx.stroke();
   ctx.fillStyle = '#ffffff';
-  ctx.font = `900 38px ${FONT}`;
-  ctx.fillText(info.stamp, W / 2, sy + 62);
+  ctx.font = `900 36px ${FONT}`;
+  ctx.fillText(info.stamp, W / 2, sy + 58);
 
   // 정보 행
+  const portraitImg = shareImgCache[info.culpritId] || null;
   const rows = [
     ['가족', info.family],
     ['모드', info.modeLabel],
@@ -2747,22 +2772,22 @@ function drawVerdictCard(info) {
     ['모은 증거', `${info.clueCount} / ${info.clueTotal}개`],
     ['제시한 증거', info.presentedName ? `⚖️ ${info.presentedName}` : '없음']
   ];
-  let y = 320;
+  let y = 318;
   rows.forEach(([label, value]) => {
     ctx.textAlign = 'left';
     ctx.fillStyle = '#a1a1aa';
-    ctx.font = `800 18px ${FONT}`;
+    ctx.font = `800 17px ${FONT}`;
     ctx.fillText(label, 62, y);
     ctx.fillStyle = '#f8fafc';
-    ctx.font = `800 20px ${FONT}`;
-    const lines = wrapCanvasLines(ctx, value, W - 62 - 240).slice(0, 2);
-    lines.forEach((ln, i) => ctx.fillText(ln, 238, y + i * 27));
-    y += 27 * Math.max(1, lines.length) + 22;
+    ctx.font = `800 19px ${FONT}`;
+    const lines = wrapCanvasLines(ctx, value, W - 62 - 236).slice(0, 2);
+    lines.forEach((ln, i) => ctx.fillText(ln, 232, y + i * 25));
+    y += 25 * Math.max(1, lines.length) + 20;
   });
 
-  // 판결 한 줄 요약 박스
-  const boxX = 56, boxW = W - 112, boxH = 156;
-  const boxY = Math.min(Math.max(y + 4, 590), 650);
+  // 판결 한 줄 요약 박스 + 진짜 범인 초상화
+  const boxX = 56, boxW = W - 112, boxH = 164;
+  const boxY = Math.min(Math.max(y + 4, 600), 648);
   ctx.fillStyle = 'rgba(0,0,0,0.30)';
   roundRectPath(ctx, boxX, boxY, boxW, boxH, 18);
   ctx.fill();
@@ -2772,33 +2797,55 @@ function drawVerdictCard(info) {
   ctx.stroke();
   ctx.textAlign = 'left';
   ctx.fillStyle = '#fbbf24';
-  ctx.font = `900 16px ${FONT}`;
-  ctx.fillText('📜 최종 판결 한 줄 요약', boxX + 24, boxY + 36);
+  ctx.font = `900 15px ${FONT}`;
+  ctx.fillText('📜 최종 판결 한 줄 요약', boxX + 22, boxY + 32);
+
+  let textW = boxW - 44;
+  if (portraitImg) {
+    const pr = 46, pcx = boxX + boxW - 68, pcy = boxY + boxH / 2 - 8;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(pcx, pcy, pr, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+    ctx.drawImage(portraitImg, 0, 0, portraitImg.naturalWidth, portraitImg.naturalHeight, pcx - pr, pcy - pr, pr * 2, pr * 2);
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(pcx, pcy, pr, 0, Math.PI * 2);
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(pcx, pcy, pr + 5, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(251,191,36,0.28)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#fde68a';
+    ctx.font = `900 13px ${FONT}`;
+    ctx.fillText('진짜 범인', pcx, pcy + pr + 18);
+    ctx.textAlign = 'left';
+    textW = boxW - 44 - 128;
+  }
   ctx.fillStyle = '#fff7d6';
-  ctx.font = `800 24px ${FONT}`;
-  const sumLines = wrapCanvasLines(ctx, info.summary, boxW - 48).slice(0, 3);
-  sumLines.forEach((ln, i) => ctx.fillText(ln, boxX + 24, boxY + 78 + i * 33));
+  ctx.font = `800 22px ${FONT}`;
+  const sumLines = wrapCanvasLines(ctx, info.summary, textW).slice(0, 3);
+  sumLines.forEach((ln, i) => ctx.fillText(ln, boxX + 22, boxY + 72 + i * 30));
 
   // 푸터
   ctx.textAlign = 'center';
   ctx.fillStyle = '#a1a1aa';
-  ctx.font = `700 15px ${FONT}`;
-  ctx.fillText(`📅 ${info.dateStr} · 정태네 미니 게임방`, W / 2, 812);
+  ctx.font = `700 14px ${FONT}`;
+  ctx.fillText(`📅 ${info.dateStr} · 정태네 미니 게임방`, W / 2, 840);
   ctx.fillStyle = 'rgba(253,230,138,0.85)';
-  ctx.font = `800 15px ${FONT}`;
-  ctx.fillText('숨은 증거 역전 · 가족 이름 입력 · 판결문 공유', W / 2, 842);
+  ctx.font = `800 14px ${FONT}`;
+  ctx.fillText('일러스트 에디션 v4 · 숨은 증거 역전 · 판결문 공유', W / 2, 864);
 }
 
 function buildShareText(info) {
   const cleanTitle = String(info.title || '').replace(/^⚡ 역전 승소! /, '');
   return [
-    '🍮 누가 내 푸딩 먹었어? v3',
+    '🍮 누가 내 푸딩 먹었어? v4 일러스트 에디션',
     `[${info.stamp}] ${cleanTitle}`,
     `👨‍👩‍👧‍👦 ${info.family}`,
     `🎮 ${info.modeLabel} · ${info.turns}/${info.maxTurns}턴 · 🔍 증거 ${info.clueCount}/${info.clueTotal}${info.presentedName ? ` (제시: ${info.presentedName})` : ''}`,
     `📝 ${info.summary}`,
     `📅 ${info.dateStr} · 정태네 미니 게임방`,
-    '👉 우리 가족도 직접 도전해 보기: 정태네 미니 게임방 > 누가 내 푸딩 먹었어? v3'
+    '👉 우리 가족도 직접 도전해 보기: 정태네 미니 게임방 > 누가 내 푸딩 먹었어? v4'
   ].join('\n');
 }
 
